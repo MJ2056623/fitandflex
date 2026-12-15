@@ -1,0 +1,6002 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.svg
+  icons.svg
+src/
+  api/
+    api.js
+  assets/
+    gym-bg.jpg
+    logo.png
+  components/
+    DashboardCard.jsx
+    Navbar.jsx
+    ProtectedRoute.jsx
+    Sidebar.jsx
+  layouts/
+    DashboardLayout.jsx
+  pages/
+    Dashboard.jsx
+    Login.jsx
+    Members.jsx
+    MembershipPlans.jsx
+    Memberships.jsx
+    Payments.jsx
+    Register.jsx
+  styles/
+    dashboard.css
+    form.css
+    global.css
+    Login.css
+    navbar.css
+    sidebar.css
+    table.css
+  App.jsx
+  main.jsx
+.env.production
+.gitignore
+.oxlintrc.json
+index.html
+package.json
+README.md
+vercel.json
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="public/icons.svg">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+</file>
+
+<file path="src/components/DashboardCard.jsx">
+export default function DashboardCard({
+
+    title,
+
+    value,
+
+    subtitle
+
+}) {
+
+    return (
+
+        <div className="dashboard-card">
+
+            <h6>
+
+                {title}
+
+            </h6>
+
+            <h2>
+
+                {value}
+
+            </h2>
+
+            <p>
+
+                {subtitle}
+
+            </p>
+
+        </div>
+
+    );
+
+}
+</file>
+
+<file path="src/components/ProtectedRoute.jsx">
+import { Navigate } from "react-router-dom";
+
+export default function ProtectedRoute({ children }) {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        return <Navigate to="/" />;
+    }
+
+    return children;
+}
+</file>
+
+<file path="src/pages/Register.jsx">
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+    FaUser,
+    FaLock,
+    FaEnvelope,
+    FaUserShield
+} from "react-icons/fa";
+
+import api from "../api/api";
+import "../styles/Login.css";
+
+export default function Register() {
+
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        username: "",
+        email: "",
+        password: "",
+        role: "Staff"
+    });
+
+    const [error, setError] = useState("");
+
+    function handleChange(e) {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+    }
+
+    async function handleRegister(e) {
+
+        e.preventDefault();
+
+        try {
+
+            await api.post("/Auth/register", form);
+
+            alert("Registration successful!");
+
+            navigate("/");
+
+        } catch (err) {
+
+            if (err.response)
+                setError(err.response.data);
+            else
+                setError("Registration failed.");
+
+        }
+    }
+
+    return (
+
+        <div className="login-page">
+
+            <div className="login-left">
+
+                <div className="overlay">
+
+                    <h1>FIT&FLEX</h1>
+
+                    <h3>Create Account</h3>
+
+                    <p>
+                        Register a new Admin or Staff account.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div className="login-right">
+
+                <div className="login-card">
+
+                    <h2>Register</h2>
+
+                    <p>Create your account</p>
+
+                    {error &&
+                        <div className="alert alert-danger">
+                            {error}
+                        </div>
+                    }
+
+                    <form onSubmit={handleRegister}>
+
+                        <div className="input-group-custom">
+                            <FaUser />
+                            <input
+                                name="username"
+                                placeholder="Username"
+                                value={form.username}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group-custom">
+                            <FaEnvelope />
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Email"
+                                value={form.email}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group-custom">
+                            <FaLock />
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Password"
+                                value={form.password}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group-custom">
+                            <FaUserShield />
+
+                            <select
+                                name="role"
+                                value={form.role}
+                                onChange={handleChange}
+                            >
+                                <option value="Staff">Staff</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+
+                        </div>
+
+                        <button className="login-btn">
+                            REGISTER
+                        </button>
+
+                    </form>
+
+                    <p className="mt-3 text-center">
+
+                        Already have an account?
+
+                        <Link to="/">
+                            Login
+                        </Link>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    );
+}
+</file>
+
+<file path="src/styles/global.css">
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#eef6ff;
+    color:#333;
+}
+
+a{
+    text-decoration:none;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+input,
+select{
+    outline:none;
+}
+</file>
+
+<file path="src/styles/sidebar.css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:260px;
+    height:100vh;
+
+    background:#081C45;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    padding:30px 22px;
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.sidebar-top{
+
+    margin-bottom:35px;
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.brand-logo{
+
+    width:58px;
+
+    height:58px;
+
+    object-fit:contain;
+
+}
+
+.brand h2{
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+}
+
+.brand p{
+
+    margin-top:4px;
+
+    font-size:11px;
+
+    color:rgba(255,255,255,.70);
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+/* ===========================
+   MENU
+=========================== */
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    flex:1;
+
+}
+
+.menu-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    color:#D9E2F2;
+
+    text-decoration:none;
+
+    padding:15px 18px;
+
+    border-radius:14px;
+
+    transition:.25s;
+
+    font-weight:600;
+
+}
+
+.menu-item svg{
+
+    font-size:18px;
+
+    min-width:22px;
+
+}
+
+.menu-item:hover{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    transform:translateX(5px);
+
+}
+
+/* ACTIVE MENU */
+
+.active-menu{
+
+    background:#B8FF39;
+
+    color:#081C45 !important;
+
+    font-weight:700;
+
+    box-shadow:0 10px 25px rgba(184,255,57,.25);
+
+}
+
+.active-menu svg{
+
+    color:#081C45;
+
+}
+
+/* ===========================
+   LOGOUT
+=========================== */
+
+.logout{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:white;
+
+    color:#081C45;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    border-radius:14px;
+
+    transition:.25s;
+
+}
+
+.logout:hover{
+
+    background:#B8FF39;
+
+    color:#081C45;
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+.sidebar::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.25);
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:991px){
+
+.sidebar{
+
+left:-260px;
+
+transition:.3s;
+
+}
+
+.sidebar.show{
+
+left:0;
+
+}
+
+}
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path=".oxlintrc.json">
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+</file>
+
+<file path="README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+</file>
+
+<file path="vercel.json">
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+<file path="src/styles/form.css">
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    padding: 20px;
+}
+
+.edit-modal {
+    background: #fff;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.edit-modal-header {
+    margin-bottom: 25px;
+}
+
+.edit-modal-header h3 {
+    margin: 0;
+
+    color: #081C45;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.edit-form-group {
+    margin-bottom: 20px;
+}
+
+.edit-form-group .form-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #081C45;
+
+    font-weight: 600;
+}
+
+.edit-modal .form-control,
+.edit-modal .form-select {
+    width: 100%;
+
+    height: 48px;
+
+    border-radius: 8px;
+
+    border: 1px solid #D9D9D9;
+
+    padding: 10px 12px;
+
+    background: #fff;
+}
+
+.edit-modal .form-control:focus,
+.edit-modal .form-select:focus {
+    border-color: #081C45;
+
+    box-shadow: none;
+
+    outline: none;
+}
+
+.edit-modal-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.edit-modal-buttons .btn {
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+}
+</file>
+
+<file path="src/styles/navbar.css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+
+    height:90px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    border-bottom:1px solid #E8E8E8;
+
+}
+
+/* ===========================
+   LEFT
+=========================== */
+
+.navbar-left h2{
+
+    font-size:28px;
+
+    font-weight:800;
+
+    color:#081C45;
+
+    margin-bottom:4px;
+
+}
+
+.navbar-left p{
+
+    color:#7A7A7A;
+
+    font-size:14px;
+
+}
+
+/* ===========================
+   RIGHT
+=========================== */
+
+.navbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    width:340px;
+
+    height:48px;
+
+    padding:0 18px;
+
+    background:#F4F5F7;
+
+    border:1px solid #E2E2E2;
+
+    border-radius:50px;
+
+}
+
+.search-box svg{
+
+    color:#8B8B8B;
+
+    font-size:15px;
+
+}
+
+.search-box input{
+
+    border:none;
+
+    background:transparent;
+
+    width:100%;
+
+    outline:none;
+
+    font-size:14px;
+
+    color:#081C45;
+
+}
+
+.search-box input::placeholder{
+
+    color:#999;
+
+}
+
+/* ===========================
+   NOTIFICATION
+=========================== */
+
+.notification-btn{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:#081C45;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.25s;
+
+}
+
+.notification-btn:hover{
+
+    background:#0D2C66;
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================
+   PROFILE
+=========================== */
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.avatar{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    background:#B8FF39;
+
+    color:#081C45;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:800;
+
+}
+
+.profile h4{
+
+    font-size:15px;
+
+    color:#081C45;
+
+    margin:0;
+
+}
+
+.profile small{
+
+    color:#7A7A7A;
+
+    font-size:12px;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:991px){
+
+.navbar{
+
+padding:20px;
+
+height:auto;
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.navbar-right{
+
+width:100%;
+
+flex-wrap:wrap;
+
+}
+
+.search-box{
+
+width:100%;
+
+}
+
+}
+
+.navbar-custom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 30px;
+    background:white;
+    border-bottom:1px solid #eee;
+}
+
+.navbar-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.navbar-right p{
+    margin:0;
+    color:gray;
+    font-size:13px;
+}
+</file>
+
+<file path="src/styles/table.css">
+.btn-table-edit,
+.btn-table-renew,
+.btn-table-delete{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:8px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:.2s;
+    font-size:16px;
+}
+
+.btn-table-edit{
+    background:#ffc107;
+    color:#000;
+}
+
+.btn-table-renew{
+    background:#7CFC00;
+    color:#000;
+}
+
+.btn-table-delete{
+    background:#dc3545;
+    color:#fff;
+}
+
+.btn-table-edit:hover,
+.btn-table-renew:hover,
+.btn-table-delete:hover{
+    transform:scale(1.08);
+}
+</file>
+
+<file path="src/main.jsx">
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+import "bootstrap/dist/css/bootstrap.min.css";
+
+import "./styles/global.css";
+
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+    <React.StrictMode>
+        <App />
+    </React.StrictMode>
+);
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fitandflex-ui</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "fitandflex-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "bootstrap": "^5.3.8",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "vite": "^8.1.1"
+  }
+}
+</file>
+
+<file path="src/components/Navbar.jsx">
+import { useNavigate } from "react-router-dom";
+
+import "../styles/navbar.css";
+
+export default function Navbar() {
+
+    const navigate = useNavigate();
+
+    const username = localStorage.getItem("username") || "User";
+    const role = localStorage.getItem("role") || "Staff";
+
+    const today = new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    function logout() {
+
+        localStorage.clear();
+
+        navigate("/");
+
+    }
+
+    return (
+
+        <div className="navbar-custom">
+
+            <div>
+
+                <h5>{today}</h5>
+
+            </div>
+
+            <div className="navbar-right">
+
+                <div className="avatar">
+
+                    {role === "Admin" ? "A" : "S"}
+
+                </div>
+
+                <div>
+
+                    <strong>{username}</strong>
+
+                    <p>{role}</p>
+
+                </div>
+
+                <button
+                    className="btn btn-danger btn-sm"
+                    onClick={logout}
+                >
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    );
+
+}
+</file>
+
+<file path="src/layouts/DashboardLayout.jsx">
+import Sidebar from "../components/Sidebar";
+import "../styles/dashboard.css";
+
+export default function DashboardLayout({ children }) {
+    return (
+        <div className="dashboard-layout">
+            <aside className="sidebar-container">
+                <Sidebar />
+            </aside>
+
+            <main className="main-content">
+                <section className="content">
+                    {children}
+                </section>
+            </main>
+        </div>
+    );
+}
+</file>
+
+<file path="src/styles/dashboard.css">
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#F8F7F2;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.dashboard-layout {
+    min-height: 100vh;
+    width: 100%;
+    background: #f8f7f2;
+}
+
+.sidebar-container {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+    min-width: 0;
+    width: calc(100% - 260px);
+}
+
+.content {
+    width: 100%;
+    max-width: none;
+    padding: 30px 36px;
+}
+
+@media (max-width: 991px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .content {
+        padding: 20px 16px;
+    }
+}
+
+.main-content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+    background:#F8F7F2;
+}
+
+.content{
+    padding:35px 40px;
+}
+
+/* ===========================
+   PAGE HEADER
+=========================== */
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.dashboard-header h1{
+    font-size:48px;
+    font-weight:800;
+    color:#081C45;
+    letter-spacing:-1px;
+}
+
+.dashboard-header p{
+    margin-top:8px;
+    color:#7A7A7A;
+    font-size:15px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.dashboard-actions{
+    display:flex;
+    gap:15px;
+}
+
+.btn-add,
+.btn-report{
+
+    padding:15px 30px;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    transition:.25s;
+
+}
+
+.btn-add{
+
+    background:#081C45;
+
+    color:white;
+
+}
+
+.btn-add:hover{
+
+    background:#0B2C66;
+
+    transform:translateY(-3px);
+
+}
+
+.btn-report{
+
+    background:white;
+
+    border:1px solid #D9D9D9;
+
+    color:#081C45;
+
+}
+
+.btn-report:hover{
+
+    background:#F5F5F5;
+
+}
+
+/* ======================================
+   WELCOME BANNER
+====================================== */
+
+.welcome-banner{
+
+    background:linear-gradient(135deg,#081C45,#154284);
+
+    border-radius:28px;
+
+    padding:45px;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.welcome-banner::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-70px;
+
+    top:-70px;
+
+    width:250px;
+
+    height:250px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+}
+
+.welcome-banner h1{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+
+}
+
+.welcome-banner p{
+
+    font-size:16px;
+
+    color:rgba(255,255,255,.85);
+
+}
+
+.banner-btn{
+
+    background:#B8FF39;
+
+    color:#081C45;
+
+    border:none;
+
+    padding:15px 28px;
+
+    border-radius:14px;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    z-index:2;
+
+}
+
+.banner-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(184,255,57,.35);
+
+}
+
+/* ======================================
+   STATISTICS
+====================================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.06);
+
+    transition:.25s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.card-circle{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:26px;
+
+    margin-bottom:20px;
+
+}
+
+.card-circle.blue{
+
+    background:#2D7EF7;
+
+}
+
+.card-circle.green{
+
+    background:#32C766;
+
+}
+
+.card-circle.orange{
+
+    background:#F5A623;
+
+}
+
+.card-circle.navy{
+
+    background:#081C45;
+
+}
+
+.stat-card small{
+
+    color:#8D97AA;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    font-weight:600;
+
+}
+
+.stat-card h2{
+
+    font-size:42px;
+
+    margin-top:10px;
+
+    color:#081C45;
+
+    font-weight:800;
+
+}
+
+/* ======================================
+   BOTTOM PANELS
+====================================== */
+
+.dashboard-bottom{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:25px;
+
+}
+
+.dashboard-panel{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.06);
+
+}
+
+.panel-header{
+
+    margin-bottom:25px;
+
+}
+
+.panel-header h3{
+
+    color:#081C45;
+
+    font-weight:800;
+
+}
+
+/* ======================================
+   ACTION BUTTONS
+====================================== */
+
+.action-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:#F5F7FB;
+
+    border-radius:16px;
+
+    padding:18px 20px;
+
+    margin-bottom:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    font-weight:600;
+
+    color:#081C45;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.action-btn:hover{
+
+    background:#081C45;
+
+    color:white;
+
+    transform:translateX(6px);
+
+}
+
+/* ======================================
+   OVERVIEW
+====================================== */
+
+.overview-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px solid #ECECEC;
+
+}
+
+.overview-row:last-child{
+
+    border:none;
+
+}
+
+.overview-row span{
+
+    color:#6E788C;
+
+}
+
+.overview-row strong{
+
+    color:#081C45;
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media(max-width:991px){
+
+.dashboard-bottom{
+
+grid-template-columns:1fr;
+
+}
+
+.welcome-banner{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:25px;
+
+}
+
+}
+
+/* ===========================================
+   PAGE HEADER
+=========================================== */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:48px;
+    font-weight:800;
+    color:#081C45;
+    margin:0;
+}
+
+.page-header p{
+    margin-top:8px;
+    color:#7b7b7b;
+}
+
+/* ===========================================
+   WHITE CARD
+=========================================== */
+
+.page-card{
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    border:1px solid #ECECEC;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.card-header-custom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.card-header-custom h4{
+    margin:0;
+    font-size:26px;
+    font-weight:700;
+    color:#081C45;
+}
+
+/* ===========================================
+   FORM
+=========================================== */
+
+.form-label{
+    font-weight:600;
+    color:#081C45;
+    margin-bottom:8px;
+}
+
+.form-control,
+.form-select{
+    height:48px;
+    border-radius:8px;
+    border:1px solid #D9D9D9;
+    background:#fff;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#081C45;
+    box-shadow:none;
+}
+
+/* ===========================================
+   SEARCH BOX
+=========================================== */
+
+.search-box{
+    position:relative;
+    width:260px;
+}
+
+.search-box input{
+    padding-left:42px;
+}
+
+.search-icon{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#999;
+}
+
+/* ===========================================
+   TABLE
+=========================================== */
+
+.custom-table{
+    margin:0;
+}
+
+.custom-table thead{
+    background:#F7F7F7;
+}
+
+.custom-table th{
+    padding:18px;
+    font-size:13px;
+    font-weight:700;
+    color:#081C45;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    border:none;
+}
+
+.custom-table td{
+    padding:18px;
+    vertical-align:middle;
+    border-top:1px solid #EEEEEE;
+}
+
+/* ===========================================
+   STATUS BADGES
+=========================================== */
+
+.status-active{
+    display:inline-block;
+    background:#B8FF39;
+    color:#081C45;
+    font-weight:700;
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:5px;
+}
+
+.status-expired{
+    display:inline-block;
+    background:#FFD8D8;
+    color:#D63031;
+    font-weight:700;
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:5px;
+}
+
+/* ===========================================
+   TABLE BUTTONS
+=========================================== */
+
+.btn-table-edit,
+.btn-table-renew,
+.btn-table-delete{
+
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.btn-table-edit{
+
+    background:#081C45;
+    color:white;
+
+}
+
+.btn-table-edit:hover{
+
+    background:#0B2C66;
+
+}
+
+.btn-table-renew{
+
+    background:#B8FF39;
+    color:#081C45;
+
+}
+
+.btn-table-renew:hover{
+
+    background:#a6ef25;
+
+}
+
+.btn-table-delete{
+
+    background:#FF5C5C;
+    color:white;
+
+}
+
+.btn-table-delete:hover{
+
+    background:#e74c3c;
+
+}
+
+/* ===========================================
+   BUTTON SPACING
+=========================================== */
+
+.btn-add,
+.btn-report{
+    border-radius:8px;
+}
+
+.table-responsive{
+    overflow-x:auto;
+}
+
+.stat-card.clickable{
+    cursor:pointer;
+    transition:.25s;
+}
+
+.stat-card.clickable:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+</file>
+
+<file path="src/components/Sidebar.jsx">
+import {
+    FaHome,
+    FaUsers,
+    FaClipboardList,
+    FaCreditCard,
+    FaCalendarAlt,
+    FaSignOutAlt
+} from "react-icons/fa";
+
+import { NavLink, useNavigate } from "react-router-dom";
+
+import "../styles/sidebar.css";
+
+import logo from "../assets/logo.png"; // Put your FIT&FLEX logo here
+
+export default function Sidebar() {
+
+    const navigate = useNavigate();
+    const role = localStorage.getItem("role") || "Staff";
+
+    const logout = () => {
+
+        localStorage.clear();
+
+        navigate("/");
+
+    };
+
+    return (
+
+        <aside className="sidebar">
+
+            <div className="sidebar-top">
+
+                <div className="brand">
+
+                    <img
+                        src={logo}
+                        alt="FIT&FLEX"
+                        className="brand-logo"
+                    />
+
+                    <div>
+
+                        <h2>FIT&FLEX</h2>
+
+                        <p>SYSTEM MANAGEMENT</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <nav className="menu">
+
+                <NavLink
+                    to="/dashboard"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                >
+                    <FaHome />
+                    <span>Dashboard</span>
+                </NavLink>
+
+                <NavLink
+                    to="/members"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                >
+                    <FaUsers />
+                    <span>Members</span>
+                </NavLink>
+
+                {role === "Admin" && (
+    <NavLink
+        to="/plans"
+        className={({ isActive }) =>
+            isActive ? "menu-item active-menu" : "menu-item"
+        }
+    >
+        <FaClipboardList />
+        <span>Membership Plans</span>
+    </NavLink>
+)}
+
+                <NavLink
+                    to="/memberships"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                >
+                    <FaCalendarAlt />
+                    <span>Memberships</span>
+                </NavLink>
+
+                <NavLink
+                    to="/payments"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                >
+                    <FaCreditCard />
+                    <span>Payments</span>
+                </NavLink>
+
+            </nav>
+
+            <button
+                className="logout"
+                onClick={logout}
+            >
+                <FaSignOutAlt />
+                <span>Logout</span>
+            </button>
+
+        </aside>
+
+    );
+
+}
+</file>
+
+<file path="src/styles/Login.css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    margin:0;
+
+    background:#EEF3F8;
+
+}
+
+/* ===========================
+   PAGE
+=========================== */
+
+.login-page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:1fr 500px;
+
+}
+
+/* ===========================
+   LEFT SIDE
+=========================== */
+
+.login-left{
+
+    position:relative;
+
+    background:
+        linear-gradient(rgba(8,28,69,.88),
+        rgba(8,28,69,.90)),
+        url("../assets/gym-bg.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.overlay{
+
+    width:70%;
+
+    color:white;
+
+}
+
+.gym-icon{
+
+    font-size:90px;
+
+    color:#B8FF39;
+
+    margin-bottom:25px;
+
+}
+
+.overlay h1{
+
+    font-size:64px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+
+}
+
+.overlay h3{
+
+    font-size:28px;
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+}
+
+.overlay p{
+
+    font-size:18px;
+
+    line-height:32px;
+
+    color:rgba(255,255,255,.85);
+
+}
+
+/* ===========================
+   RIGHT SIDE
+=========================== */
+
+.login-right{
+
+    background:#F8F9FC;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:50px;
+
+}
+
+/* Password show/hide button */
+.input-group-custom.password-group {
+    position: relative;
+    padding-right: 50px; /* space for the eye button */
+}
+
+.password-input-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #081C45;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.password-toggle:hover {
+    color: #000;
+    background: rgba(8, 28, 69, 0.06);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #081C45;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.login-card{
+
+    width:100%;
+
+    max-width:420px;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:45px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.08);
+
+}
+
+.login-card h2{
+
+    font-size:34px;
+
+    color:#081C45;
+
+    font-weight:800;
+
+}
+
+.login-card p{
+
+    color:#7A7A7A;
+
+    margin-top:8px;
+
+    margin-bottom:35px;
+
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+
+.input-group-custom{
+
+    height:56px;
+
+    background:#F5F6FA;
+
+    border:1px solid #E3E3E3;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 18px;
+
+    margin-bottom:20px;
+
+    transition:.25s;
+
+}
+
+.input-group-custom:focus-within{
+
+    border-color:#081C45;
+
+    box-shadow:0 0 0 4px rgba(8,28,69,.08);
+
+}
+
+.input-group-custom svg{
+
+    color:#081C45;
+
+    margin-right:15px;
+
+}
+
+.input-group-custom input{
+
+    width:100%;
+
+    border:none;
+
+    background:transparent;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.login-btn{
+
+    width:100%;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#081C45;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    margin-top:10px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.login-btn:hover{
+
+    background:#B8FF39;
+
+    color:#081C45;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 15px 35px rgba(184,255,57,.35);
+
+}
+
+/* ===========================
+   ALERT
+=========================== */
+
+.alert{
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+.login-page{
+
+grid-template-columns:1fr;
+
+}
+
+.login-left{
+
+display:none;
+
+}
+
+.login-right{
+
+padding:30px;
+
+}
+
+.login-card{
+
+max-width:100%;
+
+}
+
+}
+</file>
+
+<file path="src/api/api.js">
+import axios from "axios";
+
+const api = axios.create({
+    baseURL: import.meta.env.VITE_API_URL,
+});
+
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+});
+
+export default api;
+</file>
+
+<file path="src/App.jsx">
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Members from "./pages/Members";
+import MembershipPlans from "./pages/MembershipPlans";
+import Memberships from "./pages/Memberships";
+import Payments from "./pages/Payments";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+function App() {
+    const role = localStorage.getItem("role");
+
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                <Route path="/" element={<Login />} />
+
+                <Route path="/register" element={<Register />} />
+
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/members"
+                    element={
+                        <ProtectedRoute>
+                            <Members />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Membership Plans - Admin only */}
+                <Route
+                    path="/plans"
+                    element={
+                        role === "Admin" ? (
+                            <ProtectedRoute>
+                                <MembershipPlans />
+                            </ProtectedRoute>
+                        ) : (
+                            <Navigate to="/dashboard" />
+                        )
+                    }
+                />
+
+                <Route
+                    path="/memberships"
+                    element={
+                        <ProtectedRoute>
+                            <Memberships />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/payments"
+                    element={
+                        <ProtectedRoute>
+                            <Payments />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/" />}
+                />
+
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+export default App;
+</file>
+
+<file path=".env.production">
+VITE_API_URL=https://fitandflex.runasp.net/api
+</file>
+
+<file path="src/pages/Dashboard.jsx">
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import DashboardLayout from "../layouts/DashboardLayout";
+import api from "../api/api";
+
+import {
+    FaUsers,
+    FaClipboardCheck,
+    FaMoneyBillWave,
+    FaClock,
+    FaFileAlt,
+    FaChartLine,
+    FaUserPlus,
+} from "react-icons/fa";
+
+import "../styles/dashboard.css";
+
+export default function Dashboard() {
+    const navigate = useNavigate();
+
+    const role = localStorage.getItem("role");
+    const isAdmin = role?.toLowerCase() === "admin";
+
+    const [dashboard, setDashboard] = useState({
+        totalMembers: 0,
+        activeMemberships: 0,
+        expiredMemberships: 0,
+        totalRevenue: 0,
+        monthlyRevenue: 0,
+        expiringSoon: 0,
+        recentPayments: [],
+    });
+
+    const [analytics, setAnalytics] = useState({
+        totalMembers: 0,
+        activeMemberships: 0,
+        expiredMemberships: 0,
+        totalRevenue: 0,
+        monthlyRevenue: 0,
+        newMembersThisMonth: 0,
+        monthlyPerformance: [],
+    });
+
+    const openingTime = "7:00 AM";
+    const closingTime = "8:30 PM";
+
+    const [currentTime, setCurrentTime] = useState(new Date());
+
+    // ==========================================
+    // LOAD DASHBOARD
+    // ==========================================
+
+    useEffect(() => {
+        loadDashboard();
+
+        const timer = setInterval(() => {
+            setCurrentTime(new Date());
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, []);
+
+    async function loadDashboard() {
+        try {
+            const res = await api.get("/Dashboard");
+
+            setDashboard({
+                totalMembers: res.data.totalMembers ?? 0,
+                activeMemberships: res.data.activeMemberships ?? 0,
+                expiredMemberships: res.data.expiredMemberships ?? 0,
+                totalRevenue: res.data.totalRevenue ?? 0,
+                monthlyRevenue: res.data.monthlyRevenue ?? 0,
+                expiringSoon: res.data.expiringSoon ?? 0,
+                recentPayments: res.data.recentPayments ?? [],
+            });
+
+        } catch (err) {
+            console.error("Dashboard loading error:", err);
+        }
+
+        // Only Admin can access performance analytics
+        if (isAdmin) {
+            loadAnalytics();
+        }
+    }
+
+    // ==========================================
+    // LOAD ADMIN ANALYTICS
+    // ==========================================
+
+    async function loadAnalytics() {
+        try {
+            const res = await api.get("/Dashboard/analytics");
+
+            setAnalytics({
+                totalMembers: res.data.totalMembers ?? 0,
+                activeMemberships: res.data.activeMemberships ?? 0,
+                expiredMemberships: res.data.expiredMemberships ?? 0,
+                totalRevenue: res.data.totalRevenue ?? 0,
+                monthlyRevenue: res.data.monthlyRevenue ?? 0,
+                newMembersThisMonth: res.data.newMembersThisMonth ?? 0,
+                monthlyPerformance: res.data.monthlyPerformance ?? [],
+            });
+
+        } catch (err) {
+            console.error("Analytics loading error:", err);
+        }
+    }
+
+    // ==========================================
+    // CURRENCY FORMAT
+    // ==========================================
+
+    function formatCurrency(amount) {
+        return `₱${Number(amount || 0).toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        })}`;
+    }
+
+    // ==========================================
+    // GYM OPERATING HOURS
+    // ==========================================
+
+    function timeToMinutes(time) {
+        const [timePart, modifier] = time.split(" ");
+
+        let [hours, minutes] = timePart.split(":").map(Number);
+
+        if (modifier === "PM" && hours !== 12) {
+            hours += 12;
+        }
+
+        if (modifier === "AM" && hours === 12) {
+            hours = 0;
+        }
+
+        return hours * 60 + minutes;
+    }
+
+    function getGymStatus() {
+        const day = currentTime.getDay();
+
+        const currentMinutes =
+            currentTime.getHours() * 60 + currentTime.getMinutes();
+
+        const openingMinutes = timeToMinutes(openingTime);
+        const closingMinutes = timeToMinutes(closingTime);
+
+        if (day === 0) {
+            return "CLOSED";
+        }
+
+        if (
+            currentMinutes >= openingMinutes &&
+            currentMinutes < closingMinutes
+        ) {
+            return "OPEN";
+        }
+
+        return "CLOSED";
+    }
+
+    const gymStatus = getGymStatus();
+
+    const gymStatusClass =
+        gymStatus === "OPEN"
+            ? "status-active"
+            : "status-expired";
+
+    const gymStatusText =
+        gymStatus === "OPEN"
+            ? "🟢 OPEN"
+            : "🔴 CLOSED";
+
+    // ==========================================
+    // CHART DATA
+    // ==========================================
+
+    const monthlyData = analytics.monthlyPerformance || [];
+
+    const maxRevenue = Math.max(
+        ...monthlyData.map((item) => Number(item.revenue || 0)),
+        1
+    );
+
+    const maxNewMembers = Math.max(
+        ...monthlyData.map((item) => Number(item.newMembers || 0)),
+        1
+    );
+
+    // ==========================================
+    // CHART STYLES
+    // ==========================================
+
+    const chartContainerStyle = {
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "space-around",
+        gap: "12px",
+        height: "190px",
+        padding: "15px 5px 0",
+        borderBottom: "1px solid #dee2e6",
+    };
+
+    const barItemStyle = {
+        flex: 1,
+        minWidth: 0,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "flex-end",
+        gap: "8px",
+    };
+
+    return (
+        <DashboardLayout>
+
+            {/* ================================== */}
+            {/* WELCOME BANNER */}
+            {/* ================================== */}
+
+            <div className="welcome-banner">
+                <div>
+                    <h1>Welcome to FIT&FLEX</h1>
+
+                    <p>
+                        Manage gym members, memberships, payments and reports
+                        from one dashboard.
+                    </p>
+                </div>
+            </div>
+
+            {/* ================================== */}
+            {/* DASHBOARD STATISTICS */}
+            {/* ================================== */}
+
+            <div className="dashboard-grid">
+
+                {/* TOTAL MEMBERS */}
+
+                <div
+                    className="stat-card clickable"
+                    onClick={() => navigate("/members")}
+                >
+                    <div className="card-circle blue">
+                        <FaUsers />
+                    </div>
+
+                    <small>Total Members</small>
+
+                    <h2>{dashboard.totalMembers}</h2>
+                </div>
+
+                {/* ACTIVE MEMBERSHIPS */}
+
+                <div
+                    className="stat-card clickable"
+                    onClick={() => navigate("/memberships?status=active")}
+                >
+                    <div className="card-circle green">
+                        <FaClipboardCheck />
+                    </div>
+
+                    <small>Active Memberships</small>
+
+                    <h2>{dashboard.activeMemberships}</h2>
+                </div>
+
+                {/* EXPIRED MEMBERSHIPS */}
+
+                <div
+                    className="stat-card clickable"
+                    onClick={() => navigate("/memberships?status=expired")}
+                >
+                    <div className="card-circle orange">
+                        <FaClock />
+                    </div>
+
+                    <small>Expired Memberships</small>
+
+                    <h2>{dashboard.expiredMemberships}</h2>
+                </div>
+
+                {/* TOTAL REVENUE */}
+
+                <div
+                    className="stat-card clickable"
+                    onClick={() => navigate("/payments")}
+                >
+                    <div className="card-circle navy">
+                        <FaMoneyBillWave />
+                    </div>
+
+                    <small>Total Revenue</small>
+
+                    <h2>{formatCurrency(dashboard.totalRevenue)}</h2>
+                </div>
+
+            </div>
+
+            {/* ================================== */}
+            {/* ADMIN GYM PERFORMANCE ANALYTICS */}
+            {/* ================================== */}
+
+            {isAdmin && (
+                <div style={{ marginTop: "25px" }}>
+
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            flexWrap: "wrap",
+                            gap: "12px",
+                            marginBottom: "18px",
+                        }}
+                    >
+                        <div>
+                            <h2
+                                style={{
+                                    color: "#0b1f48",
+                                    fontWeight: 700,
+                                    marginBottom: "5px",
+                                }}
+                            >
+                                <FaChartLine className="me-2" />
+                                Gym Performance Analytics
+                            </h2>
+
+                            <p className="text-muted mb-0">
+                                Monitor revenue and membership performance.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* PERFORMANCE CARDS */}
+
+                    <div className="dashboard-grid">
+
+                        <div className="stat-card">
+                            <div className="card-circle green">
+                                <FaMoneyBillWave />
+                            </div>
+
+                            <small>Monthly Revenue</small>
+
+                            <h2>
+                                {formatCurrency(analytics.monthlyRevenue)}
+                            </h2>
+                        </div>
+
+                        <div className="stat-card">
+                            <div className="card-circle blue">
+                                <FaUserPlus />
+                            </div>
+
+                            <small>New Members This Month</small>
+
+                            <h2>{analytics.newMembersThisMonth}</h2>
+                        </div>
+
+                    </div>
+
+                    {/* PERFORMANCE CHARTS */}
+
+                    <div
+                        className="dashboard-bottom"
+                        style={{ marginTop: "20px" }}
+                    >
+
+                        {/* REVENUE CHART */}
+
+                        <div className="dashboard-panel">
+
+                            <div className="panel-header">
+                                <h3>Monthly Revenue</h3>
+                            </div>
+
+                            <p className="text-muted">
+                                Revenue for the last six months
+                            </p>
+
+                            {monthlyData.length === 0 ? (
+                                <p className="text-center text-muted py-5">
+                                    No revenue data available.
+                                </p>
+                            ) : (
+                                <div style={chartContainerStyle}>
+                                    {monthlyData.map((item, index) => {
+                                        const revenue = Number(
+                                            item.revenue || 0
+                                        );
+
+                                        const height =
+                                            (revenue / maxRevenue) * 130;
+
+                                        return (
+                                            <div
+                                                key={`${item.month}-${index}`}
+                                                style={barItemStyle}
+                                            >
+                                                <small
+                                                    style={{
+                                                        fontSize: "11px",
+                                                        fontWeight: 600,
+                                                        textAlign: "center",
+                                                        wordBreak: "break-word",
+                                                    }}
+                                                >
+                                                    {revenue > 0
+                                                        ? formatCurrency(revenue)
+                                                        : "₱0"}
+                                                </small>
+
+                                                <div
+                                                    title={`${item.month}: ${formatCurrency(revenue)}`}
+                                                    style={{
+                                                        width: "65%",
+                                                        maxWidth: "55px",
+                                                        height: `${Math.max(
+                                                            height,
+                                                            4
+                                                        )}px`,
+                                                        background: "#2563eb",
+                                                        borderRadius:
+                                                            "7px 7px 0 0",
+                                                        transition:
+                                                            "height 0.3s ease",
+                                                    }}
+                                                />
+
+                                                <small
+                                                    style={{
+                                                        fontSize: "11px",
+                                                        color: "#666",
+                                                        textAlign: "center",
+                                                    }}
+                                                >
+                                                    {item.month}
+                                                </small>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+
+                        </div>
+
+                        {/* NEW MEMBERS CHART */}
+
+                        <div className="dashboard-panel">
+
+                            <div className="panel-header">
+                                <h3>New Member Registrations</h3>
+                            </div>
+
+                            <p className="text-muted">
+                                New members registered in the last six months
+                            </p>
+
+                            {monthlyData.length === 0 ? (
+                                <p className="text-center text-muted py-5">
+                                    No registration data available.
+                                </p>
+                            ) : (
+                                <div style={chartContainerStyle}>
+                                    {monthlyData.map((item, index) => {
+                                        const count = Number(
+                                            item.newMembers || 0
+                                        );
+
+                                        const height =
+                                            (count / maxNewMembers) * 130;
+
+                                        return (
+                                            <div
+                                                key={`${item.month}-${index}`}
+                                                style={barItemStyle}
+                                            >
+                                                <small
+                                                    style={{
+                                                        fontSize: "12px",
+                                                        fontWeight: 600,
+                                                    }}
+                                                >
+                                                    {count}
+                                                </small>
+
+                                                <div
+                                                    title={`${item.month}: ${count} new members`}
+                                                    style={{
+                                                        width: "65%",
+                                                        maxWidth: "55px",
+                                                        height: `${Math.max(
+                                                            height,
+                                                            4
+                                                        )}px`,
+                                                        background: "#16a34a",
+                                                        borderRadius:
+                                                            "7px 7px 0 0",
+                                                        transition:
+                                                            "height 0.3s ease",
+                                                    }}
+                                                />
+
+                                                <small
+                                                    style={{
+                                                        fontSize: "11px",
+                                                        color: "#666",
+                                                        textAlign: "center",
+                                                    }}
+                                                >
+                                                    {item.month}
+                                                </small>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
+
+            {/* ================================== */}
+            {/* REPORTS AND GYM INFORMATION */}
+            {/* ================================== */}
+
+            <div className="dashboard-bottom">
+
+                {/* REPORTS */}
+
+                <div className="dashboard-panel">
+
+                    <div className="panel-header">
+                        <h3>Reports</h3>
+                    </div>
+
+                    <button
+                        className="action-btn"
+                        onClick={() => navigate("/members")}
+                    >
+                        <FaFileAlt />
+                        Member List
+                    </button>
+
+                    <button
+                        className="action-btn"
+                        onClick={() => navigate("/memberships?status=active")}
+                    >
+                        <FaFileAlt />
+                        Active Memberships
+                    </button>
+
+                    <button
+                        className="action-btn"
+                        onClick={() => navigate("/memberships?status=expired")}
+                    >
+                        <FaFileAlt />
+                        Expired Memberships
+                    </button>
+
+                    <button
+                        className="action-btn"
+                        onClick={() => navigate("/payments")}
+                    >
+                        <FaFileAlt />
+                        Payment History
+                    </button>
+
+                </div>
+
+                {/* GYM INFORMATION */}
+
+                <div className="dashboard-panel">
+
+                    <div className="panel-header">
+                        <h3>Gym Information</h3>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Status</span>
+                        <strong className={gymStatusClass}>
+                            {gymStatusText}
+                        </strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Business Days</span>
+                        <strong>Monday - Saturday</strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Operating Hours</span>
+                        <strong>
+                            {openingTime} - {closingTime}
+                        </strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Sunday</span>
+                        <strong>CLOSED</strong>
+                    </div>
+
+                    <hr />
+
+                    <div className="overview-row">
+                        <span>Total Members</span>
+                        <strong>{dashboard.totalMembers}</strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Active Memberships</span>
+                        <strong>{dashboard.activeMemberships}</strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Expired Memberships</span>
+                        <strong>{dashboard.expiredMemberships}</strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Expiring Soon</span>
+                        <strong>{dashboard.expiringSoon}</strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>Total Revenue</span>
+                        <strong>
+                            {formatCurrency(dashboard.totalRevenue)}
+                        </strong>
+                    </div>
+
+                    <div className="overview-row">
+                        <span>This Month</span>
+                        <strong>
+                            {formatCurrency(dashboard.monthlyRevenue)}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {/* ================================== */}
+            {/* RECENT PAYMENTS */}
+            {/* ================================== */}
+
+            <div className="dashboard-panel mt-4">
+
+                <div className="panel-header">
+                    <h3>Recent Payments</h3>
+                </div>
+
+                <div className="table-responsive">
+
+                    <table className="table table-striped">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {dashboard.recentPayments.length === 0 ? (
+                                <tr>
+                                    <td colSpan="4" className="text-center">
+                                        No recent payments.
+                                    </td>
+                                </tr>
+                            ) : (
+                                dashboard.recentPayments.map((payment) => (
+                                    <tr key={payment.paymentID}>
+                                        <td>#{payment.paymentID}</td>
+
+                                        <td>{payment.member}</td>
+
+                                        <td>
+                                            {formatCurrency(payment.amount)}
+                                        </td>
+
+                                        <td>
+                                            {new Date(
+                                                payment.paymentDate
+                                            ).toLocaleDateString()}
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </DashboardLayout>
+    );
+}
+</file>
+
+<file path="src/pages/Login.jsx">
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+    FaDumbbell,
+    FaUser,
+    FaLock,
+    FaEye,
+    FaEyeSlash,
+} from "react-icons/fa";
+
+import api from "../api/api";
+import "../styles/Login.css";
+
+export default function Login() {
+    const navigate = useNavigate();
+
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+
+    async function handleLogin(e) {
+        e.preventDefault();
+
+        if (isLoading) return;
+
+        setError("");
+        setIsLoading(true);
+
+        try {
+            const response = await api.post("/Auth/login", {
+                username,
+                password,
+            });
+
+            localStorage.setItem("token", response.data.token);
+            localStorage.setItem("role", response.data.role);
+            localStorage.setItem("username", response.data.username);
+
+            navigate("/dashboard");
+        } catch {
+            setError("Invalid username or password.");
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return (
+        <div className="login-page">
+            {/* LEFT SIDE */}
+            <div className="login-left">
+                <div className="overlay">
+                    <FaDumbbell className="gym-icon" />
+
+                    <h1>FIT&FLEX</h1>
+                    <h3>Gym Membership Management System</h3>
+
+                    <p>
+                        Manage members, memberships and payments
+                        from one powerful dashboard.
+                    </p>
+                </div>
+            </div>
+
+            {/* RIGHT SIDE */}
+            <div className="login-right">
+                <div className="login-card">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue</p>
+
+                    {error && (
+                        <div className="alert alert-danger">
+                            {error}
+                        </div>
+                    )}
+
+                    <form onSubmit={handleLogin}>
+                        {/* USERNAME */}
+                        <div className="input-group-custom">
+                            <FaUser />
+
+                            <input
+                                type="text"
+                                placeholder="Username"
+                                value={username}
+                                onChange={(e) =>
+                                    setUsername(e.target.value)
+                                }
+                                autoComplete="username"
+                                required
+                                disabled={isLoading}
+                            />
+                        </div>
+
+                        {/* PASSWORD */}
+                        <div className="input-group-custom password-group">
+                            <FaLock />
+
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) =>
+                                    setPassword(e.target.value)
+                                }
+                                autoComplete="current-password"
+                                required
+                                disabled={isLoading}
+                            />
+
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() =>
+                                    setShowPassword((prev) => !prev)
+                                }
+                                aria-label={
+                                    showPassword
+                                        ? "Hide password"
+                                        : "Show password"
+                                }
+                                disabled={isLoading}
+                            >
+                                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                            </button>
+                        </div>
+
+                        {/* LOGIN BUTTON */}
+                        <button
+                            type="submit"
+                            className="login-btn"
+                            disabled={isLoading}
+                        >
+                            {isLoading ? (
+                                <>
+                                    <span
+                                        className="spinner-border spinner-border-sm me-2"
+                                        role="status"
+                                        aria-hidden="true"
+                                    ></span>
+                                    Logging in...
+                                </>
+                            ) : (
+                                "LOGIN"
+                            )}
+                        </button>
+
+                        <p className="mt-3 text-center">
+                            Don't have an account?{" "}
+                            <Link to="/register">Register Here</Link>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+}
+</file>
+
+<file path="src/pages/Members.jsx">
+import { useEffect, useState } from "react";
+import DashboardLayout from "../layouts/DashboardLayout";
+import api from "../api/api";
+
+import {
+    FaUsers,
+    FaUserPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch
+} from "react-icons/fa";
+
+export default function Members() {
+    const role = localStorage.getItem("role");
+
+    const emptyMember = {
+        firstName: "",
+        lastName: "",
+        gender: "",
+        birthDate: "",
+        phone: "",
+        email: "",
+        address: ""
+    };
+
+    const [members, setMembers] = useState([]);
+    const [search, setSearch] = useState("");
+    const [form, setForm] = useState(emptyMember);
+    const [editForm, setEditForm] = useState(emptyMember);
+    const [editingId, setEditingId] = useState(null);
+    const [showCreateModal, setShowCreateModal] = useState(false);
+
+    useEffect(() => {
+        loadMembers();
+    }, []);
+
+    async function loadMembers() {
+        try {
+            const res = await api.get("/Members");
+            setMembers(res.data);
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+
+        if (name === "phone") {
+            const numbersOnly = value.replace(/\D/g, "");
+            if (numbersOnly.length > 11) return;
+
+            setForm({ ...form, phone: numbersOnly });
+            return;
+        }
+
+        setForm({ ...form, [name]: value });
+    }
+
+    function handleEditChange(e) {
+        const { name, value } = e.target;
+
+        if (name === "phone") {
+            const numbersOnly = value.replace(/\D/g, "");
+            if (numbersOnly.length > 11) return;
+
+            setEditForm({ ...editForm, phone: numbersOnly });
+            return;
+        }
+
+        setEditForm({ ...editForm, [name]: value });
+    }
+
+    function closeCreateModal() {
+        setShowCreateModal(false);
+        setForm({ ...emptyMember });
+    }
+
+    async function saveMember(e) {
+        e.preventDefault();
+
+        try {
+            await api.post("/Members", form);
+            closeCreateModal();
+            await loadMembers();
+        } catch (err) {
+            console.log(err);
+
+            if (err.response) {
+                alert(err.response.data);
+            } else {
+                alert("Unable to add member.");
+            }
+        }
+    }
+
+    function editMember(member) {
+        setEditingId(member.memberID);
+
+        setEditForm({
+            firstName: member.firstName || "",
+            lastName: member.lastName || "",
+            gender: member.gender || "",
+            birthDate: member.birthDate
+                ? member.birthDate.substring(0, 10)
+                : "",
+            phone: member.phone || "",
+            email: member.email || "",
+            address: member.address || ""
+        });
+    }
+
+    async function updateMember(e) {
+        e.preventDefault();
+
+        try {
+            await api.put(`/Members/${editingId}`, editForm);
+            cancelEdit();
+            await loadMembers();
+        } catch (err) {
+            console.log(err);
+
+            if (err.response) {
+                alert(err.response.data);
+            } else {
+                alert("Unable to update member.");
+            }
+        }
+    }
+
+    function cancelEdit() {
+        setEditingId(null);
+        setEditForm({ ...emptyMember });
+    }
+
+    async function deleteMember(id) {
+        if (!window.confirm("Delete this member?")) return;
+
+        try {
+            await api.delete(`/Members/${id}`);
+            await loadMembers();
+        } catch (err) {
+            console.log(err);
+            alert("Unable to delete member.");
+        }
+    }
+
+    const filteredMembers = members.filter((member) =>
+        `${member.firstName} ${member.lastName}`
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+        (member.email || "")
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+        (member.phone || "")
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
+    const modalOverlayStyle = {
+        position: "fixed",
+        inset: 0,
+        backgroundColor: "rgba(0,0,0,0.55)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 1050,
+        padding: "24px",
+        overflowY: "auto"
+    };
+
+    const modalStyle = {
+        width: "100%",
+        maxWidth: "850px",
+        maxHeight: "90vh",
+        overflowY: "auto",
+        backgroundColor: "#fff",
+        borderRadius: "12px",
+        padding: "28px",
+        boxShadow: "0 12px 40px rgba(0,0,0,0.2)"
+    };
+
+    return (
+        <DashboardLayout>
+            {/* PAGE HEADING AND ADD BUTTON */}
+            <div className="dashboard-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <div>
+                    <h1>Members</h1>
+                    <p>Manage all registered gym members.</p>
+                </div>
+
+                <button
+                    type="button"
+                    className="btn btn-dark"
+                    onClick={() => setShowCreateModal(true)}
+                >
+                    <FaUserPlus className="me-2" />
+                    Add Member
+                </button>
+            </div>
+
+            {/* ADD MEMBER MODAL */}
+            {showCreateModal && (
+                <div
+                    style={modalOverlayStyle}
+                    onClick={closeCreateModal}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Add Member"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="panel-title mb-4">
+                            <h4 className="mb-0">
+                                <FaUserPlus className="me-2" />
+                                Add New Member
+                            </h4>
+                        </div>
+
+                        <form onSubmit={saveMember}>
+                            <div className="mb-3">
+                                <label className="form-label">First Name</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="First Name"
+                                    name="firstName"
+                                    value={form.firstName}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Last Name</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="Last Name"
+                                    name="lastName"
+                                    value={form.lastName}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Gender</label>
+                                <select
+                                    className="form-select"
+                                    name="gender"
+                                    value={form.gender}
+                                    onChange={handleChange}
+                                    required
+                                >
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Birth Date</label>
+                                <input
+                                    type="date"
+                                    className="form-control"
+                                    name="birthDate"
+                                    value={form.birthDate}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    className="form-control"
+                                    placeholder="09XXXXXXXXX"
+                                    name="phone"
+                                    value={form.phone}
+                                    onChange={handleChange}
+                                    maxLength="11"
+                                    pattern="09[0-9]{9}"
+                                    title="Phone number must contain exactly 11 digits and start with 09."
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Email Address</label>
+                                <input
+                                    type="email"
+                                    className="form-control"
+                                    placeholder="Email Address"
+                                    name="email"
+                                    value={form.email}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="form-label">Complete Address</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="Complete Address"
+                                    name="address"
+                                    value={form.address}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="d-flex justify-content-end gap-2 border-top pt-3">
+    <button type="submit" className="btn btn-dark">
+        <FaUserPlus className="me-2" />
+        Add Member
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={closeCreateModal}
+    >
+        Close
+    </button>
+</div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* MEMBERS TABLE */}
+            <div className="dashboard-panel">
+                <div className="panel-title d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <span>
+                        <FaUsers className="me-2" />
+                        Registered Members
+                    </span>
+
+                    <div style={{ width: "100%", maxWidth: "320px" }}>
+                        <div className="input-group">
+                            <span className="input-group-text">
+                                <FaSearch />
+                            </span>
+
+                            <input
+                                className="form-control"
+                                placeholder="Search member..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="table-responsive">
+                    <table className="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Gender</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th style={{ width: "140px" }}>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+    {filteredMembers.length === 0 ? (
+        <tr>
+            <td colSpan="8" className="text-center py-4">
+                No members found.
+            </td>
+        </tr>
+    ) : (
+        filteredMembers.map((member) => (
+            <tr key={member.memberID}>
+                <td>{member.memberID}</td>
+
+                <td>
+                    <strong>
+                        {member.firstName} {member.lastName}
+                    </strong>
+                </td>
+
+                <td>{member.gender}</td>
+                <td>{member.email}</td>
+                <td>{member.phone}</td>
+
+                <td style={{ maxWidth: "250px", whiteSpace: "normal" }}>
+                    {member.address}
+                </td>
+
+                <td>
+                    <span
+                        className={`badge ${
+                            (member.status || "").toLowerCase() === "active"
+                                ? "bg-success"
+                                : "bg-danger"
+                        }`}
+                        style={{
+                            padding: "5px 10px",
+                            borderRadius: "6px",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: "#fff",
+                        }}
+                    >
+                        {member.status || "Inactive"}
+                    </span>
+                </td>
+
+                <td>
+                    <button
+                        type="button"
+                        className="btn btn-warning btn-sm me-2"
+                        onClick={() => editMember(member)}
+                        title="Edit Member"
+                    >
+                        <FaEdit />
+                    </button>
+
+                    {role === "Admin" && (
+                        <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            onClick={() => deleteMember(member.memberID)}
+                            title="Delete Member"
+                        >
+                            <FaTrash />
+                        </button>
+                    )}
+                </td>
+            </tr>
+        ))
+    )}
+</tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* EDIT MEMBER MODAL */}
+            {editingId !== null && (
+                <div
+                    style={modalOverlayStyle}
+                    onClick={cancelEdit}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Edit Member"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="panel-title mb-4">
+                            <h4 className="mb-0">
+                                <FaEdit className="me-2" />
+                                Edit Member
+                            </h4>
+                        </div>
+
+                        <form onSubmit={updateMember}>
+                            <div className="mb-3">
+                                <label className="form-label">First Name</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    name="firstName"
+                                    value={editForm.firstName}
+                                    onChange={handleEditChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Last Name</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    name="lastName"
+                                    value={editForm.lastName}
+                                    onChange={handleEditChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Gender</label>
+                                <select
+                                    className="form-select"
+                                    name="gender"
+                                    value={editForm.gender}
+                                    onChange={handleEditChange}
+                                    required
+                                >
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Birth Date</label>
+                                <input
+                                    type="date"
+                                    className="form-control"
+                                    name="birthDate"
+                                    value={editForm.birthDate}
+                                    onChange={handleEditChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    className="form-control"
+                                    placeholder="09XXXXXXXXX"
+                                    name="phone"
+                                    value={editForm.phone}
+                                    onChange={handleEditChange}
+                                    maxLength="11"
+                                    pattern="09[0-9]{9}"
+                                    title="Phone number must contain exactly 11 digits and start with 09."
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-3">
+                                <label className="form-label">Email Address</label>
+                                <input
+                                    type="email"
+                                    className="form-control"
+                                    name="email"
+                                    value={editForm.email}
+                                    onChange={handleEditChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="form-label">Complete Address</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    name="address"
+                                    value={editForm.address}
+                                    onChange={handleEditChange}
+                                    required
+                                />
+                            </div>
+
+                            <div className="d-flex justify-content-end gap-2 border-top pt-3">
+    <button type="submit" className="btn btn-dark">
+        <FaEdit className="me-2" />
+        Update Member
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={cancelEdit}
+    >
+        Close
+    </button>
+</div>
+                        </form>
+                    </div>
+                </div>
+            )}
+        </DashboardLayout>
+    );
+}
+</file>
+
+<file path="src/pages/Payments.jsx">
+import { useEffect, useState } from "react";
+import DashboardLayout from "../layouts/DashboardLayout";
+import api from "../api/api";
+import {
+    FaMoneyBillWave,
+    FaPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch,
+} from "react-icons/fa";
+
+const emptyPayment = {
+    memberID: "",
+    membershipID: "",
+    amount: "",
+};
+
+const overlayStyle = {
+    position: "fixed",
+    inset: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.55)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1050,
+    padding: "20px",
+    overflowY: "auto",
+};
+
+const modalStyle = {
+    width: "100%",
+    maxWidth: "850px",
+    maxHeight: "90vh",
+    overflowY: "auto",
+    backgroundColor: "#fff",
+    borderRadius: "16px",
+    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)",
+};
+
+const fieldStyle = {
+    marginBottom: "20px",
+};
+
+function PaymentModal({ title, children, onClose }) {
+    return (
+        <div style={overlayStyle} onClick={onClose}>
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={title}
+                style={modalStyle}
+                onClick={(event) => event.stopPropagation()}
+            >
+                <div style={{ padding: "32px" }}>
+                    <h4
+                        style={{
+                            color: "#081C45",
+                            fontWeight: 700,
+                            marginBottom: "24px",
+                        }}
+                    >
+                        {title}
+                    </h4>
+                    {children}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default function Payments() {
+    const role = localStorage.getItem("role");
+
+    const [payments, setPayments] = useState([]);
+    const [members, setMembers] = useState([]);
+    const [memberships, setMemberships] = useState([]);
+    const [plans, setPlans] = useState([]);
+
+    const [form, setForm] = useState({ ...emptyPayment });
+    const [editForm, setEditForm] = useState({ ...emptyPayment });
+
+    const [editingId, setEditingId] = useState(null);
+    const [showCreateModal, setShowCreateModal] = useState(false);
+    const [search, setSearch] = useState("");
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+    async function loadData() {
+        try {
+            const [
+                paymentRes,
+                memberRes,
+                membershipRes,
+                planRes,
+            ] = await Promise.all([
+                api.get("/Payments"),
+                api.get("/Members"),
+                api.get("/Memberships"),
+                api.get("/MembershipPlans"),
+            ]);
+
+            setPayments(paymentRes.data);
+            setMembers(memberRes.data);
+            setPlans(planRes.data);
+
+            const availableMemberships = membershipRes.data.filter(
+                (membership) =>
+                    membership.status === "Active" &&
+                    !membership.isPaid
+            );
+
+            setMemberships(availableMemberships);
+        } catch (err) {
+            console.error(err);
+            alert("Unable to load payment data.");
+        }
+    }
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+
+        if (name === "memberID") {
+            const membership = memberships.find(
+                (item) => Number(item.memberID) === Number(value)
+            );
+
+            if (!membership) {
+                setForm((previous) => ({
+                    ...previous,
+                    memberID: value,
+                    membershipID: "",
+                    amount: "",
+                }));
+                return;
+            }
+
+            const plan = plans.find(
+                (item) =>
+                    Number(item.planID) === Number(membership.planID)
+            );
+
+            setForm((previous) => ({
+                ...previous,
+                memberID: value,
+                membershipID: String(membership.membershipID),
+                amount: plan ? String(plan.price) : "",
+            }));
+
+            return;
+        }
+
+        setForm((previous) => ({
+            ...previous,
+            [name]: value,
+        }));
+    }
+
+    function handleEditChange(e) {
+        const { name, value } = e.target;
+
+        setEditForm((previous) => ({
+            ...previous,
+            [name]: value,
+        }));
+    }
+
+    function closeCreateModal() {
+        setShowCreateModal(false);
+        setForm({ ...emptyPayment });
+    }
+
+    function cancelEdit() {
+        setEditingId(null);
+        setEditForm({ ...emptyPayment });
+    }
+
+    async function savePayment(e) {
+        e.preventDefault();
+
+        if (!form.memberID || !form.membershipID || !form.amount) {
+            alert("Please select a member with an unpaid active membership.");
+            return;
+        }
+
+        try {
+            const payload = {
+                memberID: Number(form.memberID),
+                membershipID: Number(form.membershipID),
+                amount: Number(form.amount),
+            };
+
+            await api.post("/Payments", payload);
+
+            closeCreateModal();
+            await loadData();
+
+            alert("Payment recorded successfully.");
+        } catch (err) {
+            console.error(err);
+
+            alert(
+                err.response
+                    ? JSON.stringify(err.response.data)
+                    : err.message || "Unable to record payment."
+            );
+        }
+    }
+
+    function editPayment(payment) {
+        setEditingId(payment.paymentID);
+
+        setEditForm({
+            memberID: payment.member
+                ? String(payment.member.memberID)
+                : String(payment.memberID ?? ""),
+            membershipID: payment.membership
+                ? String(payment.membership.membershipID)
+                : String(payment.membershipID ?? ""),
+            amount: String(payment.amount ?? ""),
+        });
+    }
+
+    async function updatePayment(e) {
+        e.preventDefault();
+
+        if (
+            editForm.amount === "" ||
+            !Number.isFinite(Number(editForm.amount)) ||
+            Number(editForm.amount) < 0
+        ) {
+            alert("Please enter a valid payment amount.");
+            return;
+        }
+
+        try {
+            const payload = {
+                memberID: Number(editForm.memberID),
+                membershipID: Number(editForm.membershipID),
+                amount: Number(editForm.amount),
+            };
+
+            await api.put(`/Payments/${editingId}`, payload);
+
+            cancelEdit();
+            await loadData();
+
+            alert("Payment updated successfully.");
+        } catch (err) {
+            console.error(err);
+
+            alert(
+                err.response
+                    ? JSON.stringify(err.response.data)
+                    : err.message || "Unable to update payment."
+            );
+        }
+    }
+
+    async function deletePayment(id) {
+        if (!window.confirm("Delete this payment?")) return;
+
+        try {
+            await api.delete(`/Payments/${id}`);
+            await loadData();
+            alert("Payment deleted successfully.");
+        } catch (err) {
+            console.error(err);
+            alert("Unable to delete payment.");
+        }
+    }
+
+    function getMemberName(payment) {
+        const member =
+            payment.member ||
+            members.find(
+                (item) =>
+                    Number(item.memberID) === Number(payment.memberID)
+            );
+
+        return member
+            ? `${member.firstName} ${member.lastName}`
+            : payment.memberID ?? "Unknown Member";
+    }
+
+    function getMembershipName(payment) {
+        if (payment.membership) {
+            return payment.membership.plan ||
+                payment.membership.membershipPlan?.planName ||
+                `#${payment.membership.membershipID}`;
+        }
+
+        return `#${payment.membershipID}`;
+    }
+
+    const filteredPayments = payments.filter((payment) =>
+        getMemberName(payment)
+            .toString()
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
+    return (
+        <DashboardLayout>
+            {/* PAGE HEADER */}
+            <div
+                className="page-header"
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "16px",
+                    marginBottom: "24px",
+                }}
+            >
+                <div>
+                    <h1>
+                        <FaMoneyBillWave className="me-2" />
+                        Payments
+                    </h1>
+                    <p>Record and manage member payments.</p>
+                </div>
+
+                <button
+                    type="button"
+                    className="btn btn-dark"
+                    onClick={() => setShowCreateModal(true)}
+                >
+                    <FaPlus className="me-2" />
+                    Record Payment
+                </button>
+            </div>
+
+            {/* CREATE PAYMENT MODAL */}
+            {showCreateModal && (
+                <PaymentModal
+                    title="Record Payment"
+                    onClose={closeCreateModal}
+                >
+                    <form onSubmit={savePayment}>
+                        <div style={fieldStyle}>
+                            <label className="form-label">Member</label>
+                            <select
+                                className="form-select"
+                                name="memberID"
+                                value={form.memberID}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="">Select Member</option>
+
+                                {memberships.map((membership) => {
+                                    const member =
+                                        membership.member ||
+                                        members.find(
+                                            (item) =>
+                                                Number(item.memberID) ===
+                                                Number(membership.memberID)
+                                        );
+
+                                    return (
+                                        <option
+                                            key={membership.membershipID}
+                                            value={membership.memberID}
+                                        >
+                                            {member
+                                                ? `${member.firstName} ${member.lastName}`
+                                                : `Member #${membership.memberID}`}
+                                        </option>
+                                    );
+                                })}
+                            </select>
+
+                            {memberships.length === 0 && (
+                                <small className="text-muted">
+                                    No unpaid active memberships are available.
+                                </small>
+                            )}
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">Membership</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={
+                                    memberships.find(
+                                        (item) =>
+                                            Number(item.membershipID) ===
+                                            Number(form.membershipID)
+                                    )?.membershipPlan?.planName ||
+                                    plans.find(
+                                        (plan) =>
+                                            Number(plan.planID) ===
+                                            Number(
+                                                memberships.find(
+                                                    (item) =>
+                                                        Number(item.membershipID) ===
+                                                        Number(form.membershipID)
+                                                )?.planID
+                                            )
+                                    )?.planName ||
+                                    ""
+                                }
+                                readOnly
+                                placeholder="Select a member first"
+                            />
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">Amount (₱)</label>
+                            <input
+                                type="number"
+                                className="form-control"
+                                value={form.amount}
+                                readOnly
+                                placeholder="Automatically determined by plan"
+                            />
+                        </div>
+
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "flex-end",
+                                gap: "10px",
+                                flexWrap: "wrap",
+                                marginTop: "28px",
+                            }}
+                        >
+                            <button
+                                type="submit"
+                                className="btn btn-dark"
+                                disabled={
+                                    memberships.length === 0 ||
+                                    !form.membershipID
+                                }
+                            >
+                                <FaPlus className="me-2" />
+                                Record Payment
+                            </button>
+
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={closeCreateModal}
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </form>
+                </PaymentModal>
+            )}
+
+            {/* PAYMENT HISTORY */}
+            <div className="page-card">
+                <div
+                    className="card-header-custom"
+                    style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "16px",
+                        flexWrap: "wrap",
+                    }}
+                >
+                    <h4>Payment History</h4>
+
+                    <div
+                        className="search-box"
+                        style={{ minWidth: "220px", maxWidth: "320px" }}
+                    >
+                        <FaSearch className="search-icon" />
+                        <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Search member..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
+                </div>
+
+                <div className="table-responsive">
+                    <table className="table custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Member</th>
+                                <th>Membership</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th style={{ minWidth: "120px" }}>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {filteredPayments.length === 0 ? (
+                                <tr>
+                                    <td
+                                        colSpan="6"
+                                        className="text-center py-5"
+                                    >
+                                        No payments found.
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredPayments.map((payment) => (
+                                    <tr key={payment.paymentID}>
+                                        <td>
+                                            <strong>
+                                                #{payment.paymentID}
+                                            </strong>
+                                        </td>
+
+                                        <td>{getMemberName(payment)}</td>
+
+                                        <td>{getMembershipName(payment)}</td>
+
+                                        <td>
+                                            <strong>
+                                                ₱
+                                                {Number(
+                                                    payment.amount
+                                                ).toLocaleString("en-PH", {
+                                                    minimumFractionDigits: 2,
+                                                    maximumFractionDigits: 2,
+                                                })}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            {payment.paymentDate
+                                                ? new Date(
+                                                      payment.paymentDate
+                                                  ).toLocaleDateString()
+                                                : "-"}
+                                        </td>
+
+                                        <td>
+                                            <div
+                                                style={{
+                                                    display: "flex",
+                                                    gap: "8px",
+                                                    flexWrap: "wrap",
+                                                }}
+                                            >
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-warning btn-sm"
+                                                    title="Edit Payment"
+                                                    aria-label="Edit Payment"
+                                                    onClick={() =>
+                                                        editPayment(payment)
+                                                    }
+                                                >
+                                                    <FaEdit />
+                                                </button>
+
+                                                {role === "Admin" && (
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-danger btn-sm"
+                                                        title="Delete Payment"
+                                                        aria-label="Delete Payment"
+                                                        onClick={() =>
+                                                            deletePayment(
+                                                                payment.paymentID
+                                                            )
+                                                        }
+                                                    >
+                                                        <FaTrash />
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* EDIT PAYMENT MODAL */}
+            {editingId !== null && (
+                <PaymentModal
+                    title={
+                        <>
+                            <FaEdit className="me-2" />
+                            Edit Payment
+                        </>
+                    }
+                    onClose={cancelEdit}
+                >
+                    <form onSubmit={updatePayment}>
+                        <div style={fieldStyle}>
+                            <label className="form-label">Member</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={getMemberName({
+                                    memberID: editForm.memberID,
+                                })}
+                                readOnly
+                            />
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">Membership</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={
+                                    getMembershipName({
+                                        membershipID: editForm.membershipID,
+                                    })
+                                }
+                                readOnly
+                            />
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">Amount (₱)</label>
+                            <input
+                                type="number"
+                                className="form-control"
+                                name="amount"
+                                value={editForm.amount}
+                                onChange={handleEditChange}
+                                min="0"
+                                step="0.01"
+                                required
+                            />
+                        </div>
+
+                        <div className="d-flex justify-content-end gap-2 mt-4">
+    <button type="submit" className="btn btn-dark">
+        Update
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={cancelEdit}
+    >
+        Close
+    </button>
+</div>
+                    </form>
+                </PaymentModal>
+            )}
+        </DashboardLayout>
+    );
+}
+</file>
+
+<file path="src/pages/MembershipPlans.jsx">
+import { useEffect, useState } from "react";
+import DashboardLayout from "../layouts/DashboardLayout";
+import api from "../api/api";
+import {
+    FaClipboardList,
+    FaPlus,
+    FaEdit,
+    FaTrash,
+    FaSearch
+} from "react-icons/fa";
+import "../styles/form.css";
+
+const MONTHLY_PRICE = 3000;
+const WALK_IN_PRICE = 100;
+
+const emptyPlan = {
+    planName: "",
+    durationMonths: "",
+    price: ""
+};
+
+export default function MembershipPlans() {
+    const role = localStorage.getItem("role");
+
+    const [plans, setPlans] = useState([]);
+    const [search, setSearch] = useState("");
+    const [form, setForm] = useState({ ...emptyPlan });
+    const [editForm, setEditForm] = useState({ ...emptyPlan });
+    const [editingId, setEditingId] = useState(null);
+    const [showCreateModal, setShowCreateModal] = useState(false);
+
+    useEffect(() => {
+        loadPlans();
+    }, []);
+
+    async function loadPlans() {
+        try {
+            const res = await api.get("/MembershipPlans");
+            setPlans(res.data);
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    function getDefaultPrice(planName, durationMonths) {
+        const duration = Number(durationMonths);
+
+        if (planName === "Walk-in") return WALK_IN_PRICE;
+
+        if (planName === "Monthly" || planName === "Yearly") {
+            if (!duration || duration <= 0) return "";
+            return duration * MONTHLY_PRICE;
+        }
+
+        return "";
+    }
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+
+        if (name === "planName") {
+            if (value === "Walk-in") {
+                setForm({
+                    planName: "Walk-in",
+                    durationMonths: "0",
+                    price: WALK_IN_PRICE
+                });
+            } else {
+                setForm({
+                    planName: value,
+                    durationMonths: "",
+                    price: ""
+                });
+            }
+            return;
+        }
+
+        if (name === "durationMonths") {
+            setForm({
+                ...form,
+                durationMonths: value,
+                price: getDefaultPrice(form.planName, value)
+            });
+        }
+    }
+
+    function resetAddForm() {
+        setForm({ ...emptyPlan });
+    }
+
+    function closeCreateModal() {
+        setShowCreateModal(false);
+        resetAddForm();
+    }
+
+    async function savePlan(e) {
+        e.preventDefault();
+
+        if (!form.planName) {
+            alert("Please select a membership type.");
+            return;
+        }
+
+        if (form.planName !== "Walk-in" && !form.durationMonths) {
+            alert("Please select a duration.");
+            return;
+        }
+
+        if (form.price === "" || form.price === null || form.price === undefined) {
+            alert("Please select a duration first.");
+            return;
+        }
+
+        try {
+            const payload = {
+                planName: form.planName,
+                durationMonths:
+                    form.planName === "Walk-in"
+                        ? 0
+                        : Number(form.durationMonths),
+                price: Number(form.price)
+            };
+
+            await api.post("/MembershipPlans", payload);
+
+            alert("Membership plan added successfully.");
+            closeCreateModal();
+            await loadPlans();
+        } catch (err) {
+            console.log(err);
+
+            if (err.response) {
+                const message =
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : "Unable to add membership plan.";
+                alert(message);
+            } else {
+                alert("Unable to add membership plan.");
+            }
+        }
+    }
+
+    function editPlan(plan) {
+        setEditingId(plan.planID);
+
+        setEditForm({
+            planName: plan.planName,
+            durationMonths:
+                plan.planName === "Walk-in"
+                    ? "0"
+                    : String(plan.durationMonths),
+            price: plan.price
+        });
+    }
+
+    function handleEditChange(e) {
+        const { name, value } = e.target;
+
+        if (name === "planName") {
+            if (value === "Walk-in") {
+                setEditForm({
+                    planName: "Walk-in",
+                    durationMonths: "0",
+                    price: WALK_IN_PRICE
+                });
+            } else {
+                setEditForm({
+                    planName: value,
+                    durationMonths: "",
+                    price: ""
+                });
+            }
+            return;
+        }
+
+        if (name === "durationMonths") {
+            setEditForm({
+                ...editForm,
+                durationMonths: value,
+                price: getDefaultPrice(editForm.planName, value)
+            });
+            return;
+        }
+
+        if (name === "price") {
+            setEditForm({
+                ...editForm,
+                price: value
+            });
+        }
+    }
+
+    async function updatePlan(e) {
+        e.preventDefault();
+
+        if (editingId === null) return;
+
+        if (!editForm.planName) {
+            alert("Please select a membership type.");
+            return;
+        }
+
+        if (editForm.planName !== "Walk-in" && !editForm.durationMonths) {
+            alert("Please select a duration.");
+            return;
+        }
+
+        if (editForm.price === "" || editForm.price === null || editForm.price === undefined) {
+            alert("Please enter a valid price.");
+            return;
+        }
+
+        try {
+            const payload = {
+                planName: editForm.planName,
+                durationMonths:
+                    editForm.planName === "Walk-in"
+                        ? 0
+                        : Number(editForm.durationMonths),
+                price: Number(editForm.price)
+            };
+
+            await api.put(`/MembershipPlans/${editingId}`, payload);
+
+            alert("Membership plan updated successfully.");
+            cancelEdit();
+            await loadPlans();
+        } catch (err) {
+            console.log(err);
+
+            if (err.response) {
+                const message =
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : "Unable to update membership plan.";
+                alert(message);
+            } else {
+                alert("Unable to update membership plan.");
+            }
+        }
+    }
+
+    function cancelEdit() {
+        setEditingId(null);
+        setEditForm({ ...emptyPlan });
+    }
+
+    async function deletePlan(id) {
+        if (!window.confirm("Delete this membership plan?")) return;
+
+        try {
+            await api.delete(`/MembershipPlans/${id}`);
+            await loadPlans();
+        } catch (err) {
+            console.log(err);
+            alert("Unable to delete membership plan.");
+        }
+    }
+
+    const filteredPlans = plans.filter((plan) =>
+        `${plan.planName} ${plan.durationMonths} ${plan.price}`
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
+    const overlayStyle = {
+        position: "fixed",
+        inset: 0,
+        zIndex: 1050,
+        backgroundColor: "rgba(0,0,0,0.55)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "24px",
+        overflowY: "auto"
+    };
+
+    const modalStyle = {
+        width: "100%",
+        maxWidth: "850px",
+        maxHeight: "90vh",
+        overflowY: "auto",
+        backgroundColor: "#fff",
+        borderRadius: "12px",
+        padding: "28px",
+        boxShadow: "0 12px 40px rgba(0,0,0,0.2)"
+    };
+
+    function PlanFields({ values, onChange, editing = false }) {
+        return (
+            <>
+                <div className="mb-3">
+                    <label className="form-label">Plan Name</label>
+                    <select
+                        className="form-select"
+                        name="planName"
+                        value={values.planName}
+                        onChange={onChange}
+                        required
+                    >
+                        <option value="">Select Plan</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                        <option value="Walk-in">Walk-in</option>
+                    </select>
+                </div>
+
+                <div className="mb-3">
+                    <label className="form-label">Duration</label>
+                    <select
+                        className="form-select"
+                        name="durationMonths"
+                        value={values.durationMonths}
+                        onChange={onChange}
+                        disabled={!values.planName || values.planName === "Walk-in"}
+                        required={values.planName !== "Walk-in"}
+                    >
+                        <option value="">Select Duration</option>
+
+                        {values.planName === "Monthly" &&
+                            Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+                                <option key={n} value={n}>
+                                    {n} {n === 1 ? "Month" : "Months"}
+                                </option>
+                            ))}
+
+                        {values.planName === "Yearly" &&
+                            [12, 24, 36, 48, 60].map((n) => (
+                                <option key={n} value={n}>
+                                    {n} Months
+                                </option>
+                            ))}
+
+                        {values.planName === "Walk-in" && (
+                            <option value="0">Walk-in</option>
+                        )}
+                    </select>
+                </div>
+
+                <div className="mb-4">
+                    <label className="form-label">Price (₱)</label>
+                    <input
+                        type="number"
+                        className="form-control"
+                        name="price"
+                        value={values.price}
+                        onChange={onChange}
+                        min="0"
+                        step="0.01"
+                        readOnly={!editing}
+                        required
+                    />
+                    <small className="text-muted">
+                        {editing
+                            ? "The Admin can change the price when editing."
+                            : "Price is calculated automatically based on the selected plan and duration."}
+                    </small>
+                </div>
+            </>
+        );
+    }
+
+    return (
+        <DashboardLayout>
+            <div className="page-container">
+                {/* PAGE HEADER */}
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <h1 className="page-title">
+                            <FaClipboardList className="me-2" />
+                            Membership Plans
+                        </h1>
+                        <p className="page-subtitle">
+                            Manage available gym membership plans.
+                        </p>
+                    </div>
+
+                    {role === "Admin" && (
+                        <button
+                            type="button"
+                            className="btn btn-dark"
+                            onClick={() => setShowCreateModal(true)}
+                        >
+                            <FaPlus className="me-2" />
+                            Add Plan
+                        </button>
+                    )}
+                </div>
+
+                {/* ADD PLAN MODAL */}
+                {showCreateModal && role === "Admin" && (
+                    <div
+                        style={overlayStyle}
+                        onClick={closeCreateModal}
+                    >
+                        <div
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label="Add Membership Plan"
+                            style={modalStyle}
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <h4 className="mb-4">
+                                <FaPlus className="me-2" />
+                                Add Membership Plan
+                            </h4>
+
+                            <form onSubmit={savePlan}>
+                                <PlanFields
+                                    values={form}
+                                    onChange={handleChange}
+                                />
+
+                                <div className="d-flex justify-content-end gap-2 border-top pt-3">
+    <button type="submit" className="btn btn-dark">
+        <FaPlus className="me-2" />
+        Add Plan
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={closeCreateModal}
+    >
+        Close
+    </button>
+</div>
+                            </form>
+                        </div>
+                    </div>
+                )}
+
+                {/* PLANS TABLE */}
+                <div className="dashboard-panel">
+                    <div className="panel-title d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <span>
+                            <FaClipboardList className="me-2" />
+                            Available Membership Plans
+                        </span>
+
+                        <div style={{ width: "100%", maxWidth: "320px" }}>
+                            <div className="input-group">
+                                <span className="input-group-text">
+                                    <FaSearch />
+                                </span>
+                                <input
+                                    className="form-control"
+                                    placeholder="Search plans..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="table-responsive">
+                        <table className="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Plan Name</th>
+                                    <th>Duration</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {filteredPlans.length === 0 ? (
+                                    <tr>
+                                        <td colSpan="5" className="text-center py-4">
+                                            No membership plans found.
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    filteredPlans.map((plan) => (
+                                        <tr key={plan.planID}>
+                                            <td>{plan.planID}</td>
+                                            <td>{plan.planName}</td>
+                                            <td>
+                                                {plan.planName === "Walk-in"
+                                                    ? "Walk-in"
+                                                    : `${plan.durationMonths} Months`}
+                                            </td>
+                                            <td>
+                                                ₱{Number(plan.price).toLocaleString("en-PH", {
+                                                    minimumFractionDigits: 2,
+                                                    maximumFractionDigits: 2
+                                                })}
+                                            </td>
+                                            <td>
+                                                {role === "Admin" && (
+                                                    <>
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-warning btn-sm me-2"
+                                                            onClick={() => editPlan(plan)}
+                                                            title="Edit Plan"
+                                                        >
+                                                            <FaEdit />
+                                                        </button>
+
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-danger btn-sm"
+                                                            onClick={() => deletePlan(plan.planID)}
+                                                            title="Delete Plan"
+                                                        >
+                                                            <FaTrash />
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {/* EDIT PLAN MODAL */}
+                {editingId !== null && role === "Admin" && (
+                    <div
+                        style={overlayStyle}
+                        onClick={cancelEdit}
+                    >
+                        <div
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label="Edit Membership Plan"
+                            style={modalStyle}
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <h4 className="mb-4">
+                                <FaEdit className="me-2" />
+                                Edit Membership Plan
+                            </h4>
+
+                            <form onSubmit={updatePlan}>
+                                <PlanFields
+                                    values={editForm}
+                                    onChange={handleEditChange}
+                                    editing
+                                />
+
+                                <div className="d-flex justify-content-end gap-2 border-top pt-3">
+    <button type="submit" className="btn btn-dark">
+        <FaEdit className="me-2" />
+        Update Plan
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={cancelEdit}
+    >
+        Close
+    </button>
+</div>
+                            </form>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </DashboardLayout>
+    );
+}
+</file>
+
+<file path="src/pages/Memberships.jsx">
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import DashboardLayout from "../layouts/DashboardLayout";
+import api from "../api/api";
+import { FaEdit, FaTrash, FaRedoAlt } from "react-icons/fa";
+
+const emptyMembership = {
+    memberID: "",
+    planID: "",
+    startDate: "",
+    endDate: "",
+    status: "Active",
+};
+
+const modalOverlayStyle = {
+    position: "fixed",
+    inset: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.55)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1050,
+    padding: "20px",
+    overflowY: "auto",
+};
+
+const modalStyle = {
+    width: "100%",
+    maxWidth: "850px",
+    maxHeight: "90vh",
+    overflowY: "auto",
+    backgroundColor: "#fff",
+    borderRadius: "16px",
+    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)",
+};
+
+const fieldStyle = {
+    marginBottom: "20px",
+};
+
+export default function Memberships() {
+    const role = localStorage.getItem("role");
+    const [searchParams] = useSearchParams();
+    const statusFilter = searchParams.get("status");
+
+    const [memberships, setMemberships] = useState([]);
+    const [members, setMembers] = useState([]);
+    const [plans, setPlans] = useState([]);
+
+    const [form, setForm] = useState({ ...emptyMembership });
+    const [editForm, setEditForm] = useState({ ...emptyMembership });
+
+    const [editingId, setEditingId] = useState(null);
+    const [showCreateModal, setShowCreateModal] = useState(false);
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+    async function loadData() {
+        try {
+            const [membershipRes, memberRes, planRes] =
+                await Promise.all([
+                    api.get("/Memberships"),
+                    api.get("/Members"),
+                    api.get("/MembershipPlans"),
+                ]);
+
+            setMemberships(membershipRes.data);
+            setMembers(memberRes.data);
+            setPlans(planRes.data);
+        } catch (err) {
+            console.error(err);
+            alert("Unable to load membership data.");
+        }
+    }
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+        setForm((previous) => ({
+            ...previous,
+            [name]: value,
+        }));
+    }
+
+    function handleEditChange(e) {
+        const { name, value } = e.target;
+        setEditForm((previous) => ({
+            ...previous,
+            [name]: value,
+        }));
+    }
+
+    function closeCreateModal() {
+        setShowCreateModal(false);
+        setForm({ ...emptyMembership });
+    }
+
+    function cancelEdit() {
+        setEditingId(null);
+        setEditForm({ ...emptyMembership });
+    }
+
+    const filteredMemberships = memberships.filter((membership) => {
+        if (!statusFilter) return true;
+
+        return (
+            membership.status &&
+            membership.status.toLowerCase() === statusFilter.toLowerCase()
+        );
+    });
+
+    async function saveMembership(e) {
+        e.preventDefault();
+
+        if (!form.memberID || !form.planID) {
+            alert("Please select a member and membership plan.");
+            return;
+        }
+
+        try {
+            const payload = {
+                memberID: Number(form.memberID),
+                planID: Number(form.planID),
+            };
+
+            await api.post("/Memberships", payload);
+
+            closeCreateModal();
+            await loadData();
+
+            alert("Membership created successfully.");
+        } catch (err) {
+            console.error(err);
+
+            if (err.response) {
+                alert(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : JSON.stringify(err.response.data)
+                );
+            } else {
+                alert(err.message || "Unable to create membership.");
+            }
+        }
+    }
+
+    function editMembership(item) {
+        setEditingId(item.membershipID);
+
+        setEditForm({
+            memberID:
+                item.memberID ?? item.member?.memberID ?? "",
+            planID:
+                item.planID ??
+                item.membershipPlan?.planID ??
+                "",
+            startDate: item.startDate
+                ? item.startDate.substring(0, 10)
+                : "",
+            endDate: item.endDate
+                ? item.endDate.substring(0, 10)
+                : "",
+            status: item.status || "Active",
+        });
+    }
+
+    async function updateMembership(e) {
+        e.preventDefault();
+
+        if (!editForm.memberID || !editForm.planID) {
+            alert("Please select a member and membership plan.");
+            return;
+        }
+
+        if (
+            editForm.startDate &&
+            editForm.endDate &&
+            editForm.endDate < editForm.startDate
+        ) {
+            alert("End Date cannot be earlier than Start Date.");
+            return;
+        }
+
+        try {
+            const payload = {
+                memberID: Number(editForm.memberID),
+                planID: Number(editForm.planID),
+                startDate: editForm.startDate || null,
+                endDate: editForm.endDate || null,
+                status: editForm.status,
+            };
+
+            await api.put(`/Memberships/${editingId}`, payload);
+
+            cancelEdit();
+            await loadData();
+
+            alert("Membership updated successfully.");
+        } catch (err) {
+            console.error(err);
+
+            if (err.response) {
+                alert(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : JSON.stringify(err.response.data)
+                );
+            } else {
+                alert(err.message || "Unable to update membership.");
+            }
+        }
+    }
+
+    async function deleteMembership(id) {
+        if (!window.confirm("Delete this membership?")) return;
+
+        try {
+            await api.delete(`/Memberships/${id}`);
+            await loadData();
+            alert("Membership deleted successfully.");
+        } catch (err) {
+            console.error(err);
+            alert("Unable to delete membership.");
+        }
+    }
+
+    async function renewMembership(id) {
+        if (
+            !window.confirm(
+                "Renew this membership?\n\nThe membership period will restart from today."
+            )
+        ) {
+            return;
+        }
+
+        try {
+            await api.put(`/Memberships/renew/${id}`);
+
+            await loadData();
+            alert("Membership renewed successfully.");
+        } catch (err) {
+            console.error(err);
+
+            if (err.response) {
+                alert(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : JSON.stringify(err.response.data)
+                );
+            } else {
+                alert(err.message || "Unable to renew membership.");
+            }
+        }
+    }
+
+    function formatDate(date) {
+        if (!date) return "-";
+
+        return new Date(date).toLocaleDateString();
+    }
+
+    function getRemainingText(item) {
+        if (
+            item.remainingDays === null ||
+            item.remainingDays === undefined
+        ) {
+            return "-";
+        }
+
+        const days = Number(item.remainingDays);
+
+        if (days <= 0) return "Expired";
+        if (days === 1) return "1 day left";
+        if (days < 30) return `${days} day(s)`;
+
+        const months = Math.round((days / 30) * 10) / 10;
+        return `${months} month(s)`;
+    }
+
+    function getMemberName(item) {
+        const member =
+            item.member ||
+            members.find(
+                (m) =>
+                    Number(m.memberID) === Number(item.memberID)
+            );
+
+        return member
+            ? `${member.firstName} ${member.lastName}`
+            : "Unknown Member";
+    }
+
+    function getPlanName(item) {
+        const plan =
+            item.membershipPlan ||
+            plans.find(
+                (p) => Number(p.planID) === Number(item.planID)
+            );
+
+        return plan?.planName || "Unknown Plan";
+    }
+
+    function MembershipFields({ values, onChange, isEditing = false }) {
+        return (
+            <>
+                <div style={fieldStyle}>
+                    <label className="form-label">Member</label>
+                    <select
+                        className="form-select"
+                        name="memberID"
+                        value={values.memberID}
+                        onChange={onChange}
+                        required
+                    >
+                        <option value="">Select Member</option>
+                        {members.map((member) => (
+                            <option
+                                key={member.memberID}
+                                value={member.memberID}
+                            >
+                                {member.firstName} {member.lastName}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div style={fieldStyle}>
+                    <label className="form-label">
+                        Membership Plan
+                    </label>
+                    <select
+                        className="form-select"
+                        name="planID"
+                        value={values.planID}
+                        onChange={onChange}
+                        required
+                    >
+                        <option value="">Select Membership Plan</option>
+                        {plans.map((plan) => (
+                            <option
+                                key={plan.planID}
+                                value={plan.planID}
+                            >
+                                {plan.planName}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                {isEditing && (
+                    <>
+                        <div style={fieldStyle}>
+                            <label className="form-label">Start Date</label>
+                            <input
+                                type="date"
+                                className="form-control"
+                                name="startDate"
+                                value={values.startDate}
+                                onChange={onChange}
+                            />
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">End Date</label>
+                            <input
+                                type="date"
+                                className="form-control"
+                                name="endDate"
+                                min={values.startDate || undefined}
+                                value={values.endDate}
+                                onChange={onChange}
+                            />
+                        </div>
+
+                        <div style={fieldStyle}>
+                            <label className="form-label">Status</label>
+                            <select
+                                className="form-select"
+                                name="status"
+                                value={values.status}
+                                onChange={onChange}
+                            >
+                                <option value="Active">Active</option>
+                                <option value="Expired">Expired</option>
+                            </select>
+                        </div>
+                    </>
+                )}
+            </>
+        );
+    }
+
+    return (
+        <DashboardLayout>
+            {/* PAGE HEADER */}
+            <div
+                className="page-header"
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "16px",
+                    flexWrap: "wrap",
+                    marginBottom: "24px",
+                }}
+            >
+                <div>
+                    <h1>Memberships</h1>
+                    <p>Manage member subscriptions and renewals.</p>
+                </div>
+
+                <button
+                    type="button"
+                    className="btn btn-dark"
+                    onClick={() => setShowCreateModal(true)}
+                >
+                    + Create Membership
+                </button>
+            </div>
+
+            {/* CREATE MEMBERSHIP MODAL */}
+            {showCreateModal && (
+                <div
+                    style={modalOverlayStyle}
+                    onClick={closeCreateModal}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Create Membership"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div style={{ padding: "32px" }}>
+                            <h4
+                                style={{
+                                    color: "#081C45",
+                                    fontWeight: 700,
+                                    marginBottom: "24px",
+                                }}
+                            >
+                                Create Membership
+                            </h4>
+
+                            <form onSubmit={saveMembership}>
+                                <MembershipFields
+                                    values={form}
+                                    onChange={handleChange}
+                                />
+
+                                <div
+    style={{
+        display: "flex",
+        gap: "10px",
+        justifyContent: "flex-end",
+        flexWrap: "wrap",
+        marginTop: "28px",
+    }}
+>
+    <button
+        type="submit"
+        className="btn btn-dark"
+    >
+        Create Membership
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={closeCreateModal}
+    >
+        Close
+    </button>
+</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* MEMBERSHIP LIST */}
+            <div className="page-card">
+                <div className="card-header-custom">
+                    <h4>
+                        {statusFilter
+                            ? `${statusFilter} Memberships`
+                            : "Membership List"}
+                    </h4>
+                </div>
+
+                <div className="table-responsive">
+                    <table className="table custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Member</th>
+                                <th>Plan</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Remaining</th>
+                                <th>Status</th>
+                                <th style={{ minWidth: "150px" }}>
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {filteredMemberships.length === 0 ? (
+                                <tr>
+                                    <td colSpan="8" className="text-center">
+                                        {statusFilter
+                                            ? `No ${statusFilter} memberships found.`
+                                            : "No memberships found."}
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredMemberships.map((item) => {
+                                    const planName = getPlanName(item);
+                                    const isWalkIn =
+                                        planName.toLowerCase() === "walk-in";
+
+                                    const remainingDays =
+                                        item.remainingDays == null
+                                            ? null
+                                            : Number(item.remainingDays);
+
+                                    const canRenew =
+                                        !isWalkIn &&
+                                        (item.status === "Expired" ||
+                                            (remainingDays !== null &&
+                                                remainingDays <= 7));
+
+                                    return (
+                                        <tr
+                                            key={item.membershipID}
+                                            className={
+                                                item.status === "Expired"
+                                                    ? "table-danger"
+                                                    : ""
+                                            }
+                                        >
+                                            <td>#{item.membershipID}</td>
+
+                                            <td>{getMemberName(item)}</td>
+
+                                            <td>
+                                                <strong>{planName}</strong>
+                                                {!isWalkIn &&
+                                                    remainingDays !== null &&
+                                                    remainingDays > 0 && (
+                                                        <div
+                                                            style={{
+                                                                fontSize: "12px",
+                                                                color: "#777",
+                                                            }}
+                                                        >
+                                                            {remainingDays} day(s) left
+                                                        </div>
+                                                    )}
+                                            </td>
+
+                                            <td>{formatDate(item.startDate)}</td>
+                                            <td>{formatDate(item.endDate)}</td>
+                                            <td>{getRemainingText(item)}</td>
+
+                                            <td>
+                                                <span
+    className={`badge ${
+        item.status?.toLowerCase() === "active"
+            ? "bg-success"
+            : "bg-danger"
+    }`}
+    style={{
+        padding: "5px 10px",
+        borderRadius: "6px",
+        fontSize: "12px",
+        fontWeight: 600,
+        color: "#fff",
+    }}
+>
+    {item.status}
+</span>
+                                            </td>
+
+                                            <td>
+                                                <div
+                                                    style={{
+                                                        display: "flex",
+                                                        gap: "8px",
+                                                        alignItems: "center",
+                                                        flexWrap: "wrap",
+                                                    }}
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-warning btn-sm"
+                                                        title="Edit Membership"
+                                                        aria-label="Edit Membership"
+                                                        onClick={() =>
+                                                            editMembership(item)
+                                                        }
+                                                    >
+                                                        <FaEdit />
+                                                    </button>
+
+                                                    {canRenew && (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-success btn-sm"
+                                                            title="Renew Membership"
+                                                            aria-label="Renew Membership"
+                                                            onClick={() =>
+                                                                renewMembership(
+                                                                    item.membershipID
+                                                                )
+                                                            }
+                                                        >
+                                                            <FaRedoAlt />
+                                                        </button>
+                                                    )}
+
+                                                    {role === "Admin" && (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-danger btn-sm"
+                                                            title="Delete Membership"
+                                                            aria-label="Delete Membership"
+                                                            onClick={() =>
+                                                                deleteMembership(
+                                                                    item.membershipID
+                                                                )
+                                                            }
+                                                        >
+                                                            <FaTrash />
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                })
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* EDIT MEMBERSHIP MODAL */}
+            {editingId !== null && (
+                <div
+                    style={modalOverlayStyle}
+                    onClick={cancelEdit}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Edit Membership"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div style={{ padding: "32px" }}>
+                            <h4
+                                style={{
+                                    color: "#081C45",
+                                    fontWeight: 700,
+                                    marginBottom: "24px",
+                                }}
+                            >
+                                <FaEdit style={{ marginRight: "10px" }} />
+                                Edit Membership
+                            </h4>
+
+                            <form onSubmit={updateMembership}>
+                                <MembershipFields
+                                    values={editForm}
+                                    onChange={handleEditChange}
+                                    isEditing
+                                />
+
+                                <div className="d-flex justify-content-end gap-2 mt-4">
+    <button type="submit" className="btn btn-dark">
+        Update
+    </button>
+
+    <button
+        type="button"
+        className="btn btn-danger"
+        onClick={cancelEdit}
+    >
+        Close
+    </button>
+</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </DashboardLayout>
+    );
+}
+</file>
+
+</files>
