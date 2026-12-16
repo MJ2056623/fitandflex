@@ -97,3 +97,26 @@
 
     font-weight: 600;
 }
+
+/* Responsive modal tweaks */
+@media (max-width: 576px) {
+    .edit-modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .edit-modal {
+        max-width: 100%;
+        padding: 20px 16px;
+        border-radius: 16px;
+        max-height: 95vh;
+    }
+
+    .edit-modal-buttons {
+        flex-direction: column;
+    }
+
+    .edit-modal-buttons .btn {
+        width: 100%;
+    }
+}

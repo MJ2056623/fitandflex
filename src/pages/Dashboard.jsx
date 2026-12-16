@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -296,7 +295,7 @@ export default function Dashboard() {
 
                     <small>Total Revenue</small>
 
-                    <h2>{formatCurrency(dashboard.totalRevenue)}</h2>
+                    <h2 className="stat-currency">{formatCurrency(dashboard.totalRevenue)}</h2>
                 </div>
 
             </div>
@@ -347,7 +346,7 @@ export default function Dashboard() {
 
                             <small>Monthly Revenue</small>
 
-                            <h2>
+                            <h2 className="stat-currency">
                                 {formatCurrency(analytics.monthlyRevenue)}
                             </h2>
                         </div>

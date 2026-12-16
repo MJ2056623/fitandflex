@@ -5,6 +5,12 @@
     font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
 }
 
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body{
     background:#eef6ff;
     color:#333;
@@ -22,4 +28,9 @@ button{
 input,
 select{
     outline:none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
