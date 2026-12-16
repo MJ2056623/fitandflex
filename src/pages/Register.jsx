@@ -4,7 +4,9 @@ import {
     FaUser,
     FaLock,
     FaEnvelope,
-    FaUserShield
+    FaUserShield,
+    FaEye,
+    FaEyeSlash
 } from "react-icons/fa";
 
 import api from "../api/api";
@@ -22,6 +24,7 @@ export default function Register() {
     });
 
     const [error, setError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
     function handleChange(e) {
         // Prevent changing role away from Staff on public registration
@@ -122,16 +125,31 @@ export default function Register() {
                             />
                         </div>
 
-                        <div className="input-group-custom">
+                        <div className="input-group-custom password-group">
                             <FaLock />
                             <input
-                                type="password"
+                                type={showPassword ? "text" : "password"}
                                 name="password"
                                 placeholder="Password"
                                 value={form.password}
                                 onChange={handleChange}
+                                autoComplete="new-password"
                                 required
                             />
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() =>
+                                    setShowPassword((prev) => !prev)
+                                }
+                                aria-label={
+                                    showPassword
+                                        ? "Hide password"
+                                        : "Show password"
+                                }
+                            >
+                                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                            </button>
                         </div>
 
                         <div className="input-group-custom">
