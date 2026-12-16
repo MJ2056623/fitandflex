@@ -24,6 +24,11 @@ export default function Register() {
     const [error, setError] = useState("");
 
     function handleChange(e) {
+        // Prevent changing role away from Staff on public registration
+        if (e.target.name === "role") {
+            return;
+        }
+
         setForm({
             ...form,
             [e.target.name]: e.target.value
@@ -35,8 +40,14 @@ export default function Register() {
         e.preventDefault();
 
         try {
+            // Always force Staff role for public registration —
+            // Admin accounts must be created by an existing Admin
+            const payload = {
+                ...form,
+                role: "Staff"
+            };
 
-            await api.post("/Auth/register", form);
+            await api.post("/Auth/register", payload);
 
             alert("Registration successful!");
 
@@ -65,7 +76,7 @@ export default function Register() {
                     <h3>Create Account</h3>
 
                     <p>
-                        Register a new Admin or Staff account.
+                        Register a new Staff account.
                     </p>
 
                 </div>
@@ -128,11 +139,11 @@ export default function Register() {
 
                             <select
                                 name="role"
-                                value={form.role}
-                                onChange={handleChange}
+                                value="Staff"
+                                disabled
+                                aria-label="Role (Staff only)"
                             >
                                 <option value="Staff">Staff</option>
-                                <option value="Admin">Admin</option>
                             </select>
 
                         </div>
