@@ -418,18 +418,67 @@ export default function Dashboard() {
         gap: "8px",
     };
 
+
+    function formatDisplayDate(d) {
+        return new Date(d).toLocaleDateString("en-PH", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+        });
+    }
+
+    function getCalendarTitle() {
+        if (dateFilter === "today") {
+            return formatDisplayDate(range.start);
+        }
+        if (dateFilter === "week") {
+            return `${formatDisplayDate(range.start)}  –  ${formatDisplayDate(range.end)}`;
+        }
+        if (dateFilter === "month") {
+            return range.start.toLocaleDateString("en-PH", {
+                month: "long",
+                year: "numeric",
+            });
+        }
+        if (dateFilter === "year") {
+            return String(range.start.getFullYear());
+        }
+        // custom
+        if (customStart && customEnd) {
+            return `${formatDisplayDate(range.start)}  –  ${formatDisplayDate(range.end)}`;
+        }
+        return "Select a start and end date";
+    }
+
+    function getCalendarSubtitle() {
+        if (dateFilter === "today") return "Today";
+        if (dateFilter === "week") return "This Week";
+        if (dateFilter === "month") return "This Month";
+        if (dateFilter === "year") return "This Year";
+        return "Custom Range";
+    }
+
     const filterBarStyle = {
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "10px",
-        alignItems: "center",
-        marginBottom: "20px",
-        padding: "14px 18px",
+        marginBottom: "22px",
+        padding: "18px 20px",
         background: "#fff",
-        borderRadius: "14px",
+        borderRadius: "16px",
         border: "1px solid #ECECEC",
         boxShadow: "0 8px 20px rgba(0,0,0,0.04)",
     };
+
+    const periodChipStyle = (active) => ({
+        border: active ? "2px solid #081C45" : "1px solid #E2E8F0",
+        background: active ? "#081C45" : "#F8FAFC",
+        color: active ? "#fff" : "#334155",
+        borderRadius: "999px",
+        padding: "8px 16px",
+        fontWeight: 600,
+        fontSize: "13px",
+        cursor: "pointer",
+        transition: "0.2s",
+    });
 
     return (
         <DashboardLayout>
@@ -447,57 +496,148 @@ export default function Dashboard() {
             </div>
 
             {/* ================================== */}
-            {/* DATE FILTER */}
+            {/* DATE FILTER + CALENDAR DISPLAY */}
             {/* ================================== */}
             <div style={filterBarStyle}>
-                <FaCalendarAlt style={{ color: "#081C45" }} />
-                <strong style={{ color: "#081C45", marginRight: "8px" }}>
-                    Date Filter:
-                </strong>
-
-                <select
-                    className="form-select"
-                    style={{ width: "auto", minWidth: "160px", height: "40px" }}
-                    value={dateFilter}
-                    onChange={(e) => setDateFilter(e.target.value)}
-                    aria-label="Date filter"
+                <div
+                    style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "10px",
+                        alignItems: "center",
+                        marginBottom: "14px",
+                    }}
                 >
-                    {FILTER_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                        </option>
-                    ))}
-                </select>
+                    <FaCalendarAlt style={{ color: "#081C45", fontSize: "18px" }} />
+                    <strong style={{ color: "#081C45" }}>Period</strong>
 
-                {dateFilter === "custom" && (
-                    <>
-                        <label className="mb-0 text-muted small">From</label>
-                        <input
-                            type="date"
-                            className="form-control"
-                            style={{ width: "auto", height: "40px" }}
-                            value={customStart}
-                            max={customEnd || toISODate(new Date())}
-                            onChange={(e) => setCustomStart(e.target.value)}
-                        />
-                        <label className="mb-0 text-muted small">To</label>
-                        <input
-                            type="date"
-                            className="form-control"
-                            style={{ width: "auto", height: "40px" }}
-                            value={customEnd}
-                            min={customStart || undefined}
-                            max={toISODate(new Date())}
-                            onChange={(e) => setCustomEnd(e.target.value)}
-                        />
-                    </>
-                )}
+                    <div
+                        style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "8px",
+                            marginLeft: "4px",
+                        }}
+                    >
+                        {FILTER_OPTIONS.map((opt) => (
+                            <button
+                                key={opt.value}
+                                type="button"
+                                style={periodChipStyle(dateFilter === opt.value)}
+                                onClick={() => setDateFilter(opt.value)}
+                            >
+                                {opt.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
-                <span className="text-muted small ms-auto">
-                    Showing: <strong>{rangeLabel}</strong>
-                    {" · "}
-                    {toISODate(range.start)} → {toISODate(range.end)}
-                </span>
+                {/* Calendar-style period card */}
+                <div
+                    style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "16px",
+                        alignItems: "stretch",
+                    }}
+                >
+                    <div
+                        style={{
+                            flex: "1 1 280px",
+                            minWidth: "240px",
+                            borderRadius: "14px",
+                            overflow: "hidden",
+                            border: "1px solid #E2E8F0",
+                            background: "#F8FAFC",
+                        }}
+                    >
+                        <div
+                            style={{
+                                background: "#081C45",
+                                color: "#fff",
+                                padding: "10px 16px",
+                                fontWeight: 700,
+                                fontSize: "13px",
+                                letterSpacing: "0.4px",
+                                textTransform: "uppercase",
+                            }}
+                        >
+                            {getCalendarSubtitle()}
+                        </div>
+                        <div
+                            style={{
+                                padding: "16px 18px",
+                                color: "#081C45",
+                                fontWeight: 700,
+                                fontSize: "18px",
+                                lineHeight: 1.35,
+                            }}
+                        >
+                            {getCalendarTitle()}
+                        </div>
+                        <div
+                            style={{
+                                padding: "0 18px 14px",
+                                color: "#64748B",
+                                fontSize: "13px",
+                            }}
+                        >
+                            {toISODate(range.start)}
+                            {toISODate(range.start) !== toISODate(range.end)
+                                ? `  →  ${toISODate(range.end)}`
+                                : ""}
+                        </div>
+                    </div>
+
+                    {dateFilter === "custom" && (
+                        <div
+                            style={{
+                                flex: "1 1 280px",
+                                minWidth: "240px",
+                                borderRadius: "14px",
+                                border: "1px solid #E2E8F0",
+                                background: "#fff",
+                                padding: "16px 18px",
+                                display: "flex",
+                                flexDirection: "column",
+                                justifyContent: "center",
+                                gap: "12px",
+                            }}
+                        >
+                            <div>
+                                <label
+                                    className="form-label mb-1"
+                                    style={{ fontWeight: 600, color: "#081C45" }}
+                                >
+                                    Start date
+                                </label>
+                                <input
+                                    type="date"
+                                    className="form-control"
+                                    value={customStart}
+                                    max={customEnd || toISODate(new Date())}
+                                    onChange={(e) => setCustomStart(e.target.value)}
+                                />
+                            </div>
+                            <div>
+                                <label
+                                    className="form-label mb-1"
+                                    style={{ fontWeight: 600, color: "#081C45" }}
+                                >
+                                    End date
+                                </label>
+                                <input
+                                    type="date"
+                                    className="form-control"
+                                    value={customEnd}
+                                    min={customStart || undefined}
+                                    max={toISODate(new Date())}
+                                    onChange={(e) => setCustomEnd(e.target.value)}
+                                />
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
 
             {/* ================================== */}
