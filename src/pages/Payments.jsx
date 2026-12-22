@@ -546,21 +546,19 @@ export default function Payments() {
                                                     <FaEdit />
                                                 </button>
 
-                                                {role === "Admin" && (
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-danger btn-sm"
-                                                        title="Delete Payment"
-                                                        aria-label="Delete Payment"
-                                                        onClick={() =>
-                                                            deletePayment(
-                                                                payment.paymentID
-                                                            )
-                                                        }
-                                                    >
-                                                        <FaTrash />
-                                                    </button>
-                                                )}
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger btn-sm"
+                                                    title="Delete Payment"
+                                                    aria-label="Delete Payment"
+                                                    onClick={() =>
+                                                        deletePayment(
+                                                            payment.paymentID
+                                                        )
+                                                    }
+                                                >
+                                                    <FaTrash />
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>

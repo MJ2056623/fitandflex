@@ -575,21 +575,19 @@ export default function Memberships() {
                                                         </button>
                                                     )}
 
-                                                    {role === "Admin" && (
-                                                        <button
-                                                            type="button"
-                                                            className="btn btn-danger btn-sm"
-                                                            title="Delete Membership"
-                                                            aria-label="Delete Membership"
-                                                            onClick={() =>
-                                                                deleteMembership(
-                                                                    item.membershipID
-                                                                )
-                                                            }
-                                                        >
-                                                            <FaTrash />
-                                                        </button>
-                                                    )}
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-danger btn-sm"
+                                                        title="Delete Membership"
+                                                        aria-label="Delete Membership"
+                                                        onClick={() =>
+                                                            deleteMembership(
+                                                                item.membershipID
+                                                            )
+                                                        }
+                                                    >
+                                                        <FaTrash />
+                                                    </button>
                                                 </div>
                                             </td>
                                         </tr>

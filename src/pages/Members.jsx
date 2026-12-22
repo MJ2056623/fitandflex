@@ -440,18 +440,17 @@ export default function Members() {
                                             >
                                                 <FaEdit />
                                             </button>
-                                            {role === "Admin" && (
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-danger btn-sm"
-                                                    onClick={() =>
-                                                        deleteMember(member.memberID)
-                                                    }
-                                                    title="Delete Member"
-                                                >
-                                                    <FaTrash />
-                                                </button>
-                                            )}
+                                            <button
+                                                type="button"
+                                                className="btn btn-danger btn-sm"
+                                                onClick={() =>
+                                                    deleteMember(member.memberID)
+                                                }
+                                                title="Delete Member"
+                                                aria-label="Delete Member"
+                                            >
+                                                <FaTrash />
+                                            </button>
                                         </td>
                                     </tr>
                                 ))

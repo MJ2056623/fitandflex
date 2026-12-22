@@ -561,21 +561,17 @@ export default function MembershipPlans() {
                                                 >
                                                     <FaEdit />
                                                 </button>
-                                                {isAdmin && (
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-danger btn-sm"
-                                                        onClick={() =>
-                                                            deletePlan(
-                                                                plan.planID
-                                                            )
-                                                        }
-                                                        title="Delete Plan"
-                                                        aria-label="Delete Plan"
-                                                    >
-                                                        <FaTrash />
-                                                    </button>
-                                                )}
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger btn-sm"
+                                                    onClick={() =>
+                                                        deletePlan(plan.planID)
+                                                    }
+                                                    title="Delete Plan"
+                                                    aria-label="Delete Plan"
+                                                >
+                                                    <FaTrash />
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
