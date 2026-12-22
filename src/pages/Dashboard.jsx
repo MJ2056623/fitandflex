@@ -631,100 +631,11 @@ export default function Dashboard() {
                     </div>
 
                     
-{/* ================================== */}
-{/* EXPIRING SOON MEMBERS */}
-{/* ================================== */}
-
-<div className="expiring-members-section mt-3 mb-3">
-
-    <h6 className="fw-bold mb-3">
-        <FaClock className="me-2" />
-        Members Expiring Soon
-    </h6>
-
-    {dashboard.expiringMembers.length === 0 ? (
-
-        <div className="text-muted small py-3 text-center">
-            <FaClipboardCheck className="mb-2" size={20} />
-
-            <p className="mb-0">
-                No memberships expiring within the next 7 days.
-            </p>
-        </div>
-
-    ) : (
-
-        <div className="table-responsive">
-
-            <table className="table table-sm table-hover align-middle mb-0">
-
-                <thead>
-                    <tr>
-                        <th>Member Name</th>
-                        <th>Expiration Date</th>
-                        <th>Remaining</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {dashboard.expiringMembers.map((item) => {
-
-                        const expirationDate = item.endDate
-                            ? new Date(
-                                `${item.endDate.substring(0, 10)}T00:00:00`
-                              )
-                            : null;
-
-                        return (
-                            <tr key={item.membershipID}>
-
-                                <td className="fw-semibold">
-                                    {item.memberName}
-                                </td>
-
-                                <td>
-                                    {expirationDate &&
-                                    !isNaN(expirationDate.getTime())
-                                        ? expirationDate.toLocaleDateString(
-                                            "en-PH",
-                                            {
-                                                month: "short",
-                                                day: "numeric",
-                                                year: "numeric",
-                                            }
-                                        )
-                                        : "-"}
-                                </td>
-
-                                <td>
-                                    <span
-                                        className={`badge ${
-                                            item.remainingDays <= 2
-                                                ? "bg-danger"
-                                                : "bg-warning text-dark"
-                                        }`}
-                                    >
-                                        {item.remainingDays === 0
-                                            ? "Expires today"
-                                            : `${item.remainingDays} day(s) left`}
-                                    </span>
-                                </td>
-
-                            </tr>
-                        );
-                    })}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    )}
-
+<div className="d-flex justify-content-end mt-3 mb-3">
+    <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => navigate("/expiration-alerts")}>
+        <FaClock className="me-2" /> View Expiration Alerts
+    </button>
 </div>
-
 
                     <div className="overview-row">
                         <span>Total Revenue</span>

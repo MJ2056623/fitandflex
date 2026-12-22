@@ -929,201 +929,6 @@ export default function Navbar() {
 }
 </file>
 
-<file path="src/pages/Register.jsx">
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import {
-    FaUser,
-    FaLock,
-    FaEnvelope,
-    FaUserShield,
-    FaEye,
-    FaEyeSlash
-} from "react-icons/fa";
-
-import api from "../api/api";
-import "../styles/Login.css";
-
-export default function Register() {
-
-    const navigate = useNavigate();
-
-    const [form, setForm] = useState({
-        username: "",
-        email: "",
-        password: "",
-        role: "Staff"
-    });
-
-    const [error, setError] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
-
-    function handleChange(e) {
-        // Prevent changing role away from Staff on public registration
-        if (e.target.name === "role") {
-            return;
-        }
-
-        setForm({
-            ...form,
-            [e.target.name]: e.target.value
-        });
-    }
-
-    async function handleRegister(e) {
-
-        e.preventDefault();
-
-        try {
-            // Always force Staff role for public registration —
-            // Admin accounts must be created by an existing Admin
-            const payload = {
-                ...form,
-                role: "Staff"
-            };
-
-            await api.post("/Auth/register", payload);
-
-            alert("Registration successful!");
-
-            navigate("/");
-
-        } catch (err) {
-
-            if (err.response)
-                setError(err.response.data);
-            else
-                setError("Registration failed.");
-
-        }
-    }
-
-    return (
-
-        <div className="login-page">
-
-            <div className="login-left">
-
-                <div className="overlay">
-
-                    <h1>FIT&FLEX</h1>
-
-                    <h3>Create Account</h3>
-
-                    <p>
-                        Register a new Staff account.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div className="login-right">
-
-                <div className="login-card">
-
-                    <h2>Register</h2>
-
-                    <p>Create your account</p>
-
-                    {error &&
-                        <div className="alert alert-danger">
-                            {error}
-                        </div>
-                    }
-
-                    <form onSubmit={handleRegister}>
-
-                        <div className="input-group-custom">
-                            <FaUser />
-                            <input
-                                name="username"
-                                placeholder="Username"
-                                value={form.username}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group-custom">
-                            <FaEnvelope />
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Email"
-                                value={form.email}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group-custom password-group">
-                            <FaLock />
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                name="password"
-                                placeholder="Password"
-                                value={form.password}
-                                onChange={handleChange}
-                                autoComplete="new-password"
-                                required
-                            />
-                            <button
-                                type="button"
-                                className="password-toggle"
-                                onClick={() =>
-                                    setShowPassword((prev) => !prev)
-                                }
-                                aria-label={
-                                    showPassword
-                                        ? "Hide password"
-                                        : "Show password"
-                                }
-                            >
-                                {showPassword ? <FaEyeSlash /> : <FaEye />}
-                            </button>
-                        </div>
-
-                        <div className="input-group-custom">
-                            <FaUserShield />
-
-                            <select
-                                name="role"
-                                value="Staff"
-                                disabled
-                                aria-label="Role (Staff only)"
-                            >
-                                <option value="Staff">Staff</option>
-                            </select>
-
-                        </div>
-
-                        <button className="login-btn">
-                            REGISTER
-                        </button>
-
-                    </form>
-
-                    <p className="mt-3 text-center">
-
-                        Already have an account?
-
-                        <Link to="/">
-                            Login
-                        </Link>
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    );
-}
-</file>
-
 <file path="src/styles/form.css">
 .edit-modal-overlay {
     position: fixed;
@@ -1325,6 +1130,316 @@ export default function DashboardLayout({ children }) {
                 </section>
             </main>
         </div>
+    );
+}
+</file>
+
+<file path="src/pages/Register.jsx">
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+    FaLock,
+    FaEnvelope,
+    FaUserShield,
+    FaEye,
+    FaEyeSlash
+} from "react-icons/fa";
+
+import api from "../api/api";
+import "../styles/Login.css";
+
+export default function Register() {
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        email: "",
+        password: "",
+        role: "Staff"
+    });
+
+    const [error, setError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+
+    function handleChange(e) {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+
+        if (isLoading) return;
+
+        setError("");
+
+        const normalizedEmail = form.email.trim().toLowerCase();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(normalizedEmail)) {
+            setError("Please enter a valid email address.");
+            return;
+        }
+
+        setIsLoading(true);
+
+        try {
+            await api.post("/Auth/register", {
+                email: normalizedEmail,
+                password: form.password,
+                role: "Staff"
+            });
+
+            alert("Registration successful!");
+            navigate("/");
+
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                err.response?.data ||
+                "Registration failed. Please try again."
+            );
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return (
+        <div className="login-page">
+            <div className="login-left">
+                <div className="overlay">
+                    <h1>FIT&FLEX</h1>
+                    <h3>Create Account</h3>
+                    <p>Register a new Staff account.</p>
+                </div>
+            </div>
+
+            <div className="login-right">
+                <div className="login-card">
+                    <h2>Register</h2>
+                    <p>Create your account</p>
+
+                    {error && (
+                        <div className="alert alert-danger">
+                            {error}
+                        </div>
+                    )}
+
+                    <form onSubmit={handleRegister}>
+                        <div className="input-group-custom">
+                            <FaEnvelope />
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Email Address"
+                                value={form.email}
+                                onChange={handleChange}
+                                autoComplete="email"
+                                required
+                                disabled={isLoading}
+                            />
+                        </div>
+
+                        <div className="input-group-custom password-group">
+                            <FaLock />
+
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                placeholder="Password"
+                                value={form.password}
+                                onChange={handleChange}
+                                autoComplete="new-password"
+                                required
+                                disabled={isLoading}
+                            />
+
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() =>
+                                    setShowPassword((prev) => !prev)
+                                }
+                                aria-label={
+                                    showPassword ? "Hide password" : "Show password"
+                                }
+                                disabled={isLoading}
+                            >
+                                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                            </button>
+                        </div>
+
+                        <div className="input-group-custom">
+                            <FaUserShield />
+
+                            <select
+                                name="role"
+                                value="Staff"
+                                disabled
+                                aria-label="Role (Staff only)"
+                            >
+                                <option value="Staff">Staff</option>
+                            </select>
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="login-btn"
+                            disabled={isLoading}
+                        >
+                            {isLoading ? "REGISTERING..." : "REGISTER"}
+                        </button>
+                    </form>
+
+                    <p className="mt-3 text-center">
+                        Already have an account?{" "}
+                        <Link to="/">Login</Link>
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+}
+</file>
+
+<file path="src/api/api.js">
+import axios from "axios";
+
+const api = axios.create({
+    baseURL: import.meta.env.VITE_API_URL,
+});
+
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+});
+
+export default api;
+</file>
+
+<file path="src/components/Sidebar.jsx">
+import {
+    FaHome,
+    FaUsers,
+    FaClipboardList,
+    FaCreditCard,
+    FaCalendarAlt,
+    FaSignOutAlt
+} from "react-icons/fa";
+
+import { NavLink, useNavigate } from "react-router-dom";
+
+import "../styles/sidebar.css";
+
+import logo from "../assets/logo.png"; // Put your FIT&FLEX logo here
+
+export default function Sidebar({ onNavigate }) {
+    const navigate = useNavigate();
+    const role = localStorage.getItem("role") || "Staff";
+
+    const logout = () => {
+        localStorage.clear();
+        navigate("/");
+    };
+
+    function handleNavClick() {
+        if (typeof onNavigate === "function") {
+            onNavigate();
+        }
+    }
+
+    return (
+        <aside className="sidebar">
+            <div className="sidebar-top">
+                <div className="brand">
+                    <img
+                        src={logo}
+                        alt="FIT&FLEX"
+                        className="brand-logo"
+                    />
+                    <div>
+                        <h2>FIT&FLEX</h2>
+                        <p>SYSTEM MANAGEMENT</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav className="menu">
+                <NavLink
+                    to="/dashboard"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                    onClick={handleNavClick}
+                >
+                    <FaHome />
+                    <span>Dashboard</span>
+                </NavLink>
+
+                <NavLink
+                    to="/members"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                    onClick={handleNavClick}
+                >
+                    <FaUsers />
+                    <span>Members</span>
+                </NavLink>
+
+                {role === "Admin" && (
+                    <NavLink
+                        to="/plans"
+                        className={({ isActive }) =>
+                            isActive ? "menu-item active-menu" : "menu-item"
+                        }
+                        onClick={handleNavClick}
+                    >
+                        <FaClipboardList />
+                        <span>Membership Plans</span>
+                    </NavLink>
+                )}
+
+                <NavLink
+                    to="/memberships"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                    onClick={handleNavClick}
+                >
+                    <FaCalendarAlt />
+                    <span>Memberships</span>
+                </NavLink>
+
+                <NavLink
+                    to="/payments"
+                    className={({ isActive }) =>
+                        isActive ? "menu-item active-menu" : "menu-item"
+                    }
+                    onClick={handleNavClick}
+                >
+                    <FaCreditCard />
+                    <span>Payments</span>
+                </NavLink>
+            </nav>
+
+            <button
+                className="logout"
+                onClick={logout}
+            >
+                <FaSignOutAlt />
+                <span>Logout</span>
+            </button>
+        </aside>
     );
 }
 </file>
@@ -1747,6 +1862,55 @@ body {
    WHITE CARD
 =========================================== */
 
+
+/* ==========================================
+   EXPIRING MEMBERS SECTION
+========================================== */
+
+.expiring-members-section {
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.expiring-members-section h6 {
+    color: #0b1f48;
+    font-size: 14px;
+}
+
+.expiring-members-section table {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.expiring-members-section thead th {
+    color: #64748b;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f1f5f9;
+}
+
+.expiring-members-section tbody td {
+    vertical-align: middle;
+}
+
+.expiring-members-section .badge {
+    font-size: 10px;
+    padding: 6px 9px;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .expiring-members-section {
+        padding: 10px;
+    }
+
+    .expiring-members-section table {
+        font-size: 11px;
+    }
+}
+
 .page-card {
     background: #fff;
     border-radius: 20px;
@@ -2059,144 +2223,6 @@ body {
     .dashboard-panel {
         padding: 20px;
     }
-}
-</file>
-
-<file path="src/api/api.js">
-import axios from "axios";
-
-const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
-});
-
-api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("token");
-
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    return config;
-});
-
-export default api;
-</file>
-
-<file path="src/components/Sidebar.jsx">
-import {
-    FaHome,
-    FaUsers,
-    FaClipboardList,
-    FaCreditCard,
-    FaCalendarAlt,
-    FaSignOutAlt
-} from "react-icons/fa";
-
-import { NavLink, useNavigate } from "react-router-dom";
-
-import "../styles/sidebar.css";
-
-import logo from "../assets/logo.png"; // Put your FIT&FLEX logo here
-
-export default function Sidebar({ onNavigate }) {
-    const navigate = useNavigate();
-    const role = localStorage.getItem("role") || "Staff";
-
-    const logout = () => {
-        localStorage.clear();
-        navigate("/");
-    };
-
-    function handleNavClick() {
-        if (typeof onNavigate === "function") {
-            onNavigate();
-        }
-    }
-
-    return (
-        <aside className="sidebar">
-            <div className="sidebar-top">
-                <div className="brand">
-                    <img
-                        src={logo}
-                        alt="FIT&FLEX"
-                        className="brand-logo"
-                    />
-                    <div>
-                        <h2>FIT&FLEX</h2>
-                        <p>SYSTEM MANAGEMENT</p>
-                    </div>
-                </div>
-            </div>
-
-            <nav className="menu">
-                <NavLink
-                    to="/dashboard"
-                    className={({ isActive }) =>
-                        isActive ? "menu-item active-menu" : "menu-item"
-                    }
-                    onClick={handleNavClick}
-                >
-                    <FaHome />
-                    <span>Dashboard</span>
-                </NavLink>
-
-                <NavLink
-                    to="/members"
-                    className={({ isActive }) =>
-                        isActive ? "menu-item active-menu" : "menu-item"
-                    }
-                    onClick={handleNavClick}
-                >
-                    <FaUsers />
-                    <span>Members</span>
-                </NavLink>
-
-                {role === "Admin" && (
-                    <NavLink
-                        to="/plans"
-                        className={({ isActive }) =>
-                            isActive ? "menu-item active-menu" : "menu-item"
-                        }
-                        onClick={handleNavClick}
-                    >
-                        <FaClipboardList />
-                        <span>Membership Plans</span>
-                    </NavLink>
-                )}
-
-                <NavLink
-                    to="/memberships"
-                    className={({ isActive }) =>
-                        isActive ? "menu-item active-menu" : "menu-item"
-                    }
-                    onClick={handleNavClick}
-                >
-                    <FaCalendarAlt />
-                    <span>Memberships</span>
-                </NavLink>
-
-                <NavLink
-                    to="/payments"
-                    className={({ isActive }) =>
-                        isActive ? "menu-item active-menu" : "menu-item"
-                    }
-                    onClick={handleNavClick}
-                >
-                    <FaCreditCard />
-                    <span>Payments</span>
-                </NavLink>
-            </nav>
-
-            <button
-                className="logout"
-                onClick={logout}
-            >
-                <FaSignOutAlt />
-                <span>Logout</span>
-            </button>
-        </aside>
-    );
 }
 </file>
 
@@ -2693,13 +2719,14 @@ export default function Dashboard() {
     const isAdmin = role?.toLowerCase() === "admin";
 
     const [dashboard, setDashboard] = useState({
-        totalMembers: 0,
-        activeMemberships: 0,
-        expiredMemberships: 0,
-        totalRevenue: 0,
-        monthlyRevenue: 0,
-        expiringSoon: 0,
-        recentPayments: [],
+         totalMembers: 0,
+    activeMemberships: 0,
+    expiredMemberships: 0,
+    totalRevenue: 0,
+    monthlyRevenue: 0,
+    expiringSoon: 0,
+    expiringMembers: [],
+    recentPayments: [],
     });
 
     const [analytics, setAnalytics] = useState({
@@ -2736,14 +2763,15 @@ export default function Dashboard() {
             const res = await api.get("/Dashboard");
 
             setDashboard({
-                totalMembers: res.data.totalMembers ?? 0,
-                activeMemberships: res.data.activeMemberships ?? 0,
-                expiredMemberships: res.data.expiredMemberships ?? 0,
-                totalRevenue: res.data.totalRevenue ?? 0,
-                monthlyRevenue: res.data.monthlyRevenue ?? 0,
-                expiringSoon: res.data.expiringSoon ?? 0,
-                recentPayments: res.data.recentPayments ?? [],
-            });
+    totalMembers: res.data.totalMembers ?? 0,
+    activeMemberships: res.data.activeMemberships ?? 0,
+    expiredMemberships: res.data.expiredMemberships ?? 0,
+    totalRevenue: res.data.totalRevenue ?? 0,
+    monthlyRevenue: res.data.monthlyRevenue ?? 0,
+    expiringSoon: res.data.expiringSoon ?? 0,
+    expiringMembers: res.data.expiringMembers ?? [],
+    recentPayments: res.data.recentPayments ?? [],
+});
 
         } catch (err) {
             console.error("Dashboard loading error:", err);
@@ -3299,6 +3327,102 @@ export default function Dashboard() {
                         <strong>{dashboard.expiringSoon}</strong>
                     </div>
 
+                    
+{/* ================================== */}
+{/* EXPIRING SOON MEMBERS */}
+{/* ================================== */}
+
+<div className="expiring-members-section mt-3 mb-3">
+
+    <h6 className="fw-bold mb-3">
+        <FaClock className="me-2" />
+        Members Expiring Soon
+    </h6>
+
+    {dashboard.expiringMembers.length === 0 ? (
+
+        <div className="text-muted small py-3 text-center">
+            <FaClipboardCheck className="mb-2" size={20} />
+
+            <p className="mb-0">
+                No memberships expiring within the next 7 days.
+            </p>
+        </div>
+
+    ) : (
+
+        <div className="table-responsive">
+
+            <table className="table table-sm table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Member Name</th>
+                        <th>Expiration Date</th>
+                        <th>Remaining</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {dashboard.expiringMembers.map((item) => {
+
+                        const expirationDate = item.endDate
+                            ? new Date(
+                                `${item.endDate.substring(0, 10)}T00:00:00`
+                              )
+                            : null;
+
+                        return (
+                            <tr key={item.membershipID}>
+
+                                <td className="fw-semibold">
+                                    {item.memberName}
+                                </td>
+
+                                <td>
+                                    {expirationDate &&
+                                    !isNaN(expirationDate.getTime())
+                                        ? expirationDate.toLocaleDateString(
+                                            "en-PH",
+                                            {
+                                                month: "short",
+                                                day: "numeric",
+                                                year: "numeric",
+                                            }
+                                        )
+                                        : "-"}
+                                </td>
+
+                                <td>
+                                    <span
+                                        className={`badge ${
+                                            item.remainingDays <= 2
+                                                ? "bg-danger"
+                                                : "bg-warning text-dark"
+                                        }`}
+                                    >
+                                        {item.remainingDays === 0
+                                            ? "Expires today"
+                                            : `${item.remainingDays} day(s) left`}
+                                    </span>
+                                </td>
+
+                            </tr>
+                        );
+                    })}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    )}
+
+</div>
+
+
                     <div className="overview-row">
                         <span>Total Revenue</span>
                         <strong>
@@ -3386,7 +3510,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
     FaDumbbell,
-    FaUser,
+    FaEnvelope,
     FaLock,
     FaEye,
     FaEyeSlash,
@@ -3398,7 +3522,7 @@ import "../styles/Login.css";
 export default function Login() {
     const navigate = useNavigate();
 
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -3414,17 +3538,23 @@ export default function Login() {
 
         try {
             const response = await api.post("/Auth/login", {
-                username,
+                email: email.trim(),
                 password,
             });
 
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("role", response.data.role);
-            localStorage.setItem("username", response.data.username);
+            localStorage.setItem(
+                "username",
+                response.data.username || email.trim()
+            );
 
             navigate("/dashboard");
-        } catch {
-            setError("Invalid username or password.");
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Invalid email address or password."
+            );
         } finally {
             setIsLoading(false);
         }
@@ -3432,7 +3562,6 @@ export default function Login() {
 
     return (
         <div className="login-page">
-            {/* LEFT SIDE */}
             <div className="login-left">
                 <div className="overlay">
                     <FaDumbbell className="gym-icon" />
@@ -3447,7 +3576,6 @@ export default function Login() {
                 </div>
             </div>
 
-            {/* RIGHT SIDE */}
             <div className="login-right">
                 <div className="login-card">
                     <h2>Welcome Back</h2>
@@ -3460,24 +3588,20 @@ export default function Login() {
                     )}
 
                     <form onSubmit={handleLogin}>
-                        {/* USERNAME */}
                         <div className="input-group-custom">
-                            <FaUser />
+                            <FaEnvelope />
 
                             <input
-                                type="text"
-                                placeholder="Username"
-                                value={username}
-                                onChange={(e) =>
-                                    setUsername(e.target.value)
-                                }
-                                autoComplete="username"
+                                type="email"
+                                placeholder="Email Address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                autoComplete="email"
                                 required
                                 disabled={isLoading}
                             />
                         </div>
 
-                        {/* PASSWORD */}
                         <div className="input-group-custom password-group">
                             <FaLock />
 
@@ -3485,9 +3609,7 @@ export default function Login() {
                                 type={showPassword ? "text" : "password"}
                                 placeholder="Password"
                                 value={password}
-                                onChange={(e) =>
-                                    setPassword(e.target.value)
-                                }
+                                onChange={(e) => setPassword(e.target.value)}
                                 autoComplete="current-password"
                                 required
                                 disabled={isLoading}
@@ -3500,9 +3622,7 @@ export default function Login() {
                                     setShowPassword((prev) => !prev)
                                 }
                                 aria-label={
-                                    showPassword
-                                        ? "Hide password"
-                                        : "Show password"
+                                    showPassword ? "Hide password" : "Show password"
                                 }
                                 disabled={isLoading}
                             >
@@ -3510,24 +3630,12 @@ export default function Login() {
                             </button>
                         </div>
 
-                        {/* LOGIN BUTTON */}
                         <button
                             type="submit"
                             className="login-btn"
                             disabled={isLoading}
                         >
-                            {isLoading ? (
-                                <>
-                                    <span
-                                        className="spinner-border spinner-border-sm me-2"
-                                        role="status"
-                                        aria-hidden="true"
-                                    ></span>
-                                    Logging in...
-                                </>
-                            ) : (
-                                "LOGIN"
-                            )}
+                            {isLoading ? "Logging in..." : "LOGIN"}
                         </button>
 
                         <p className="mt-3 text-center">

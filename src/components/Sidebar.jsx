@@ -4,6 +4,7 @@ import {
     FaClipboardList,
     FaCreditCard,
     FaCalendarAlt,
+    FaBell,
     FaSignOutAlt
 } from "react-icons/fa";
 
@@ -11,7 +12,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 
 import "../styles/sidebar.css";
 
-import logo from "../assets/logo.png"; // Put your FIT&FLEX logo here
+import logo from "../assets/logo.svg";
 
 export default function Sidebar({ onNavigate }) {
     const navigate = useNavigate();
@@ -89,6 +90,15 @@ export default function Sidebar({ onNavigate }) {
                 >
                     <FaCalendarAlt />
                     <span>Memberships</span>
+                </NavLink>
+
+                <NavLink
+                    to="/expiration-alerts"
+                    className={({ isActive }) => isActive ? "menu-item active-menu" : "menu-item"}
+                    onClick={handleNavClick}
+                >
+                    <FaBell />
+                    <span>Expiration Alerts</span>
                 </NavLink>
 
                 <NavLink

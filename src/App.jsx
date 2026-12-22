@@ -7,6 +7,7 @@ import Members from "./pages/Members";
 import MembershipPlans from "./pages/MembershipPlans";
 import Memberships from "./pages/Memberships";
 import Payments from "./pages/Payments";
+import ExpirationAlerts from "./pages/ExpirationAlerts";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -59,6 +60,11 @@ function App() {
                             <Memberships />
                         </ProtectedRoute>
                     }
+                />
+
+                <Route
+                    path="/expiration-alerts"
+                    element={<ProtectedRoute><ExpirationAlerts /></ProtectedRoute>}
                 />
 
                 <Route
