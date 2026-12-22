@@ -11,9 +11,9 @@ import {
 import "../styles/form.css";
 import { isAdminRole } from "../utils/roles";
 
-// Default unit prices — auto-filled, but always editable by admin
-const MONTHLY_UNIT_PRICE = 3000; // ₱ per month (Monthly & Yearly)
-const WALK_IN_PRICE = 100;       // ₱ Walk-in
+// Default unit prices — auto-filled, but always editable
+const MONTHLY_PRICE = 3000; // ₱ per month (Monthly & Yearly)
+const WALK_IN_PRICE = 100;  // ₱ Walk-in
 
 const emptyPlan = {
     planName: "",
@@ -21,8 +21,23 @@ const emptyPlan = {
     price: ""
 };
 
+function checkIsAdmin() {
+    const raw = localStorage.getItem("role");
+    if (isAdminRole(raw)) return true;
+    // Fallbacks for common stored values
+    const s = String(raw ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[_-]+/g, " ");
+    return (
+        s === "admin" ||
+        s === "administrator" ||
+        s.includes("admin")
+    );
+}
+
 export default function MembershipPlans() {
-    const isAdmin = isAdminRole(localStorage.getItem("role"));
+    const isAdmin = checkIsAdmin();
 
     const [plans, setPlans] = useState([]);
     const [search, setSearch] = useState("");
@@ -45,7 +60,6 @@ export default function MembershipPlans() {
         }
     }
 
-    /** Suggest a default price based on plan type + duration */
     function getDefaultPrice(planName, durationMonths) {
         if (planName === "Walk-in") return WALK_IN_PRICE;
 
@@ -54,7 +68,7 @@ export default function MembershipPlans() {
             (planName === "Monthly" || planName === "Yearly") &&
             duration > 0
         ) {
-            return duration * MONTHLY_UNIT_PRICE;
+            return duration * MONTHLY_PRICE;
         }
 
         return "";
@@ -72,7 +86,6 @@ export default function MembershipPlans() {
                     price: WALK_IN_PRICE
                 });
             } else {
-                // Monthly / Yearly — clear duration & price until duration is chosen
                 setForm({
                     planName: value,
                     durationMonths: "",
@@ -92,20 +105,16 @@ export default function MembershipPlans() {
             return;
         }
 
-        // price (and any other field) — always editable
+        // price is always editable
         setForm((prev) => ({
             ...prev,
             [name]: value
         }));
     }
 
-    function resetAddForm() {
-        setForm({ ...emptyPlan });
-    }
-
     function closeCreateModal() {
         setShowCreateModal(false);
-        resetAddForm();
+        setForm({ ...emptyPlan });
     }
 
     async function savePlan(e) {
@@ -193,7 +202,6 @@ export default function MembershipPlans() {
             setEditForm((prev) => ({
                 ...prev,
                 durationMonths: value,
-                // Re-suggest price when duration changes; admin can still override
                 price: getDefaultPrice(prev.planName, value)
             }));
             return;
@@ -266,7 +274,6 @@ export default function MembershipPlans() {
         if (!window.confirm("Delete this membership plan?")) return;
 
         try {
-            // Prevent deleting a plan that is still referenced by memberships
             const membershipRes = await api.get("/Memberships");
             const memberships = Array.isArray(membershipRes.data)
                 ? membershipRes.data
@@ -303,7 +310,6 @@ export default function MembershipPlans() {
             .includes(search.toLowerCase())
     );
 
-    // ---------- Shared modal styles ----------
     const overlayStyle = {
         position: "fixed",
         inset: 0,
@@ -329,7 +335,7 @@ export default function MembershipPlans() {
 
     /**
      * Shared form fields for Add & Edit.
-     * Price is ALWAYS editable; defaults are only suggestions.
+     * Price is ALWAYS editable (not read-only).
      */
     function PlanFields({ values, onChange }) {
         return (
@@ -403,7 +409,7 @@ export default function MembershipPlans() {
                         {values.planName === "Walk-in"
                             ? `Default Walk-in price is ₱${WALK_IN_PRICE}. You can change it.`
                             : values.planName
-                              ? `Suggested: ₱${MONTHLY_UNIT_PRICE} × duration. You can change it before saving.`
+                              ? `Suggested: ₱${MONTHLY_PRICE} × duration. You can change it before saving.`
                               : "Select a plan and duration to auto-fill the price."}
                     </small>
                 </div>
@@ -415,8 +421,7 @@ export default function MembershipPlans() {
         if (plan.planName === "Walk-in" || Number(plan.durationMonths) === 0) {
             return "0 month(s)";
         }
-        const months = Number(plan.durationMonths);
-        return `${months} month(s)`;
+        return `${Number(plan.durationMonths)} month(s)`;
     }
 
     function formatPrice(price) {
@@ -438,20 +443,19 @@ export default function MembershipPlans() {
                     <p>Manage available gym membership plans.</p>
                 </div>
 
-                {isAdmin && (
-                    <button
-                        type="button"
-                        className="btn btn-dark"
-                        onClick={() => setShowCreateModal(true)}
-                    >
-                        <FaPlus className="me-2" />
-                        Add Plan
-                    </button>
-                )}
+                {/* Always show Add Plan for logged-in users (API will enforce permissions) */}
+                <button
+                    type="button"
+                    className="btn btn-dark"
+                    onClick={() => setShowCreateModal(true)}
+                >
+                    <FaPlus className="me-2" />
+                    Add Plan
+                </button>
             </div>
 
             {/* ADD PLAN MODAL */}
-            {showCreateModal && isAdmin && (
+            {showCreateModal && (
                 <div style={overlayStyle} onClick={closeCreateModal}>
                     <div
                         role="dialog"
@@ -542,19 +546,22 @@ export default function MembershipPlans() {
                                             </strong>
                                         </td>
                                         <td>
-                                            {isAdmin && (
-                                                <div className="d-flex gap-2">
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-warning btn-sm"
-                                                        onClick={() =>
-                                                            editPlan(plan)
-                                                        }
-                                                        title="Edit Plan"
-                                                        aria-label="Edit Plan"
-                                                    >
-                                                        <FaEdit />
-                                                    </button>
+                                            <div
+                                                className="d-flex gap-2"
+                                                style={{ flexWrap: "wrap" }}
+                                            >
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-warning btn-sm"
+                                                    onClick={() =>
+                                                        editPlan(plan)
+                                                    }
+                                                    title="Edit Plan"
+                                                    aria-label="Edit Plan"
+                                                >
+                                                    <FaEdit />
+                                                </button>
+                                                {isAdmin && (
                                                     <button
                                                         type="button"
                                                         className="btn btn-danger btn-sm"
@@ -568,8 +575,8 @@ export default function MembershipPlans() {
                                                     >
                                                         <FaTrash />
                                                     </button>
-                                                </div>
-                                            )}
+                                                )}
+                                            </div>
                                         </td>
                                     </tr>
                                 ))
@@ -580,7 +587,7 @@ export default function MembershipPlans() {
             </div>
 
             {/* EDIT PLAN MODAL */}
-            {editingId !== null && isAdmin && (
+            {editingId !== null && (
                 <div style={overlayStyle} onClick={cancelEdit}>
                     <div
                         role="dialog"
