@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import api from "../api/api";
@@ -7,7 +8,8 @@ import {
     FaUserPlus,
     FaEdit,
     FaTrash,
-    FaSearch
+    FaSearch,
+    FaEye
 } from "react-icons/fa";
 
 export default function Members() {
@@ -29,6 +31,7 @@ export default function Members() {
     const [editForm, setEditForm] = useState(emptyMember);
     const [editingId, setEditingId] = useState(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
+    const [selectedMember, setSelectedMember] = useState(null);
 
     useEffect(() => {
         loadMembers();
@@ -117,6 +120,7 @@ export default function Members() {
             await api.put(`/Members/${editingId}`, editForm);
             cancelEdit();
             await loadMembers();
+            alert("Edited successfully!");
         } catch (err) {
             console.log(err);
 
@@ -421,7 +425,16 @@ export default function Members() {
                 <td>
                     <button
                         type="button"
-                        className="btn btn-warning btn-sm me-2"
+                        className="btn btn-secondary btn-sm me-2"
+                        onClick={() => setSelectedMember(member)}
+                        title="View Member Information"
+                        aria-label="View Member Information"
+                    >
+                        <FaEye />
+                    </button>
+                    <button
+                        type="button"
+                        className="btn btn-primary btn-sm me-2"
                         onClick={() => editMember(member)}
                         title="Edit Member"
                     >
@@ -446,6 +459,41 @@ export default function Members() {
                     </table>
                 </div>
             </div>
+
+            {/* MEMBER INFORMATION MODAL */}
+            {selectedMember && (
+                <div style={modalOverlayStyle} onClick={() => setSelectedMember(null)}>
+                    <div role="dialog" aria-modal="true" aria-label="Member Information" style={modalStyle} onClick={(e) => e.stopPropagation()}>
+                        <div className="d-flex justify-content-between align-items-center mb-4">
+                            <h4 className="mb-0"><FaUsers className="me-2" />Member Information</h4>
+                            <button type="button" className="btn-close" aria-label="Close" onClick={() => setSelectedMember(null)} />
+                        </div>
+                        <div className="row g-3">
+                            {[
+                                ["Member ID", selectedMember.memberID],
+                                ["First Name", selectedMember.firstName],
+                                ["Last Name", selectedMember.lastName],
+                                ["Gender", selectedMember.gender],
+                                ["Birth Date", selectedMember.birthDate ? selectedMember.birthDate.substring(0, 10) : "—"],
+                                ["Phone", selectedMember.phone],
+                                ["Email", selectedMember.email],
+                                ["Address", selectedMember.address],
+                                ["Status", selectedMember.status || "Inactive"],
+                            ].map(([label, value]) => (
+                                <div className="col-md-6" key={label}>
+                                    <div className="border rounded p-3 h-100">
+                                        <small className="text-muted d-block">{label}</small>
+                                        <strong>{value || "—"}</strong>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="text-end mt-4">
+                            <button type="button" className="btn btn-secondary" onClick={() => setSelectedMember(null)}>Close</button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* EDIT MEMBER MODAL */}
             {editingId !== null && (

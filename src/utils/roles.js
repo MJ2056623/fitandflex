@@ -1,3 +1,4 @@
+
 // Normalize role values returned by the API or stored after login.
 // Supports common string and object-shaped role responses.
 export function isAdminRole(value) {

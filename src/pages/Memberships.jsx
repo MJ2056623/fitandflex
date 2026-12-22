@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -202,7 +203,7 @@ export default function Memberships() {
             cancelEdit();
             await loadData();
 
-            alert("Membership updated successfully.");
+            alert("Edited successfully!");
         } catch (err) {
             console.error(err);
 
@@ -598,7 +599,7 @@ export default function Memberships() {
                                                 >
                                                     <button
                                                         type="button"
-                                                        className="btn btn-warning btn-sm"
+                                                        className="btn btn-primary btn-sm"
                                                         title="Edit Membership"
                                                         aria-label="Edit Membership"
                                                         onClick={() =>

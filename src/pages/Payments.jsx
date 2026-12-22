@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import api from "../api/api";
@@ -246,7 +247,7 @@ export default function Payments() {
             cancelEdit();
             await loadData();
 
-            alert("Payment updated successfully.");
+            alert("Edited successfully!");
         } catch (err) {
             console.error(err);
 
@@ -548,7 +549,7 @@ export default function Payments() {
                                             >
                                                 <button
                                                     type="button"
-                                                    className="btn btn-warning btn-sm"
+                                                    className="btn btn-primary btn-sm"
                                                     title="Edit Payment"
                                                     aria-label="Edit Payment"
                                                     onClick={() =>
