@@ -9,6 +9,7 @@ import {
     FaSearch
 } from "react-icons/fa";
 import "../styles/form.css";
+import { isAdminRole } from "../utils/roles";
 
 const MONTHLY_PRICE = 3000;
 const WALK_IN_PRICE = 100;
@@ -20,7 +21,7 @@ const emptyPlan = {
 };
 
 export default function MembershipPlans() {
-    const role = localStorage.getItem("role");
+    const isAdmin = isAdminRole(localStorage.getItem("role"));
 
     const [plans, setPlans] = useState([]);
     const [search, setSearch] = useState("");
@@ -376,7 +377,7 @@ export default function MembershipPlans() {
                         </p>
                     </div>
 
-                    {role === "Admin" && (
+                    {isAdmin && (
                         <button
                             type="button"
                             className="btn btn-dark"
@@ -389,7 +390,7 @@ export default function MembershipPlans() {
                 </div>
 
                 {/* ADD PLAN MODAL */}
-                {showCreateModal && role === "Admin" && (
+                {showCreateModal && isAdmin && (
                     <div
                         style={overlayStyle}
                         onClick={closeCreateModal}
@@ -490,7 +491,7 @@ export default function MembershipPlans() {
                                                 })}
                                             </td>
                                             <td>
-                                                {role === "Admin" && (
+                                                {isAdmin && (
                                                     <>
                                                         <button
                                                             type="button"
@@ -521,7 +522,7 @@ export default function MembershipPlans() {
                 </div>
 
                 {/* EDIT PLAN MODAL */}
-                {editingId !== null && role === "Admin" && (
+                {editingId !== null && isAdmin && (
                     <div
                         style={overlayStyle}
                         onClick={cancelEdit}

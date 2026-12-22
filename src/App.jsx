@@ -8,17 +8,6 @@ import MembershipPlans from "./pages/MembershipPlans";
 import Memberships from "./pages/Memberships";
 import Payments from "./pages/Payments";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { isAdminRole } from "./utils/roles";
-
-// Read the role when this route renders, rather than capturing it once
-// when App first mounts before the user logs in.
-function AdminOnlyRoute({ children }) {
-    const storedRole = localStorage.getItem("role");
-
-    return isAdminRole(storedRole)
-        ? <ProtectedRoute>{children}</ProtectedRoute>
-        : <Navigate to="/dashboard" replace />;
-}
 
 function App() {
     return (
@@ -27,50 +16,27 @@ function App() {
                 <Route path="/" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
-                <Route
-                    path="/dashboard"
-                    element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    }
-                />
+                <Route path="/dashboard" element={
+                    <ProtectedRoute><Dashboard /></ProtectedRoute>
+                } />
 
-                <Route
-                    path="/members"
-                    element={
-                        <ProtectedRoute>
-                            <Members />
-                        </ProtectedRoute>
-                    }
-                />
+                <Route path="/members" element={
+                    <ProtectedRoute><Members /></ProtectedRoute>
+                } />
 
-                <Route
-                    path="/plans"
-                    element={
-                        <AdminOnlyRoute>
-                            <MembershipPlans />
-                        </AdminOnlyRoute>
-                    }
-                />
+                {/* All authenticated users can view Membership Plans.
+                    Create/edit/delete controls remain Admin-only in the page. */}
+                <Route path="/plans" element={
+                    <ProtectedRoute><MembershipPlans /></ProtectedRoute>
+                } />
 
-                <Route
-                    path="/memberships"
-                    element={
-                        <ProtectedRoute>
-                            <Memberships />
-                        </ProtectedRoute>
-                    }
-                />
+                <Route path="/memberships" element={
+                    <ProtectedRoute><Memberships /></ProtectedRoute>
+                } />
 
-                <Route
-                    path="/payments"
-                    element={
-                        <ProtectedRoute>
-                            <Payments />
-                        </ProtectedRoute>
-                    }
-                />
+                <Route path="/payments" element={
+                    <ProtectedRoute><Payments /></ProtectedRoute>
+                } />
 
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
