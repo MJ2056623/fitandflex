@@ -8,12 +8,14 @@ import {
     FaEdit,
     FaTrash,
     FaSearch,
-    FaEye
+    FaEye,
+    FaIdCard,
+    FaCalendarAlt,
+    FaMoneyBillWave,
+    FaInfoCircle
 } from "react-icons/fa";
 
 export default function Members() {
-    const role = localStorage.getItem("role");
-
     const emptyMember = {
         firstName: "",
         lastName: "",
@@ -30,7 +32,13 @@ export default function Members() {
     const [editForm, setEditForm] = useState(emptyMember);
     const [editingId, setEditingId] = useState(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
+
+    // Detail view state
     const [selectedMember, setSelectedMember] = useState(null);
+    const [detailMemberships, setDetailMemberships] = useState([]);
+    const [detailPayments, setDetailPayments] = useState([]);
+    const [detailPlans, setDetailPlans] = useState([]);
+    const [detailLoading, setDetailLoading] = useState(false);
 
     useEffect(() => {
         loadMembers();
@@ -151,6 +159,175 @@ export default function Members() {
         }
     }
 
+    // ---------- MEMBER DETAILS VIEW ----------
+    async function openMemberDetails(member) {
+        setSelectedMember(member);
+        setDetailMemberships([]);
+        setDetailPayments([]);
+        setDetailPlans([]);
+        setDetailLoading(true);
+
+        try {
+            const [membershipRes, paymentRes, planRes] = await Promise.all([
+                api.get("/Memberships"),
+                api.get("/Payments"),
+                api.get("/MembershipPlans")
+            ]);
+
+            const allMemberships = Array.isArray(membershipRes.data)
+                ? membershipRes.data
+                : [];
+            const allPayments = Array.isArray(paymentRes.data)
+                ? paymentRes.data
+                : [];
+            const allPlans = Array.isArray(planRes.data) ? planRes.data : [];
+
+            const memberId = Number(member.memberID);
+
+            const memberships = allMemberships.filter(
+                (m) =>
+                    Number(m.memberID) === memberId ||
+                    Number(m.member?.memberID) === memberId
+            );
+
+            const payments = allPayments.filter(
+                (p) =>
+                    Number(p.memberID) === memberId ||
+                    Number(p.member?.memberID) === memberId
+            );
+
+            // Sort memberships: Active first, then by end date desc
+            memberships.sort((a, b) => {
+                const aActive = (a.status || "").toLowerCase() === "active" ? 0 : 1;
+                const bActive = (b.status || "").toLowerCase() === "active" ? 0 : 1;
+                if (aActive !== bActive) return aActive - bActive;
+                return String(b.endDate || "").localeCompare(String(a.endDate || ""));
+            });
+
+            // Sort payments by date desc
+            payments.sort((a, b) =>
+                String(b.paymentDate || "").localeCompare(String(a.paymentDate || ""))
+            );
+
+            setDetailMemberships(memberships);
+            setDetailPayments(payments);
+            setDetailPlans(allPlans);
+        } catch (err) {
+            console.error("Failed to load member details:", err);
+        } finally {
+            setDetailLoading(false);
+        }
+    }
+
+    function closeMemberDetails() {
+        setSelectedMember(null);
+        setDetailMemberships([]);
+        setDetailPayments([]);
+        setDetailPlans([]);
+    }
+
+    function formatDate(value) {
+        if (!value) return "—";
+        try {
+            const d = new Date(
+                String(value).length <= 10
+                    ? `${String(value).substring(0, 10)}T00:00:00`
+                    : value
+            );
+            if (Number.isNaN(d.getTime())) return "—";
+            return d.toLocaleDateString("en-PH", {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            });
+        } catch {
+            return "—";
+        }
+    }
+
+    function formatMoney(amount) {
+        return `₱${Number(amount || 0).toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })}`;
+    }
+
+    function getPlanName(membership) {
+        if (membership.membershipPlan?.planName) {
+            return membership.membershipPlan.planName;
+        }
+        if (membership.plan) return membership.plan;
+        const plan = detailPlans.find(
+            (p) => Number(p.planID) === Number(membership.planID)
+        );
+        return plan?.planName || `Plan #${membership.planID ?? "—"}`;
+    }
+
+    function getPlanPrice(membership) {
+        if (membership.membershipPlan?.price != null) {
+            return Number(membership.membershipPlan.price);
+        }
+        const plan = detailPlans.find(
+            (p) => Number(p.planID) === Number(membership.planID)
+        );
+        return plan ? Number(plan.price) : 0;
+    }
+
+    // Derived detail summaries
+    function getCurrentMembership() {
+        return (
+            detailMemberships.find(
+                (m) => (m.status || "").toLowerCase() === "active"
+            ) || detailMemberships[0] || null
+        );
+    }
+
+    function getTotalPaid() {
+        return detailPayments.reduce(
+            (sum, p) => sum + Number(p.amount || 0),
+            0
+        );
+    }
+
+    function getExpectedTotal() {
+        return detailMemberships.reduce(
+            (sum, m) => sum + getPlanPrice(m),
+            0
+        );
+    }
+
+    function getOutstanding() {
+        const outstanding = getExpectedTotal() - getTotalPaid();
+        return outstanding > 0 ? outstanding : 0;
+    }
+
+    function getPaymentStatus() {
+        if (detailMemberships.length === 0 && detailPayments.length === 0) {
+            return "—";
+        }
+        const expected = getExpectedTotal();
+        const paid = getTotalPaid();
+        if (expected <= 0 && paid <= 0) return "—";
+        if (paid <= 0) return "Unpaid";
+        if (paid >= expected) return "Paid";
+        return "Partial";
+    }
+
+    function getLastPaymentDate() {
+        if (detailPayments.length === 0) return "—";
+        return formatDate(detailPayments[0].paymentDate);
+    }
+
+    function getDateRegistered(member) {
+        return formatDate(
+            member.dateRegistered ||
+                member.createdAt ||
+                member.registrationDate ||
+                member.dateCreated ||
+                null
+        );
+    }
+
     const filteredMembers = members.filter(
         (member) =>
             `${member.firstName} ${member.lastName}`
@@ -186,6 +363,39 @@ export default function Members() {
         padding: "28px",
         boxShadow: "0 12px 40px rgba(0,0,0,0.2)"
     };
+
+    const detailModalStyle = {
+        ...modalStyle,
+        maxWidth: "960px"
+    };
+
+    function InfoCard({ label, value }) {
+        return (
+            <div className="col-md-6 col-lg-4">
+                <div className="border rounded p-3 h-100 bg-light">
+                    <small className="text-muted d-block mb-1">{label}</small>
+                    <strong style={{ wordBreak: "break-word" }}>
+                        {value ?? "—"}
+                    </strong>
+                </div>
+            </div>
+        );
+    }
+
+    function SectionTitle({ icon, title }) {
+        return (
+            <h5
+                className="d-flex align-items-center gap-2 mt-4 mb-3"
+                style={{ color: "#081C45", fontWeight: 700 }}
+            >
+                {icon}
+                {title}
+            </h5>
+        );
+    }
+
+    const currentMembership = selectedMember ? getCurrentMembership() : null;
+    const paymentStatus = selectedMember ? getPaymentStatus() : "—";
 
     return (
         <DashboardLayout>
@@ -307,7 +517,9 @@ export default function Members() {
                             </div>
 
                             <div className="mb-4">
-                                <label className="form-label">Complete Address</label>
+                                <label className="form-label">
+                                    Complete Address
+                                </label>
                                 <input
                                     type="text"
                                     className="form-control"
@@ -326,7 +538,7 @@ export default function Members() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="btn btn-danger"
+                                    className="btn btn-secondary"
                                     onClick={closeCreateModal}
                                 >
                                     Close
@@ -371,7 +583,7 @@ export default function Members() {
                                 <th>Phone</th>
                                 <th>Address</th>
                                 <th>Status</th>
-                                <th style={{ width: "140px" }}>Action</th>
+                                <th style={{ width: "160px" }}>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -387,7 +599,8 @@ export default function Members() {
                                         <td>{member.memberID}</td>
                                         <td>
                                             <strong>
-                                                {member.firstName} {member.lastName}
+                                                {member.firstName}{" "}
+                                                {member.lastName}
                                             </strong>
                                         </td>
                                         <td>{member.gender}</td>
@@ -405,7 +618,8 @@ export default function Members() {
                                             <span
                                                 className={`badge ${
                                                     (member.status || "")
-                                                        .toLowerCase() === "active"
+                                                        .toLowerCase() ===
+                                                    "active"
                                                         ? "bg-success"
                                                         : "bg-danger"
                                                 }`}
@@ -423,9 +637,9 @@ export default function Members() {
                                         <td>
                                             <button
                                                 type="button"
-                                                className="btn btn-secondary btn-sm me-2"
+                                                className="btn btn-secondary btn-sm me-1"
                                                 onClick={() =>
-                                                    setSelectedMember(member)
+                                                    openMemberDetails(member)
                                                 }
                                                 title="View Member Information"
                                                 aria-label="View Member Information"
@@ -434,8 +648,10 @@ export default function Members() {
                                             </button>
                                             <button
                                                 type="button"
-                                                className="btn btn-primary btn-sm me-2"
-                                                onClick={() => editMember(member)}
+                                                className="btn btn-primary btn-sm me-1"
+                                                onClick={() =>
+                                                    editMember(member)
+                                                }
                                                 title="Edit Member"
                                             >
                                                 <FaEdit />
@@ -444,7 +660,9 @@ export default function Members() {
                                                 type="button"
                                                 className="btn btn-danger btn-sm"
                                                 onClick={() =>
-                                                    deleteMember(member.memberID)
+                                                    deleteMember(
+                                                        member.memberID
+                                                    )
                                                 }
                                                 title="Delete Member"
                                                 aria-label="Delete Member"
@@ -460,21 +678,18 @@ export default function Members() {
                 </div>
             </div>
 
-            {/* MEMBER INFORMATION MODAL */}
+            {/* ========== MEMBER INFORMATION / DETAILS MODAL ========== */}
             {selectedMember && (
-                <div
-                    style={modalOverlayStyle}
-                    onClick={() => setSelectedMember(null)}
-                >
+                <div style={modalOverlayStyle} onClick={closeMemberDetails}>
                     <div
                         role="dialog"
                         aria-modal="true"
                         aria-label="Member Information"
-                        style={modalStyle}
+                        style={detailModalStyle}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="d-flex justify-content-between align-items-center mb-4">
-                            <h4 className="mb-0">
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                            <h4 className="mb-0" style={{ color: "#081C45" }}>
                                 <FaUsers className="me-2" />
                                 Member Information
                             </h4>
@@ -482,41 +697,311 @@ export default function Members() {
                                 type="button"
                                 className="btn-close"
                                 aria-label="Close"
-                                onClick={() => setSelectedMember(null)}
+                                onClick={closeMemberDetails}
                             />
                         </div>
-                        <div className="row g-3">
-                            {[
-                                ["Member ID", selectedMember.memberID],
-                                ["First Name", selectedMember.firstName],
-                                ["Last Name", selectedMember.lastName],
-                                ["Gender", selectedMember.gender],
-                                [
-                                    "Birth Date",
-                                    selectedMember.birthDate
-                                        ? selectedMember.birthDate.substring(0, 10)
-                                        : "—"
-                                ],
-                                ["Phone", selectedMember.phone],
-                                ["Email", selectedMember.email],
-                                ["Address", selectedMember.address],
-                                ["Status", selectedMember.status || "Inactive"]
-                            ].map(([label, value]) => (
-                                <div className="col-md-6" key={label}>
-                                    <div className="border rounded p-3 h-100">
-                                        <small className="text-muted d-block">
-                                            {label}
-                                        </small>
-                                        <strong>{value || "—"}</strong>
-                                    </div>
+                        <p className="text-muted mb-3">
+                            Complete profile for{" "}
+                            <strong>
+                                {selectedMember.firstName}{" "}
+                                {selectedMember.lastName}
+                            </strong>
+                            . View only — no changes are made to records.
+                        </p>
+
+                        {detailLoading ? (
+                            <div className="text-center py-5 text-muted">
+                                Loading membership and payment records...
+                            </div>
+                        ) : (
+                            <>
+                                {/* A. PERSONAL INFORMATION */}
+                                <SectionTitle
+                                    icon={<FaIdCard />}
+                                    title="A. Personal Information"
+                                />
+                                <div className="row g-3">
+                                    <InfoCard
+                                        label="Member ID"
+                                        value={selectedMember.memberID}
+                                    />
+                                    <InfoCard
+                                        label="First Name"
+                                        value={selectedMember.firstName}
+                                    />
+                                    <InfoCard
+                                        label="Last Name"
+                                        value={selectedMember.lastName}
+                                    />
+                                    <InfoCard
+                                        label="Gender"
+                                        value={selectedMember.gender}
+                                    />
+                                    <InfoCard
+                                        label="Birth Date"
+                                        value={formatDate(
+                                            selectedMember.birthDate
+                                        )}
+                                    />
+                                    <InfoCard
+                                        label="Phone Number"
+                                        value={selectedMember.phone}
+                                    />
+                                    <InfoCard
+                                        label="Email Address"
+                                        value={selectedMember.email}
+                                    />
+                                    <InfoCard
+                                        label="Complete Address"
+                                        value={selectedMember.address}
+                                    />
                                 </div>
-                            ))}
-                        </div>
-                        <div className="text-end mt-4">
+
+                                {/* B. MEMBERSHIP INFORMATION */}
+                                <SectionTitle
+                                    icon={<FaCalendarAlt />}
+                                    title="B. Membership Information"
+                                />
+                                <div className="row g-3 mb-3">
+                                    <InfoCard
+                                        label="Current Membership Plan"
+                                        value={
+                                            currentMembership
+                                                ? getPlanName(currentMembership)
+                                                : "None"
+                                        }
+                                    />
+                                    <InfoCard
+                                        label="Membership Start Date"
+                                        value={
+                                            currentMembership
+                                                ? formatDate(
+                                                      currentMembership.startDate
+                                                  )
+                                                : "—"
+                                        }
+                                    />
+                                    <InfoCard
+                                        label="Membership Expiration Date"
+                                        value={
+                                            currentMembership
+                                                ? formatDate(
+                                                      currentMembership.endDate
+                                                  )
+                                                : "—"
+                                        }
+                                    />
+                                    <InfoCard
+                                        label="Membership Status"
+                                        value={
+                                            currentMembership?.status ||
+                                            selectedMember.status ||
+                                            "—"
+                                        }
+                                    />
+                                    <InfoCard
+                                        label="Total Number of Memberships"
+                                        value={detailMemberships.length}
+                                    />
+                                </div>
+
+                                <h6 className="fw-semibold mb-2">
+                                    Membership Renewal History
+                                </h6>
+                                <div className="table-responsive mb-2">
+                                    <table className="table table-sm table-bordered align-middle mb-0">
+                                        <thead className="table-light">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Plan</th>
+                                                <th>Start</th>
+                                                <th>End</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {detailMemberships.length === 0 ? (
+                                                <tr>
+                                                    <td
+                                                        colSpan="5"
+                                                        className="text-center text-muted py-3"
+                                                    >
+                                                        No membership records
+                                                        found.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                detailMemberships.map((m) => (
+                                                    <tr key={m.membershipID}>
+                                                        <td>
+                                                            #{m.membershipID}
+                                                        </td>
+                                                        <td>
+                                                            {getPlanName(m)}
+                                                        </td>
+                                                        <td>
+                                                            {formatDate(
+                                                                m.startDate
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                            {formatDate(
+                                                                m.endDate
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                            <span
+                                                                className={`badge ${
+                                                                    (
+                                                                        m.status ||
+                                                                        ""
+                                                                    ).toLowerCase() ===
+                                                                    "active"
+                                                                        ? "bg-success"
+                                                                        : "bg-secondary"
+                                                                }`}
+                                                            >
+                                                                {m.status ||
+                                                                    "—"}
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                {/* C. PAYMENT INFORMATION */}
+                                <SectionTitle
+                                    icon={<FaMoneyBillWave />}
+                                    title="C. Payment Information"
+                                />
+                                <div className="row g-3 mb-3">
+                                    <InfoCard
+                                        label="Total Payment Made"
+                                        value={formatMoney(getTotalPaid())}
+                                    />
+                                    <InfoCard
+                                        label="Total Outstanding Balance"
+                                        value={formatMoney(getOutstanding())}
+                                    />
+                                    <InfoCard
+                                        label="Payment Status"
+                                        value={paymentStatus}
+                                    />
+                                    <InfoCard
+                                        label="Last Payment Date"
+                                        value={getLastPaymentDate()}
+                                    />
+                                    <InfoCard
+                                        label="Payment Method"
+                                        value={
+                                            detailPayments[0]?.paymentMethod ||
+                                            detailPayments[0]?.method ||
+                                            "—"
+                                        }
+                                    />
+                                </div>
+
+                                <h6 className="fw-semibold mb-2">
+                                    Payment History
+                                </h6>
+                                <div className="table-responsive mb-2">
+                                    <table className="table table-sm table-bordered align-middle mb-0">
+                                        <thead className="table-light">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Amount</th>
+                                                <th>Date</th>
+                                                <th>Membership</th>
+                                                <th>Method</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {detailPayments.length === 0 ? (
+                                                <tr>
+                                                    <td
+                                                        colSpan="5"
+                                                        className="text-center text-muted py-3"
+                                                    >
+                                                        No payment records
+                                                        found.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                detailPayments.map((p) => (
+                                                    <tr key={p.paymentID}>
+                                                        <td>
+                                                            #{p.paymentID}
+                                                        </td>
+                                                        <td>
+                                                            {formatMoney(
+                                                                p.amount
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                            {formatDate(
+                                                                p.paymentDate
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                            {p.membership
+                                                                ?.membershipPlan
+                                                                ?.planName ||
+                                                                p.membership
+                                                                    ?.plan ||
+                                                                (p.membershipID
+                                                                    ? `#${p.membershipID}`
+                                                                    : "—")}
+                                                        </td>
+                                                        <td>
+                                                            {p.paymentMethod ||
+                                                                p.method ||
+                                                                "—"}
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                {/* D. ADDITIONAL INFORMATION */}
+                                <SectionTitle
+                                    icon={<FaInfoCircle />}
+                                    title="D. Additional Information"
+                                />
+                                <div className="row g-3">
+                                    <InfoCard
+                                        label="Date Registered"
+                                        value={getDateRegistered(
+                                            selectedMember
+                                        )}
+                                    />
+                                    <InfoCard
+                                        label="Account Status"
+                                        value={
+                                            selectedMember.status || "Inactive"
+                                        }
+                                    />
+                                    <InfoCard
+                                        label="Total Visits / Attendance"
+                                        value={
+                                            selectedMember.totalVisits ??
+                                            selectedMember.attendanceCount ??
+                                            "—"
+                                        }
+                                    />
+                                </div>
+                            </>
+                        )}
+
+                        <div className="text-end mt-4 border-top pt-3">
                             <button
                                 type="button"
                                 className="btn btn-secondary"
-                                onClick={() => setSelectedMember(null)}
+                                onClick={closeMemberDetails}
                             >
                                 Close
                             </button>
@@ -623,7 +1108,9 @@ export default function Members() {
                             </div>
 
                             <div className="mb-4">
-                                <label className="form-label">Complete Address</label>
+                                <label className="form-label">
+                                    Complete Address
+                                </label>
                                 <input
                                     type="text"
                                     className="form-control"
@@ -641,7 +1128,7 @@ export default function Members() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="btn btn-danger"
+                                    className="btn btn-secondary"
                                     onClick={cancelEdit}
                                 >
                                     Close
