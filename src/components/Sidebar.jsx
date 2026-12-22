@@ -10,12 +10,13 @@ import {
 import { NavLink, useNavigate } from "react-router-dom";
 
 import "../styles/sidebar.css";
+import { isAdminRole } from "../utils/roles";
 
 import logo from "../assets/logo.svg";
 
 export default function Sidebar({ onNavigate }) {
     const navigate = useNavigate();
-    const role = (localStorage.getItem("role") || "Staff").trim().toLowerCase();
+    const isAdmin = isAdminRole(localStorage.getItem("role"));
 
     const logout = () => {
         localStorage.clear();
@@ -67,7 +68,7 @@ export default function Sidebar({ onNavigate }) {
                     <span>Members</span>
                 </NavLink>
 
-                {role === "admin" && (
+                {isAdmin && (
                     <NavLink
                         to="/plans"
                         className={({ isActive }) =>

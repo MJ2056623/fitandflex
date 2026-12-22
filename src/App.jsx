@@ -8,16 +8,23 @@ import MembershipPlans from "./pages/MembershipPlans";
 import Memberships from "./pages/Memberships";
 import Payments from "./pages/Payments";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { isAdminRole } from "./utils/roles";
+
+// Read the role when this route renders, rather than capturing it once
+// when App first mounts before the user logs in.
+function AdminOnlyRoute({ children }) {
+    const storedRole = localStorage.getItem("role");
+
+    return isAdminRole(storedRole)
+        ? <ProtectedRoute>{children}</ProtectedRoute>
+        : <Navigate to="/dashboard" replace />;
+}
 
 function App() {
-    const role = (localStorage.getItem("role") || "").trim().toLowerCase();
-
     return (
         <BrowserRouter>
             <Routes>
-
                 <Route path="/" element={<Login />} />
-
                 <Route path="/register" element={<Register />} />
 
                 <Route
@@ -38,17 +45,12 @@ function App() {
                     }
                 />
 
-                {/* Membership Plans - Admin only */}
                 <Route
                     path="/plans"
                     element={
-                        role === "admin" ? (
-                            <ProtectedRoute>
-                                <MembershipPlans />
-                            </ProtectedRoute>
-                        ) : (
-                            <Navigate to="/dashboard" />
-                        )
+                        <AdminOnlyRoute>
+                            <MembershipPlans />
+                        </AdminOnlyRoute>
                     }
                 />
 
@@ -70,11 +72,7 @@ function App() {
                     }
                 />
 
-                <Route
-                    path="*"
-                    element={<Navigate to="/" />}
-                />
-
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>
     );
