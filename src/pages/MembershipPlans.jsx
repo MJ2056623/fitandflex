@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import api from "../api/api";
@@ -12,8 +11,9 @@ import {
 import "../styles/form.css";
 import { isAdminRole } from "../utils/roles";
 
-const MONTHLY_PRICE = 3000;
-const WALK_IN_PRICE = 100;
+// Default unit prices — auto-filled, but always editable by admin
+const MONTHLY_UNIT_PRICE = 3000; // ₱ per month (Monthly & Yearly)
+const WALK_IN_PRICE = 100;       // ₱ Walk-in
 
 const emptyPlan = {
     planName: "",
@@ -38,25 +38,29 @@ export default function MembershipPlans() {
     async function loadPlans() {
         try {
             const res = await api.get("/MembershipPlans");
-            setPlans(res.data);
+            setPlans(Array.isArray(res.data) ? res.data : []);
         } catch (err) {
-            console.log(err);
+            console.error(err);
+            alert("Unable to load membership plans.");
         }
     }
 
+    /** Suggest a default price based on plan type + duration */
     function getDefaultPrice(planName, durationMonths) {
-        const duration = Number(durationMonths);
-
         if (planName === "Walk-in") return WALK_IN_PRICE;
 
-        if (planName === "Monthly" || planName === "Yearly") {
-            if (!duration || duration <= 0) return "";
-            return duration * MONTHLY_PRICE;
+        const duration = Number(durationMonths);
+        if (
+            (planName === "Monthly" || planName === "Yearly") &&
+            duration > 0
+        ) {
+            return duration * MONTHLY_UNIT_PRICE;
         }
 
         return "";
     }
 
+    // ---------- ADD FORM ----------
     function handleChange(e) {
         const { name, value } = e.target;
 
@@ -68,6 +72,7 @@ export default function MembershipPlans() {
                     price: WALK_IN_PRICE
                 });
             } else {
+                // Monthly / Yearly — clear duration & price until duration is chosen
                 setForm({
                     planName: value,
                     durationMonths: "",
@@ -78,12 +83,20 @@ export default function MembershipPlans() {
         }
 
         if (name === "durationMonths") {
-            setForm({
-                ...form,
+            setForm((prev) => ({
+                ...prev,
                 durationMonths: value,
-                price: getDefaultPrice(form.planName, value)
-            });
+                // Auto-fill suggested price; user can still edit it
+                price: getDefaultPrice(prev.planName, value)
+            }));
+            return;
         }
+
+        // price (and any other field) — always editable
+        setForm((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     }
 
     function resetAddForm() {
@@ -108,8 +121,13 @@ export default function MembershipPlans() {
             return;
         }
 
-        if (form.price === "" || form.price === null || form.price === undefined) {
-            alert("Please select a duration first.");
+        if (
+            form.price === "" ||
+            form.price === null ||
+            form.price === undefined ||
+            Number(form.price) < 0
+        ) {
+            alert("Please enter a valid price.");
             return;
         }
 
@@ -129,29 +147,24 @@ export default function MembershipPlans() {
             closeCreateModal();
             await loadPlans();
         } catch (err) {
-            console.log(err);
-
-            if (err.response) {
-                const message =
-                    typeof err.response.data === "string"
-                        ? err.response.data
-                        : "Unable to add membership plan.";
-                alert(message);
-            } else {
-                alert("Unable to add membership plan.");
-            }
+            console.error(err);
+            const message =
+                typeof err.response?.data === "string"
+                    ? err.response.data
+                    : "Unable to add membership plan.";
+            alert(message);
         }
     }
 
+    // ---------- EDIT FORM ----------
     function editPlan(plan) {
         setEditingId(plan.planID);
-
         setEditForm({
             planName: plan.planName,
             durationMonths:
                 plan.planName === "Walk-in"
                     ? "0"
-                    : String(plan.durationMonths),
+                    : String(plan.durationMonths ?? ""),
             price: plan.price
         });
     }
@@ -177,20 +190,20 @@ export default function MembershipPlans() {
         }
 
         if (name === "durationMonths") {
-            setEditForm({
-                ...editForm,
+            setEditForm((prev) => ({
+                ...prev,
                 durationMonths: value,
-                price: getDefaultPrice(editForm.planName, value)
-            });
+                // Re-suggest price when duration changes; admin can still override
+                price: getDefaultPrice(prev.planName, value)
+            }));
             return;
         }
 
-        if (name === "price") {
-            setEditForm({
-                ...editForm,
-                price: value
-            });
-        }
+        // price is always free to edit
+        setEditForm((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     }
 
     async function updatePlan(e) {
@@ -208,7 +221,12 @@ export default function MembershipPlans() {
             return;
         }
 
-        if (editForm.price === "" || editForm.price === null || editForm.price === undefined) {
+        if (
+            editForm.price === "" ||
+            editForm.price === null ||
+            editForm.price === undefined ||
+            Number(editForm.price) < 0
+        ) {
             alert("Please enter a valid price.");
             return;
         }
@@ -225,21 +243,16 @@ export default function MembershipPlans() {
 
             await api.put(`/MembershipPlans/${editingId}`, payload);
 
-            alert("Edited successfully!");
+            alert("Membership plan updated successfully.");
             cancelEdit();
             await loadPlans();
         } catch (err) {
-            console.log(err);
-
-            if (err.response) {
-                const message =
-                    typeof err.response.data === "string"
-                        ? err.response.data
-                        : "Unable to update membership plan.";
-                alert(message);
-            } else {
-                alert("Unable to update membership plan.");
-            }
+            console.error(err);
+            const message =
+                typeof err.response?.data === "string"
+                    ? err.response.data
+                    : "Unable to update membership plan.";
+            alert(message);
         }
     }
 
@@ -248,21 +261,26 @@ export default function MembershipPlans() {
         setEditForm({ ...emptyPlan });
     }
 
+    // ---------- DELETE ----------
     async function deletePlan(id) {
         if (!window.confirm("Delete this membership plan?")) return;
 
         try {
-            // Check current membership references before attempting deletion.
-            // If the lookup fails, stop rather than risk deleting a referenced plan.
+            // Prevent deleting a plan that is still referenced by memberships
             const membershipRes = await api.get("/Memberships");
-            const memberships = Array.isArray(membershipRes.data) ? membershipRes.data : [];
+            const memberships = Array.isArray(membershipRes.data)
+                ? membershipRes.data
+                : [];
             const hasReferences = memberships.some((membership) => {
-                const referencedPlanId = membership.planID ?? membership.membershipPlan?.planID;
+                const referencedPlanId =
+                    membership.planID ?? membership.membershipPlan?.planID;
                 return Number(referencedPlanId) === Number(id);
             });
 
             if (hasReferences) {
-                alert("This plan cannot be deleted because it is referenced by existing memberships.");
+                alert(
+                    "This plan cannot be deleted because it is referenced by existing memberships."
+                );
                 return;
             }
 
@@ -270,10 +288,11 @@ export default function MembershipPlans() {
             await loadPlans();
             alert("Membership plan deleted successfully.");
         } catch (err) {
-            console.error("Membership plan deletion check failed:", err);
-            const message = typeof err.response?.data === "string"
-                ? err.response.data
-                : "Unable to verify membership references or delete this plan. No changes were made.";
+            console.error(err);
+            const message =
+                typeof err.response?.data === "string"
+                    ? err.response.data
+                    : "Unable to verify membership references or delete this plan. No changes were made.";
             alert(message);
         }
     }
@@ -284,6 +303,7 @@ export default function MembershipPlans() {
             .includes(search.toLowerCase())
     );
 
+    // ---------- Shared modal styles ----------
     const overlayStyle = {
         position: "fixed",
         inset: 0,
@@ -298,16 +318,20 @@ export default function MembershipPlans() {
 
     const modalStyle = {
         width: "100%",
-        maxWidth: "850px",
+        maxWidth: "520px",
         maxHeight: "90vh",
         overflowY: "auto",
         backgroundColor: "#fff",
-        borderRadius: "12px",
+        borderRadius: "16px",
         padding: "28px",
         boxShadow: "0 12px 40px rgba(0,0,0,0.2)"
     };
 
-    function PlanFields({ values, onChange, editing = false }) {
+    /**
+     * Shared form fields for Add & Edit.
+     * Price is ALWAYS editable; defaults are only suggestions.
+     */
+    function PlanFields({ values, onChange }) {
         return (
             <>
                 <div className="mb-3">
@@ -333,17 +357,21 @@ export default function MembershipPlans() {
                         name="durationMonths"
                         value={values.durationMonths}
                         onChange={onChange}
-                        disabled={!values.planName || values.planName === "Walk-in"}
+                        disabled={
+                            !values.planName || values.planName === "Walk-in"
+                        }
                         required={values.planName !== "Walk-in"}
                     >
                         <option value="">Select Duration</option>
 
                         {values.planName === "Monthly" &&
-                            Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-                                <option key={n} value={n}>
-                                    {n} {n === 1 ? "Month" : "Months"}
-                                </option>
-                            ))}
+                            Array.from({ length: 12 }, (_, i) => i + 1).map(
+                                (n) => (
+                                    <option key={n} value={n}>
+                                        {n} {n === 1 ? "Month" : "Months"}
+                                    </option>
+                                )
+                            )}
 
                         {values.planName === "Yearly" &&
                             [12, 24, 36, 48, 60].map((n) => (
@@ -353,7 +381,7 @@ export default function MembershipPlans() {
                             ))}
 
                         {values.planName === "Walk-in" && (
-                            <option value="0">Walk-in</option>
+                            <option value="0">Walk-in (0 months)</option>
                         )}
                     </select>
                 </div>
@@ -368,222 +396,227 @@ export default function MembershipPlans() {
                         onChange={onChange}
                         min="0"
                         step="0.01"
-                        readOnly={!editing}
                         required
+                        placeholder="Auto-filled — you can edit"
                     />
                     <small className="text-muted">
-                        {editing
-                            ? "The Admin can change the price when editing."
-                            : "Price is calculated automatically based on the selected plan and duration."}
+                        {values.planName === "Walk-in"
+                            ? `Default Walk-in price is ₱${WALK_IN_PRICE}. You can change it.`
+                            : values.planName
+                              ? `Suggested: ₱${MONTHLY_UNIT_PRICE} × duration. You can change it before saving.`
+                              : "Select a plan and duration to auto-fill the price."}
                     </small>
                 </div>
             </>
         );
     }
 
+    function formatDuration(plan) {
+        if (plan.planName === "Walk-in" || Number(plan.durationMonths) === 0) {
+            return "0 month(s)";
+        }
+        const months = Number(plan.durationMonths);
+        return `${months} month(s)`;
+    }
+
+    function formatPrice(price) {
+        return `₱${Number(price).toLocaleString("en-PH", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        })}`;
+    }
+
     return (
         <DashboardLayout>
-            <div className="page-container">
-                {/* PAGE HEADER */}
-                <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-                    <div>
-                        <h1 className="page-title">
-                            <FaClipboardList className="me-2" />
-                            Membership Plans
-                        </h1>
-                        <p className="page-subtitle">
-                            Manage available gym membership plans.
-                        </p>
-                    </div>
-
-                    {isAdmin && (
-                        <button
-                            type="button"
-                            className="btn btn-dark"
-                            onClick={() => setShowCreateModal(true)}
-                        >
-                            <FaPlus className="me-2" />
-                            Add Plan
-                        </button>
-                    )}
+            {/* PAGE HEADER */}
+            <div className="page-header">
+                <div>
+                    <h1>
+                        <FaClipboardList className="me-2" />
+                        Membership Plans
+                    </h1>
+                    <p>Manage available gym membership plans.</p>
                 </div>
 
-                {/* ADD PLAN MODAL */}
-                {showCreateModal && isAdmin && (
-                    <div
-                        style={overlayStyle}
-                        onClick={closeCreateModal}
+                {isAdmin && (
+                    <button
+                        type="button"
+                        className="btn btn-dark"
+                        onClick={() => setShowCreateModal(true)}
                     >
-                        <div
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label="Add Membership Plan"
-                            style={modalStyle}
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <h4 className="mb-4">
-                                <FaPlus className="me-2" />
-                                Add Membership Plan
-                            </h4>
-
-                            <form onSubmit={savePlan}>
-                                <PlanFields
-                                    values={form}
-                                    onChange={handleChange}
-                                />
-
-                                <div className="d-flex justify-content-end gap-2 border-top pt-3">
-    <button type="submit" className="btn btn-dark">
-        <FaPlus className="me-2" />
-        Add Plan
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={closeCreateModal}
-    >
-        Close
-    </button>
-</div>
-                            </form>
-                        </div>
-                    </div>
-                )}
-
-                {/* PLANS TABLE */}
-                <div className="dashboard-panel">
-                    <div className="panel-title d-flex justify-content-between align-items-center flex-wrap gap-3">
-                        <span>
-                            <FaClipboardList className="me-2" />
-                            Available Membership Plans
-                        </span>
-
-                        <div style={{ width: "100%", maxWidth: "320px" }}>
-                            <div className="input-group">
-                                <span className="input-group-text">
-                                    <FaSearch />
-                                </span>
-                                <input
-                                    className="form-control"
-                                    placeholder="Search plans..."
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="table-responsive">
-                        <table className="table align-middle">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Plan Name</th>
-                                    <th>Duration</th>
-                                    <th>Price</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {filteredPlans.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="5" className="text-center py-4">
-                                            No membership plans found.
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    filteredPlans.map((plan) => (
-                                        <tr key={plan.planID}>
-                                            <td>{plan.planID}</td>
-                                            <td>{plan.planName}</td>
-                                            <td>
-                                                {plan.planName === "Walk-in"
-                                                    ? "Walk-in"
-                                                    : `${plan.durationMonths} Months`}
-                                            </td>
-                                            <td>
-                                                ₱{Number(plan.price).toLocaleString("en-PH", {
-                                                    minimumFractionDigits: 2,
-                                                    maximumFractionDigits: 2
-                                                })}
-                                            </td>
-                                            <td>
-                                                {isAdmin && (
-                                                    <>
-                                                        <button
-                                                            type="button"
-                                                            className="btn btn-primary btn-sm me-2"
-                                                            onClick={() => editPlan(plan)}
-                                                            title="Edit Plan"
-                                                        >
-                                                            <FaEdit />
-                                                        </button>
-
-                                                        <button
-                                                            type="button"
-                                                            className="btn btn-danger btn-sm"
-                                                            onClick={() => deletePlan(plan.planID)}
-                                                            title="Delete Plan"
-                                                        >
-                                                            <FaTrash />
-                                                        </button>
-                                                    </>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {/* EDIT PLAN MODAL */}
-                {editingId !== null && isAdmin && (
-                    <div
-                        style={overlayStyle}
-                        onClick={cancelEdit}
-                    >
-                        <div
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label="Edit Membership Plan"
-                            style={modalStyle}
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <h4 className="mb-4">
-                                <FaEdit className="me-2" />
-                                Edit Membership Plan
-                            </h4>
-
-                            <form onSubmit={updatePlan}>
-                                <PlanFields
-                                    values={editForm}
-                                    onChange={handleEditChange}
-                                    editing
-                                />
-
-                                <div className="d-flex justify-content-end gap-2 border-top pt-3">
-    <button type="submit" className="btn btn-dark">
-        <FaEdit className="me-2" />
-        Update Plan
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={cancelEdit}
-    >
-        Close
-    </button>
-</div>
-                            </form>
-                        </div>
-                    </div>
+                        <FaPlus className="me-2" />
+                        Add Plan
+                    </button>
                 )}
             </div>
+
+            {/* ADD PLAN MODAL */}
+            {showCreateModal && isAdmin && (
+                <div style={overlayStyle} onClick={closeCreateModal}>
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Add Membership Plan"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <h4 className="mb-4">
+                            <FaPlus className="me-2" />
+                            Add Membership Plan
+                        </h4>
+
+                        <form onSubmit={savePlan}>
+                            <PlanFields values={form} onChange={handleChange} />
+
+                            <div className="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="submit" className="btn btn-dark">
+                                    <FaPlus className="me-2" />
+                                    Add Plan
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={closeCreateModal}
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* PLANS TABLE */}
+            <div className="page-card">
+                <div className="card-header-custom">
+                    <h4>
+                        <FaClipboardList className="me-2" />
+                        Membership Plans
+                    </h4>
+
+                    <div className="search-box">
+                        <FaSearch className="search-icon" />
+                        <input
+                            className="form-control"
+                            type="search"
+                            placeholder="Search plan..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            aria-label="Search plans"
+                        />
+                    </div>
+                </div>
+
+                <div className="table-responsive">
+                    <table className="table custom-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Plan Name</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filteredPlans.length === 0 ? (
+                                <tr>
+                                    <td
+                                        colSpan="5"
+                                        className="text-center py-5 text-muted"
+                                    >
+                                        No membership plans found.
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredPlans.map((plan) => (
+                                    <tr key={plan.planID}>
+                                        <td>{plan.planID}</td>
+                                        <td>
+                                            <strong>{plan.planName}</strong>
+                                        </td>
+                                        <td>{formatDuration(plan)}</td>
+                                        <td>
+                                            <strong>
+                                                {formatPrice(plan.price)}
+                                            </strong>
+                                        </td>
+                                        <td>
+                                            {isAdmin && (
+                                                <div className="d-flex gap-2">
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-warning btn-sm"
+                                                        onClick={() =>
+                                                            editPlan(plan)
+                                                        }
+                                                        title="Edit Plan"
+                                                        aria-label="Edit Plan"
+                                                    >
+                                                        <FaEdit />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-danger btn-sm"
+                                                        onClick={() =>
+                                                            deletePlan(
+                                                                plan.planID
+                                                            )
+                                                        }
+                                                        title="Delete Plan"
+                                                        aria-label="Delete Plan"
+                                                    >
+                                                        <FaTrash />
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* EDIT PLAN MODAL */}
+            {editingId !== null && isAdmin && (
+                <div style={overlayStyle} onClick={cancelEdit}>
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Edit Membership Plan"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <h4 className="mb-4">
+                            <FaEdit className="me-2" />
+                            Edit Membership Plan
+                        </h4>
+
+                        <form onSubmit={updatePlan}>
+                            <PlanFields
+                                values={editForm}
+                                onChange={handleEditChange}
+                            />
+
+                            <div className="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="submit" className="btn btn-dark">
+                                    <FaEdit className="me-2" />
+                                    Update Plan
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={cancelEdit}
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </DashboardLayout>
     );
 }

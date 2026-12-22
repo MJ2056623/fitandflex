@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import api from "../api/api";
@@ -40,9 +39,9 @@ export default function Members() {
     async function loadMembers() {
         try {
             const res = await api.get("/Members");
-            setMembers(res.data);
+            setMembers(Array.isArray(res.data) ? res.data : []);
         } catch (err) {
-            console.log(err);
+            console.error(err);
         }
     }
 
@@ -52,7 +51,6 @@ export default function Members() {
         if (name === "phone") {
             const numbersOnly = value.replace(/\D/g, "");
             if (numbersOnly.length > 11) return;
-
             setForm({ ...form, phone: numbersOnly });
             return;
         }
@@ -66,7 +64,6 @@ export default function Members() {
         if (name === "phone") {
             const numbersOnly = value.replace(/\D/g, "");
             if (numbersOnly.length > 11) return;
-
             setEditForm({ ...editForm, phone: numbersOnly });
             return;
         }
@@ -87,10 +84,13 @@ export default function Members() {
             closeCreateModal();
             await loadMembers();
         } catch (err) {
-            console.log(err);
-
+            console.error(err);
             if (err.response) {
-                alert(err.response.data);
+                alert(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : "Unable to add member."
+                );
             } else {
                 alert("Unable to add member.");
             }
@@ -99,7 +99,6 @@ export default function Members() {
 
     function editMember(member) {
         setEditingId(member.memberID);
-
         setEditForm({
             firstName: member.firstName || "",
             lastName: member.lastName || "",
@@ -122,10 +121,13 @@ export default function Members() {
             await loadMembers();
             alert("Edited successfully!");
         } catch (err) {
-            console.log(err);
-
+            console.error(err);
             if (err.response) {
-                alert(err.response.data);
+                alert(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : "Unable to update member."
+                );
             } else {
                 alert("Unable to update member.");
             }
@@ -144,21 +146,22 @@ export default function Members() {
             await api.delete(`/Members/${id}`);
             await loadMembers();
         } catch (err) {
-            console.log(err);
+            console.error(err);
             alert("Unable to delete member.");
         }
     }
 
-    const filteredMembers = members.filter((member) =>
-        `${member.firstName} ${member.lastName}`
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-        (member.email || "")
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-        (member.phone || "")
-            .toLowerCase()
-            .includes(search.toLowerCase())
+    const filteredMembers = members.filter(
+        (member) =>
+            `${member.firstName} ${member.lastName}`
+                .toLowerCase()
+                .includes(search.toLowerCase()) ||
+            (member.email || "")
+                .toLowerCase()
+                .includes(search.toLowerCase()) ||
+            (member.phone || "")
+                .toLowerCase()
+                .includes(search.toLowerCase())
     );
 
     const modalOverlayStyle = {
@@ -205,10 +208,7 @@ export default function Members() {
 
             {/* ADD MEMBER MODAL */}
             {showCreateModal && (
-                <div
-                    style={modalOverlayStyle}
-                    onClick={closeCreateModal}
-                >
+                <div style={modalOverlayStyle} onClick={closeCreateModal}>
                     <div
                         role="dialog"
                         aria-modal="true"
@@ -320,19 +320,18 @@ export default function Members() {
                             </div>
 
                             <div className="d-flex justify-content-end gap-2 border-top pt-3">
-    <button type="submit" className="btn btn-dark">
-        <FaUserPlus className="me-2" />
-        Add Member
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={closeCreateModal}
-    >
-        Close
-    </button>
-</div>
+                                <button type="submit" className="btn btn-dark">
+                                    <FaUserPlus className="me-2" />
+                                    Add Member
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-danger"
+                                    onClick={closeCreateModal}
+                                >
+                                    Close
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -351,7 +350,6 @@ export default function Members() {
                             <span className="input-group-text">
                                 <FaSearch />
                             </span>
-
                             <input
                                 className="form-control"
                                 placeholder="Search member..."
@@ -376,97 +374,117 @@ export default function Members() {
                                 <th style={{ width: "140px" }}>Action</th>
                             </tr>
                         </thead>
-
                         <tbody>
-    {filteredMembers.length === 0 ? (
-        <tr>
-            <td colSpan="8" className="text-center py-4">
-                No members found.
-            </td>
-        </tr>
-    ) : (
-        filteredMembers.map((member) => (
-            <tr key={member.memberID}>
-                <td>{member.memberID}</td>
-
-                <td>
-                    <strong>
-                        {member.firstName} {member.lastName}
-                    </strong>
-                </td>
-
-                <td>{member.gender}</td>
-                <td>{member.email}</td>
-                <td>{member.phone}</td>
-
-                <td style={{ maxWidth: "250px", whiteSpace: "normal" }}>
-                    {member.address}
-                </td>
-
-                <td>
-                    <span
-                        className={`badge ${
-                            (member.status || "").toLowerCase() === "active"
-                                ? "bg-success"
-                                : "bg-danger"
-                        }`}
-                        style={{
-                            padding: "5px 10px",
-                            borderRadius: "6px",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            color: "#fff",
-                        }}
-                    >
-                        {member.status || "Inactive"}
-                    </span>
-                </td>
-
-                <td>
-                    <button
-                        type="button"
-                        className="btn btn-secondary btn-sm me-2"
-                        onClick={() => setSelectedMember(member)}
-                        title="View Member Information"
-                        aria-label="View Member Information"
-                    >
-                        <FaEye />
-                    </button>
-                    <button
-                        type="button"
-                        className="btn btn-primary btn-sm me-2"
-                        onClick={() => editMember(member)}
-                        title="Edit Member"
-                    >
-                        <FaEdit />
-                    </button>
-
-                    {role === "Admin" && (
-                        <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            onClick={() => deleteMember(member.memberID)}
-                            title="Delete Member"
-                        >
-                            <FaTrash />
-                        </button>
-                    )}
-                </td>
-            </tr>
-        ))
-    )}
-</tbody>
+                            {filteredMembers.length === 0 ? (
+                                <tr>
+                                    <td colSpan="8" className="text-center py-4">
+                                        No members found.
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredMembers.map((member) => (
+                                    <tr key={member.memberID}>
+                                        <td>{member.memberID}</td>
+                                        <td>
+                                            <strong>
+                                                {member.firstName} {member.lastName}
+                                            </strong>
+                                        </td>
+                                        <td>{member.gender}</td>
+                                        <td>{member.email}</td>
+                                        <td>{member.phone}</td>
+                                        <td
+                                            style={{
+                                                maxWidth: "250px",
+                                                whiteSpace: "normal"
+                                            }}
+                                        >
+                                            {member.address}
+                                        </td>
+                                        <td>
+                                            <span
+                                                className={`badge ${
+                                                    (member.status || "")
+                                                        .toLowerCase() === "active"
+                                                        ? "bg-success"
+                                                        : "bg-danger"
+                                                }`}
+                                                style={{
+                                                    padding: "5px 10px",
+                                                    borderRadius: "6px",
+                                                    fontSize: "12px",
+                                                    fontWeight: 600,
+                                                    color: "#fff"
+                                                }}
+                                            >
+                                                {member.status || "Inactive"}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                className="btn btn-secondary btn-sm me-2"
+                                                onClick={() =>
+                                                    setSelectedMember(member)
+                                                }
+                                                title="View Member Information"
+                                                aria-label="View Member Information"
+                                            >
+                                                <FaEye />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="btn btn-primary btn-sm me-2"
+                                                onClick={() => editMember(member)}
+                                                title="Edit Member"
+                                            >
+                                                <FaEdit />
+                                            </button>
+                                            {role === "Admin" && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger btn-sm"
+                                                    onClick={() =>
+                                                        deleteMember(member.memberID)
+                                                    }
+                                                    title="Delete Member"
+                                                >
+                                                    <FaTrash />
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
                     </table>
                 </div>
             </div>
 
             {/* MEMBER INFORMATION MODAL */}
             {selectedMember && (
-                <div style={modalOverlayStyle} onClick={() => setSelectedMember(null)}>
-                    <div role="dialog" aria-modal="true" aria-label="Member Information" style={modalStyle} onClick={(e) => e.stopPropagation()}>
+                <div
+                    style={modalOverlayStyle}
+                    onClick={() => setSelectedMember(null)}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Member Information"
+                        style={modalStyle}
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         <div className="d-flex justify-content-between align-items-center mb-4">
-                            <h4 className="mb-0"><FaUsers className="me-2" />Member Information</h4>
-                            <button type="button" className="btn-close" aria-label="Close" onClick={() => setSelectedMember(null)} />
+                            <h4 className="mb-0">
+                                <FaUsers className="me-2" />
+                                Member Information
+                            </h4>
+                            <button
+                                type="button"
+                                className="btn-close"
+                                aria-label="Close"
+                                onClick={() => setSelectedMember(null)}
+                            />
                         </div>
                         <div className="row g-3">
                             {[
@@ -474,22 +492,35 @@ export default function Members() {
                                 ["First Name", selectedMember.firstName],
                                 ["Last Name", selectedMember.lastName],
                                 ["Gender", selectedMember.gender],
-                                ["Birth Date", selectedMember.birthDate ? selectedMember.birthDate.substring(0, 10) : "—"],
+                                [
+                                    "Birth Date",
+                                    selectedMember.birthDate
+                                        ? selectedMember.birthDate.substring(0, 10)
+                                        : "—"
+                                ],
                                 ["Phone", selectedMember.phone],
                                 ["Email", selectedMember.email],
                                 ["Address", selectedMember.address],
-                                ["Status", selectedMember.status || "Inactive"],
+                                ["Status", selectedMember.status || "Inactive"]
                             ].map(([label, value]) => (
                                 <div className="col-md-6" key={label}>
                                     <div className="border rounded p-3 h-100">
-                                        <small className="text-muted d-block">{label}</small>
+                                        <small className="text-muted d-block">
+                                            {label}
+                                        </small>
                                         <strong>{value || "—"}</strong>
                                     </div>
                                 </div>
                             ))}
                         </div>
                         <div className="text-end mt-4">
-                            <button type="button" className="btn btn-secondary" onClick={() => setSelectedMember(null)}>Close</button>
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={() => setSelectedMember(null)}
+                            >
+                                Close
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -497,10 +528,7 @@ export default function Members() {
 
             {/* EDIT MEMBER MODAL */}
             {editingId !== null && (
-                <div
-                    style={modalOverlayStyle}
-                    onClick={cancelEdit}
-                >
+                <div style={modalOverlayStyle} onClick={cancelEdit}>
                     <div
                         role="dialog"
                         aria-modal="true"
@@ -608,19 +636,18 @@ export default function Members() {
                             </div>
 
                             <div className="d-flex justify-content-end gap-2 border-top pt-3">
-    <button type="submit" className="btn btn-dark">
-        <FaEdit className="me-2" />
-        Update Member
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={cancelEdit}
-    >
-        Close
-    </button>
-</div>
+                                <button type="submit" className="btn btn-dark">
+                                    <FaEdit className="me-2" />
+                                    Update Member
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-danger"
+                                    onClick={cancelEdit}
+                                >
+                                    Close
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>

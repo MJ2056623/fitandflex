@@ -166,6 +166,56 @@ export default defineConfig({
 })
 </file>
 
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fitandflex-ui</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "fitandflex-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "bootstrap": "^5.3.8",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "vite": "^8.1.1"
+  }
+}
+</file>
+
 <file path="src/assets/logo.svg">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <circle cx="32" cy="32" r="29" fill="#081c45" stroke="#b8ff39" stroke-width="3"/>
@@ -329,56 +379,6 @@ export function isAdminRole(value) {
     return normalized === "admin" ||
         normalized === "administrator" ||
         normalized === "admin role";
-}
-</file>
-
-<file path="index.html">
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fitandflex-ui</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
-</file>
-
-<file path="package.json">
-{
-  "name": "fitandflex-ui",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "axios": "^1.18.1",
-    "bootstrap": "^5.3.8",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.1"
-  },
-  "devDependencies": {
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "oxlint": "^1.71.0",
-    "vite": "^8.1.1"
-  }
 }
 </file>
 
@@ -1298,6 +1298,10 @@ export default function DashboardLayout({ children }) {
         </div>
     );
 }
+</file>
+
+<file path=".env.production">
+VITE_API_URL=https://fitandflex.runasp.net/api
 </file>
 
 <file path="src/pages/Register.jsx">
@@ -2632,10 +2636,6 @@ font-size:28px;
 }
 </file>
 
-<file path=".env.production">
-VITE_API_URL=https://fitandflex.runasp.net/api
-</file>
-
 <file path="src/api/api.js">
 import axios from "axios";
 
@@ -3772,7 +3772,8 @@ import {
     FaUserPlus,
     FaEdit,
     FaTrash,
-    FaSearch
+    FaSearch,
+    FaEye
 } from "react-icons/fa";
 
 export default function Members() {
@@ -3794,6 +3795,7 @@ export default function Members() {
     const [editForm, setEditForm] = useState(emptyMember);
     const [editingId, setEditingId] = useState(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
+    const [selectedMember, setSelectedMember] = useState(null);
 
     useEffect(() => {
         loadMembers();
@@ -3882,6 +3884,7 @@ export default function Members() {
             await api.put(`/Members/${editingId}`, editForm);
             cancelEdit();
             await loadMembers();
+            alert("Edited successfully!");
         } catch (err) {
             console.log(err);
 
@@ -4186,7 +4189,16 @@ export default function Members() {
                 <td>
                     <button
                         type="button"
-                        className="btn btn-warning btn-sm me-2"
+                        className="btn btn-secondary btn-sm me-2"
+                        onClick={() => setSelectedMember(member)}
+                        title="View Member Information"
+                        aria-label="View Member Information"
+                    >
+                        <FaEye />
+                    </button>
+                    <button
+                        type="button"
+                        className="btn btn-primary btn-sm me-2"
                         onClick={() => editMember(member)}
                         title="Edit Member"
                     >
@@ -4211,6 +4223,41 @@ export default function Members() {
                     </table>
                 </div>
             </div>
+
+            {/* MEMBER INFORMATION MODAL */}
+            {selectedMember && (
+                <div style={modalOverlayStyle} onClick={() => setSelectedMember(null)}>
+                    <div role="dialog" aria-modal="true" aria-label="Member Information" style={modalStyle} onClick={(e) => e.stopPropagation()}>
+                        <div className="d-flex justify-content-between align-items-center mb-4">
+                            <h4 className="mb-0"><FaUsers className="me-2" />Member Information</h4>
+                            <button type="button" className="btn-close" aria-label="Close" onClick={() => setSelectedMember(null)} />
+                        </div>
+                        <div className="row g-3">
+                            {[
+                                ["Member ID", selectedMember.memberID],
+                                ["First Name", selectedMember.firstName],
+                                ["Last Name", selectedMember.lastName],
+                                ["Gender", selectedMember.gender],
+                                ["Birth Date", selectedMember.birthDate ? selectedMember.birthDate.substring(0, 10) : "—"],
+                                ["Phone", selectedMember.phone],
+                                ["Email", selectedMember.email],
+                                ["Address", selectedMember.address],
+                                ["Status", selectedMember.status || "Inactive"],
+                            ].map(([label, value]) => (
+                                <div className="col-md-6" key={label}>
+                                    <div className="border rounded p-3 h-100">
+                                        <small className="text-muted d-block">{label}</small>
+                                        <strong>{value || "—"}</strong>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="text-end mt-4">
+                            <button type="button" className="btn btn-secondary" onClick={() => setSelectedMember(null)}>Close</button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* EDIT MEMBER MODAL */}
             {editingId !== null && (
@@ -4596,7 +4643,7 @@ export default function Payments() {
             cancelEdit();
             await loadData();
 
-            alert("Payment updated successfully.");
+            alert("Edited successfully!");
         } catch (err) {
             console.error(err);
 
@@ -4898,7 +4945,7 @@ export default function Payments() {
                                             >
                                                 <button
                                                     type="button"
-                                                    className="btn btn-warning btn-sm"
+                                                    className="btn btn-primary btn-sm"
                                                     title="Edit Payment"
                                                     aria-label="Edit Payment"
                                                     onClick={() =>
@@ -5233,7 +5280,7 @@ export default function MembershipPlans() {
 
             await api.put(`/MembershipPlans/${editingId}`, payload);
 
-            alert("Membership plan updated successfully.");
+            alert("Edited successfully!");
             cancelEdit();
             await loadPlans();
         } catch (err) {
@@ -5260,11 +5307,29 @@ export default function MembershipPlans() {
         if (!window.confirm("Delete this membership plan?")) return;
 
         try {
+            // Check current membership references before attempting deletion.
+            // If the lookup fails, stop rather than risk deleting a referenced plan.
+            const membershipRes = await api.get("/Memberships");
+            const memberships = Array.isArray(membershipRes.data) ? membershipRes.data : [];
+            const hasReferences = memberships.some((membership) => {
+                const referencedPlanId = membership.planID ?? membership.membershipPlan?.planID;
+                return Number(referencedPlanId) === Number(id);
+            });
+
+            if (hasReferences) {
+                alert("This plan cannot be deleted because it is referenced by existing memberships.");
+                return;
+            }
+
             await api.delete(`/MembershipPlans/${id}`);
             await loadPlans();
+            alert("Membership plan deleted successfully.");
         } catch (err) {
-            console.log(err);
-            alert("Unable to delete membership plan.");
+            console.error("Membership plan deletion check failed:", err);
+            const message = typeof err.response?.data === "string"
+                ? err.response.data
+                : "Unable to verify membership references or delete this plan. No changes were made.";
+            alert(message);
         }
     }
 
@@ -5504,7 +5569,7 @@ export default function MembershipPlans() {
                                                     <>
                                                         <button
                                                             type="button"
-                                                            className="btn btn-warning btn-sm me-2"
+                                                            className="btn btn-primary btn-sm me-2"
                                                             onClick={() => editPlan(plan)}
                                                             title="Edit Plan"
                                                         >
@@ -5784,7 +5849,7 @@ export default function Memberships() {
             cancelEdit();
             await loadData();
 
-            alert("Membership updated successfully.");
+            alert("Edited successfully!");
         } catch (err) {
             console.error(err);
 
@@ -6180,7 +6245,7 @@ export default function Memberships() {
                                                 >
                                                     <button
                                                         type="button"
-                                                        className="btn btn-warning btn-sm"
+                                                        className="btn btn-primary btn-sm"
                                                         title="Edit Membership"
                                                         aria-label="Edit Membership"
                                                         onClick={() =>

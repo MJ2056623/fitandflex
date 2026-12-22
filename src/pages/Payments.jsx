@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import api from "../api/api";
@@ -7,13 +6,13 @@ import {
     FaPlus,
     FaEdit,
     FaTrash,
-    FaSearch,
+    FaSearch
 } from "react-icons/fa";
 
 const emptyPayment = {
     memberID: "",
     membershipID: "",
-    amount: "",
+    amount: ""
 };
 
 const overlayStyle = {
@@ -25,7 +24,7 @@ const overlayStyle = {
     justifyContent: "center",
     zIndex: 1050,
     padding: "20px",
-    overflowY: "auto",
+    overflowY: "auto"
 };
 
 const modalStyle = {
@@ -35,11 +34,11 @@ const modalStyle = {
     overflowY: "auto",
     backgroundColor: "#fff",
     borderRadius: "16px",
-    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)",
+    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)"
 };
 
 const fieldStyle = {
-    marginBottom: "20px",
+    marginBottom: "20px"
 };
 
 function PaymentModal({ title, children, onClose }) {
@@ -48,7 +47,7 @@ function PaymentModal({ title, children, onClose }) {
             <div
                 role="dialog"
                 aria-modal="true"
-                aria-label={title}
+                aria-label={typeof title === "string" ? title : "Payment"}
                 style={modalStyle}
                 onClick={(event) => event.stopPropagation()}
             >
@@ -57,7 +56,7 @@ function PaymentModal({ title, children, onClose }) {
                         style={{
                             color: "#081C45",
                             fontWeight: 700,
-                            marginBottom: "24px",
+                            marginBottom: "24px"
                         }}
                     >
                         {title}
@@ -90,26 +89,25 @@ export default function Payments() {
 
     async function loadData() {
         try {
-            const [
-                paymentRes,
-                memberRes,
-                membershipRes,
-                planRes,
-            ] = await Promise.all([
-                api.get("/Payments"),
-                api.get("/Members"),
-                api.get("/Memberships"),
-                api.get("/MembershipPlans"),
-            ]);
+            const [paymentRes, memberRes, membershipRes, planRes] =
+                await Promise.all([
+                    api.get("/Payments"),
+                    api.get("/Members"),
+                    api.get("/Memberships"),
+                    api.get("/MembershipPlans")
+                ]);
 
-            setPayments(paymentRes.data);
-            setMembers(memberRes.data);
-            setPlans(planRes.data);
+            setPayments(
+                Array.isArray(paymentRes.data) ? paymentRes.data : []
+            );
+            setMembers(Array.isArray(memberRes.data) ? memberRes.data : []);
+            setPlans(Array.isArray(planRes.data) ? planRes.data : []);
 
-            const availableMemberships = membershipRes.data.filter(
+            const availableMemberships = (
+                Array.isArray(membershipRes.data) ? membershipRes.data : []
+            ).filter(
                 (membership) =>
-                    membership.status === "Active" &&
-                    !membership.isPaid
+                    membership.status === "Active" && !membership.isPaid
             );
 
             setMemberships(availableMemberships);
@@ -132,38 +130,35 @@ export default function Payments() {
                     ...previous,
                     memberID: value,
                     membershipID: "",
-                    amount: "",
+                    amount: ""
                 }));
                 return;
             }
 
             const plan = plans.find(
-                (item) =>
-                    Number(item.planID) === Number(membership.planID)
+                (item) => Number(item.planID) === Number(membership.planID)
             );
 
             setForm((previous) => ({
                 ...previous,
                 memberID: value,
                 membershipID: String(membership.membershipID),
-                amount: plan ? String(plan.price) : "",
+                amount: plan ? String(plan.price) : ""
             }));
-
             return;
         }
 
         setForm((previous) => ({
             ...previous,
-            [name]: value,
+            [name]: value
         }));
     }
 
     function handleEditChange(e) {
         const { name, value } = e.target;
-
         setEditForm((previous) => ({
             ...previous,
-            [name]: value,
+            [name]: value
         }));
     }
 
@@ -181,7 +176,9 @@ export default function Payments() {
         e.preventDefault();
 
         if (!form.memberID || !form.membershipID || !form.amount) {
-            alert("Please select a member with an unpaid active membership.");
+            alert(
+                "Please select a member with an unpaid active membership."
+            );
             return;
         }
 
@@ -189,21 +186,21 @@ export default function Payments() {
             const payload = {
                 memberID: Number(form.memberID),
                 membershipID: Number(form.membershipID),
-                amount: Number(form.amount),
+                amount: Number(form.amount)
             };
 
             await api.post("/Payments", payload);
 
             closeCreateModal();
             await loadData();
-
             alert("Payment recorded successfully.");
         } catch (err) {
             console.error(err);
-
             alert(
                 err.response
-                    ? JSON.stringify(err.response.data)
+                    ? typeof err.response.data === "string"
+                        ? err.response.data
+                        : JSON.stringify(err.response.data)
                     : err.message || "Unable to record payment."
             );
         }
@@ -211,7 +208,6 @@ export default function Payments() {
 
     function editPayment(payment) {
         setEditingId(payment.paymentID);
-
         setEditForm({
             memberID: payment.member
                 ? String(payment.member.memberID)
@@ -219,7 +215,7 @@ export default function Payments() {
             membershipID: payment.membership
                 ? String(payment.membership.membershipID)
                 : String(payment.membershipID ?? ""),
-            amount: String(payment.amount ?? ""),
+            amount: String(payment.amount ?? "")
         });
     }
 
@@ -239,21 +235,21 @@ export default function Payments() {
             const payload = {
                 memberID: Number(editForm.memberID),
                 membershipID: Number(editForm.membershipID),
-                amount: Number(editForm.amount),
+                amount: Number(editForm.amount)
             };
 
             await api.put(`/Payments/${editingId}`, payload);
 
             cancelEdit();
             await loadData();
-
             alert("Edited successfully!");
         } catch (err) {
             console.error(err);
-
             alert(
                 err.response
-                    ? JSON.stringify(err.response.data)
+                    ? typeof err.response.data === "string"
+                        ? err.response.data
+                        : JSON.stringify(err.response.data)
                     : err.message || "Unable to update payment."
             );
         }
@@ -276,8 +272,7 @@ export default function Payments() {
         const member =
             payment.member ||
             members.find(
-                (item) =>
-                    Number(item.memberID) === Number(payment.memberID)
+                (item) => Number(item.memberID) === Number(payment.memberID)
             );
 
         return member
@@ -287,11 +282,12 @@ export default function Payments() {
 
     function getMembershipName(payment) {
         if (payment.membership) {
-            return payment.membership.plan ||
+            return (
+                payment.membership.plan ||
                 payment.membership.membershipPlan?.planName ||
-                `#${payment.membership.membershipID}`;
+                `#${payment.membership.membershipID}`
+            );
         }
-
         return `#${payment.membershipID}`;
     }
 
@@ -313,7 +309,7 @@ export default function Payments() {
                     alignItems: "center",
                     flexWrap: "wrap",
                     gap: "16px",
-                    marginBottom: "24px",
+                    marginBottom: "24px"
                 }}
             >
                 <div>
@@ -336,10 +332,7 @@ export default function Payments() {
 
             {/* CREATE PAYMENT MODAL */}
             {showCreateModal && (
-                <PaymentModal
-                    title="Record Payment"
-                    onClose={closeCreateModal}
-                >
+                <PaymentModal title="Record Payment" onClose={closeCreateModal}>
                     <form onSubmit={savePayment}>
                         <div style={fieldStyle}>
                             <label className="form-label">Member</label>
@@ -351,7 +344,6 @@ export default function Payments() {
                                 required
                             >
                                 <option value="">Select Member</option>
-
                                 {memberships.map((membership) => {
                                     const member =
                                         membership.member ||
@@ -398,7 +390,9 @@ export default function Payments() {
                                             Number(
                                                 memberships.find(
                                                     (item) =>
-                                                        Number(item.membershipID) ===
+                                                        Number(
+                                                            item.membershipID
+                                                        ) ===
                                                         Number(form.membershipID)
                                                 )?.planID
                                             )
@@ -427,7 +421,7 @@ export default function Payments() {
                                 justifyContent: "flex-end",
                                 gap: "10px",
                                 flexWrap: "wrap",
-                                marginTop: "28px",
+                                marginTop: "28px"
                             }}
                         >
                             <button
@@ -441,7 +435,6 @@ export default function Payments() {
                                 <FaPlus className="me-2" />
                                 Record Payment
                             </button>
-
                             <button
                                 type="button"
                                 className="btn btn-secondary"
@@ -463,7 +456,7 @@ export default function Payments() {
                         justifyContent: "space-between",
                         alignItems: "center",
                         gap: "16px",
-                        flexWrap: "wrap",
+                        flexWrap: "wrap"
                     }}
                 >
                     <h4>Payment History</h4>
@@ -495,7 +488,6 @@ export default function Payments() {
                                 <th style={{ minWidth: "120px" }}>Actions</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             {filteredPayments.length === 0 ? (
                                 <tr>
@@ -514,11 +506,8 @@ export default function Payments() {
                                                 #{payment.paymentID}
                                             </strong>
                                         </td>
-
                                         <td>{getMemberName(payment)}</td>
-
                                         <td>{getMembershipName(payment)}</td>
-
                                         <td>
                                             <strong>
                                                 ₱
@@ -526,11 +515,10 @@ export default function Payments() {
                                                     payment.amount
                                                 ).toLocaleString("en-PH", {
                                                     minimumFractionDigits: 2,
-                                                    maximumFractionDigits: 2,
+                                                    maximumFractionDigits: 2
                                                 })}
                                             </strong>
                                         </td>
-
                                         <td>
                                             {payment.paymentDate
                                                 ? new Date(
@@ -538,13 +526,12 @@ export default function Payments() {
                                                   ).toLocaleDateString()
                                                 : "-"}
                                         </td>
-
                                         <td>
                                             <div
                                                 style={{
                                                     display: "flex",
                                                     gap: "8px",
-                                                    flexWrap: "wrap",
+                                                    flexWrap: "wrap"
                                                 }}
                                             >
                                                 <button
@@ -602,7 +589,7 @@ export default function Payments() {
                                 type="text"
                                 className="form-control"
                                 value={getMemberName({
-                                    memberID: editForm.memberID,
+                                    memberID: editForm.memberID
                                 })}
                                 readOnly
                             />
@@ -613,11 +600,9 @@ export default function Payments() {
                             <input
                                 type="text"
                                 className="form-control"
-                                value={
-                                    getMembershipName({
-                                        membershipID: editForm.membershipID,
-                                    })
-                                }
+                                value={getMembershipName({
+                                    membershipID: editForm.membershipID
+                                })}
                                 readOnly
                             />
                         </div>
@@ -637,18 +622,17 @@ export default function Payments() {
                         </div>
 
                         <div className="d-flex justify-content-end gap-2 mt-4">
-    <button type="submit" className="btn btn-dark">
-        Update
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={cancelEdit}
-    >
-        Close
-    </button>
-</div>
+                            <button type="submit" className="btn btn-dark">
+                                Update
+                            </button>
+                            <button
+                                type="button"
+                                className="btn btn-danger"
+                                onClick={cancelEdit}
+                            >
+                                Close
+                            </button>
+                        </div>
                     </form>
                 </PaymentModal>
             )}

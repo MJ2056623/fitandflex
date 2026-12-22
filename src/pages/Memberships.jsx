@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -10,7 +9,7 @@ const emptyMembership = {
     planID: "",
     startDate: "",
     endDate: "",
-    status: "Active",
+    status: "Active"
 };
 
 const modalOverlayStyle = {
@@ -22,7 +21,7 @@ const modalOverlayStyle = {
     justifyContent: "center",
     zIndex: 1050,
     padding: "20px",
-    overflowY: "auto",
+    overflowY: "auto"
 };
 
 const modalStyle = {
@@ -32,11 +31,11 @@ const modalStyle = {
     overflowY: "auto",
     backgroundColor: "#fff",
     borderRadius: "16px",
-    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)",
+    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)"
 };
 
 const fieldStyle = {
-    marginBottom: "20px",
+    marginBottom: "20px"
 };
 
 export default function Memberships() {
@@ -60,22 +59,17 @@ export default function Memberships() {
 
     async function loadData() {
         try {
-            const [membershipRes, memberRes, planRes] =
-                await Promise.all([
-                    api.get("/Memberships"),
-                    api.get("/Members"),
-                    api.get("/MembershipPlans"),
-                ]);
+            const [membershipRes, memberRes, planRes] = await Promise.all([
+                api.get("/Memberships"),
+                api.get("/Members"),
+                api.get("/MembershipPlans")
+            ]);
 
             setMemberships(
                 Array.isArray(membershipRes.data) ? membershipRes.data : []
             );
-            setMembers(
-                Array.isArray(memberRes.data) ? memberRes.data : []
-            );
-            setPlans(
-                Array.isArray(planRes.data) ? planRes.data : []
-            );
+            setMembers(Array.isArray(memberRes.data) ? memberRes.data : []);
+            setPlans(Array.isArray(planRes.data) ? planRes.data : []);
         } catch (err) {
             console.error(err);
             alert("Unable to load membership data.");
@@ -86,7 +80,7 @@ export default function Memberships() {
         const { name, value } = e.target;
         setForm((previous) => ({
             ...previous,
-            [name]: value,
+            [name]: value
         }));
     }
 
@@ -94,7 +88,7 @@ export default function Memberships() {
         const { name, value } = e.target;
         setEditForm((previous) => ({
             ...previous,
-            [name]: value,
+            [name]: value
         }));
     }
 
@@ -110,7 +104,6 @@ export default function Memberships() {
 
     const filteredMemberships = memberships.filter((membership) => {
         if (!statusFilter) return true;
-
         return (
             membership.status &&
             membership.status.toLowerCase() === statusFilter.toLowerCase()
@@ -128,18 +121,16 @@ export default function Memberships() {
         try {
             const payload = {
                 memberID: Number(form.memberID),
-                planID: Number(form.planID),
+                planID: Number(form.planID)
             };
 
             await api.post("/Memberships", payload);
 
             closeCreateModal();
             await loadData();
-
             alert("Membership created successfully.");
         } catch (err) {
             console.error(err);
-
             if (err.response) {
                 alert(
                     typeof err.response.data === "string"
@@ -154,21 +145,12 @@ export default function Memberships() {
 
     function editMembership(item) {
         setEditingId(item.membershipID);
-
         setEditForm({
-            memberID:
-                item.memberID ?? item.member?.memberID ?? "",
-            planID:
-                item.planID ??
-                item.membershipPlan?.planID ??
-                "",
-            startDate: item.startDate
-                ? item.startDate.substring(0, 10)
-                : "",
-            endDate: item.endDate
-                ? item.endDate.substring(0, 10)
-                : "",
-            status: item.status || "Active",
+            memberID: item.memberID ?? item.member?.memberID ?? "",
+            planID: item.planID ?? item.membershipPlan?.planID ?? "",
+            startDate: item.startDate ? item.startDate.substring(0, 10) : "",
+            endDate: item.endDate ? item.endDate.substring(0, 10) : "",
+            status: item.status || "Active"
         });
     }
 
@@ -195,18 +177,16 @@ export default function Memberships() {
                 planID: Number(editForm.planID),
                 startDate: editForm.startDate || null,
                 endDate: editForm.endDate || null,
-                status: editForm.status,
+                status: editForm.status
             };
 
             await api.put(`/Memberships/${editingId}`, payload);
 
             cancelEdit();
             await loadData();
-
             alert("Edited successfully!");
         } catch (err) {
             console.error(err);
-
             if (err.response) {
                 alert(
                     typeof err.response.data === "string"
@@ -243,12 +223,10 @@ export default function Memberships() {
 
         try {
             await api.put(`/Memberships/renew/${id}`);
-
             await loadData();
             alert("Membership renewed successfully.");
         } catch (err) {
             console.error(err);
-
             if (err.response) {
                 alert(
                     typeof err.response.data === "string"
@@ -263,20 +241,15 @@ export default function Memberships() {
 
     function formatDate(date) {
         if (!date) return "-";
-
         return new Date(date).toLocaleDateString();
     }
 
     function getRemainingText(item) {
-        if (
-            item.remainingDays === null ||
-            item.remainingDays === undefined
-        ) {
+        if (item.remainingDays === null || item.remainingDays === undefined) {
             return "-";
         }
 
         const days = Number(item.remainingDays);
-
         if (days <= 0) return "Expired";
         if (days === 1) return "1 day left";
         if (days < 30) return `${days} day(s)`;
@@ -288,10 +261,7 @@ export default function Memberships() {
     function getMemberName(item) {
         const member =
             item.member ||
-            members.find(
-                (m) =>
-                    Number(m.memberID) === Number(item.memberID)
-            );
+            members.find((m) => Number(m.memberID) === Number(item.memberID));
 
         return member
             ? `${member.firstName} ${member.lastName}`
@@ -301,9 +271,7 @@ export default function Memberships() {
     function getPlanName(item) {
         const plan =
             item.membershipPlan ||
-            plans.find(
-                (p) => Number(p.planID) === Number(item.planID)
-            );
+            plans.find((p) => Number(p.planID) === Number(item.planID));
 
         return plan?.planName || "Unknown Plan";
     }
@@ -322,10 +290,7 @@ export default function Memberships() {
                     >
                         <option value="">Select Member</option>
                         {members.map((member) => (
-                            <option
-                                key={member.memberID}
-                                value={member.memberID}
-                            >
+                            <option key={member.memberID} value={member.memberID}>
                                 {member.firstName} {member.lastName}
                             </option>
                         ))}
@@ -333,9 +298,7 @@ export default function Memberships() {
                 </div>
 
                 <div style={fieldStyle}>
-                    <label className="form-label">
-                        Membership Plan
-                    </label>
+                    <label className="form-label">Membership Plan</label>
                     <select
                         className="form-select"
                         name="planID"
@@ -345,11 +308,13 @@ export default function Memberships() {
                     >
                         <option value="">Select Membership Plan</option>
                         {plans.map((plan) => (
-                            <option
-                                key={plan.planID}
-                                value={plan.planID}
-                            >
+                            <option key={plan.planID} value={plan.planID}>
                                 {plan.planName}
+                                {plan.durationMonths
+                                    ? ` (${plan.durationMonths} mo)`
+                                    : ""}{" "}
+                                — ₱
+                                {Number(plan.price).toLocaleString("en-PH")}
                             </option>
                         ))}
                     </select>
@@ -409,7 +374,7 @@ export default function Memberships() {
                     alignItems: "center",
                     gap: "16px",
                     flexWrap: "wrap",
-                    marginBottom: "24px",
+                    marginBottom: "24px"
                 }}
             >
                 <div>
@@ -428,10 +393,7 @@ export default function Memberships() {
 
             {/* CREATE MEMBERSHIP MODAL */}
             {showCreateModal && (
-                <div
-                    style={modalOverlayStyle}
-                    onClick={closeCreateModal}
-                >
+                <div style={modalOverlayStyle} onClick={closeCreateModal}>
                     <div
                         role="dialog"
                         aria-modal="true"
@@ -444,7 +406,7 @@ export default function Memberships() {
                                 style={{
                                     color: "#081C45",
                                     fontWeight: 700,
-                                    marginBottom: "24px",
+                                    marginBottom: "24px"
                                 }}
                             >
                                 Create Membership
@@ -454,29 +416,25 @@ export default function Memberships() {
                                 {renderMembershipFields(form, handleChange)}
 
                                 <div
-    style={{
-        display: "flex",
-        gap: "10px",
-        justifyContent: "flex-end",
-        flexWrap: "wrap",
-        marginTop: "28px",
-    }}
->
-    <button
-        type="submit"
-        className="btn btn-dark"
-    >
-        Create Membership
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={closeCreateModal}
-    >
-        Close
-    </button>
-</div>
+                                    style={{
+                                        display: "flex",
+                                        gap: "10px",
+                                        justifyContent: "flex-end",
+                                        flexWrap: "wrap",
+                                        marginTop: "28px"
+                                    }}
+                                >
+                                    <button type="submit" className="btn btn-dark">
+                                        Create Membership
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-danger"
+                                        onClick={closeCreateModal}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -504,12 +462,9 @@ export default function Memberships() {
                                 <th>End Date</th>
                                 <th>Remaining</th>
                                 <th>Status</th>
-                                <th style={{ minWidth: "150px" }}>
-                                    Actions
-                                </th>
+                                <th style={{ minWidth: "150px" }}>Actions</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             {filteredMemberships.length === 0 ? (
                                 <tr>
@@ -524,12 +479,10 @@ export default function Memberships() {
                                     const planName = getPlanName(item);
                                     const isWalkIn =
                                         planName.toLowerCase() === "walk-in";
-
                                     const remainingDays =
                                         item.remainingDays == null
                                             ? null
                                             : Number(item.remainingDays);
-
                                     const canRenew =
                                         !isWalkIn &&
                                         (item.status === "Expired" ||
@@ -546,9 +499,7 @@ export default function Memberships() {
                                             }
                                         >
                                             <td>#{item.membershipID}</td>
-
                                             <td>{getMemberName(item)}</td>
-
                                             <td>
                                                 <strong>{planName}</strong>
                                                 {!isWalkIn &&
@@ -557,44 +508,43 @@ export default function Memberships() {
                                                         <div
                                                             style={{
                                                                 fontSize: "12px",
-                                                                color: "#777",
+                                                                color: "#777"
                                                             }}
                                                         >
-                                                            {remainingDays} day(s) left
+                                                            {remainingDays} day(s)
+                                                            left
                                                         </div>
                                                     )}
                                             </td>
-
                                             <td>{formatDate(item.startDate)}</td>
                                             <td>{formatDate(item.endDate)}</td>
                                             <td>{getRemainingText(item)}</td>
-
                                             <td>
                                                 <span
-    className={`badge ${
-        item.status?.toLowerCase() === "active"
-            ? "bg-success"
-            : "bg-danger"
-    }`}
-    style={{
-        padding: "5px 10px",
-        borderRadius: "6px",
-        fontSize: "12px",
-        fontWeight: 600,
-        color: "#fff",
-    }}
->
-    {item.status}
-</span>
+                                                    className={`badge ${
+                                                        item.status?.toLowerCase() ===
+                                                        "active"
+                                                            ? "bg-success"
+                                                            : "bg-danger"
+                                                    }`}
+                                                    style={{
+                                                        padding: "5px 10px",
+                                                        borderRadius: "6px",
+                                                        fontSize: "12px",
+                                                        fontWeight: 600,
+                                                        color: "#fff"
+                                                    }}
+                                                >
+                                                    {item.status}
+                                                </span>
                                             </td>
-
                                             <td>
                                                 <div
                                                     style={{
                                                         display: "flex",
                                                         gap: "8px",
                                                         alignItems: "center",
-                                                        flexWrap: "wrap",
+                                                        flexWrap: "wrap"
                                                     }}
                                                 >
                                                     <button
@@ -653,10 +603,7 @@ export default function Memberships() {
 
             {/* EDIT MEMBERSHIP MODAL */}
             {editingId !== null && (
-                <div
-                    style={modalOverlayStyle}
-                    onClick={cancelEdit}
-                >
+                <div style={modalOverlayStyle} onClick={cancelEdit}>
                     <div
                         role="dialog"
                         aria-modal="true"
@@ -669,7 +616,7 @@ export default function Memberships() {
                                 style={{
                                     color: "#081C45",
                                     fontWeight: 700,
-                                    marginBottom: "24px",
+                                    marginBottom: "24px"
                                 }}
                             >
                                 <FaEdit style={{ marginRight: "10px" }} />
@@ -677,21 +624,27 @@ export default function Memberships() {
                             </h4>
 
                             <form onSubmit={updateMembership}>
-                                {renderMembershipFields(editForm, handleEditChange, true)}
+                                {renderMembershipFields(
+                                    editForm,
+                                    handleEditChange,
+                                    true
+                                )}
 
                                 <div className="d-flex justify-content-end gap-2 mt-4">
-    <button type="submit" className="btn btn-dark">
-        Update
-    </button>
-
-    <button
-        type="button"
-        className="btn btn-danger"
-        onClick={cancelEdit}
-    >
-        Close
-    </button>
-</div>
+                                    <button
+                                        type="submit"
+                                        className="btn btn-dark"
+                                    >
+                                        Update
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-danger"
+                                        onClick={cancelEdit}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>
