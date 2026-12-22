@@ -66,9 +66,15 @@ export default function Memberships() {
                     api.get("/MembershipPlans"),
                 ]);
 
-            setMemberships(membershipRes.data);
-            setMembers(memberRes.data);
-            setPlans(planRes.data);
+            setMemberships(
+                Array.isArray(membershipRes.data) ? membershipRes.data : []
+            );
+            setMembers(
+                Array.isArray(memberRes.data) ? memberRes.data : []
+            );
+            setPlans(
+                Array.isArray(planRes.data) ? planRes.data : []
+            );
         } catch (err) {
             console.error(err);
             alert("Unable to load membership data.");
@@ -301,7 +307,7 @@ export default function Memberships() {
         return plan?.planName || "Unknown Plan";
     }
 
-    function MembershipFields({ values, onChange, isEditing = false }) {
+    function renderMembershipFields(values, onChange, isEditing = false) {
         return (
             <>
                 <div style={fieldStyle}>
@@ -444,10 +450,7 @@ export default function Memberships() {
                             </h4>
 
                             <form onSubmit={saveMembership}>
-                                <MembershipFields
-                                    values={form}
-                                    onChange={handleChange}
-                                />
+                                {renderMembershipFields(form, handleChange)}
 
                                 <div
     style={{
@@ -673,11 +676,7 @@ export default function Memberships() {
                             </h4>
 
                             <form onSubmit={updateMembership}>
-                                <MembershipFields
-                                    values={editForm}
-                                    onChange={handleEditChange}
-                                    isEditing
-                                />
+                                {renderMembershipFields(editForm, handleEditChange, true)}
 
                                 <div className="d-flex justify-content-end gap-2 mt-4">
     <button type="submit" className="btn btn-dark">
