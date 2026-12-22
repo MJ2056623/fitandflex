@@ -415,6 +415,55 @@ body {
    WHITE CARD
 =========================================== */
 
+
+/* ==========================================
+   EXPIRING MEMBERS SECTION
+========================================== */
+
+.expiring-members-section {
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.expiring-members-section h6 {
+    color: #0b1f48;
+    font-size: 14px;
+}
+
+.expiring-members-section table {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.expiring-members-section thead th {
+    color: #64748b;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f1f5f9;
+}
+
+.expiring-members-section tbody td {
+    vertical-align: middle;
+}
+
+.expiring-members-section .badge {
+    font-size: 10px;
+    padding: 6px 9px;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .expiring-members-section {
+        padding: 10px;
+    }
+
+    .expiring-members-section table {
+        font-size: 11px;
+    }
+}
+
 .page-card {
     background: #fff;
     border-radius: 20px;
