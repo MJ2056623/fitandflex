@@ -630,13 +630,6 @@ export default function Dashboard() {
                         <strong>{dashboard.expiringSoon}</strong>
                     </div>
 
-                    
-<div className="d-flex justify-content-end mt-3 mb-3">
-    <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => navigate("/expiration-alerts")}>
-        <FaClock className="me-2" /> View Expiration Alerts
-    </button>
-</div>
-
                     <div className="overview-row">
                         <span>Total Revenue</span>
                         <strong>
@@ -653,6 +646,87 @@ export default function Dashboard() {
 
                 </div>
 
+            </div>
+
+            {/* ================================== */}
+            {/* MEMBERSHIP EXPIRATION ALERTS */}
+            {/* Separate dashboard panel */}
+            {/* ================================== */}
+
+            <div className="dashboard-panel expiration-alerts-panel mt-4">
+                <div className="panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h3 className="mb-1">
+                            <FaClock className="me-2" />
+                            Membership Expiration Alerts
+                        </h3>
+                        <small className="text-muted">
+                            Members whose active memberships are approaching expiration.
+                        </small>
+                    </div>
+                    <span className="badge bg-warning text-dark">
+                        {dashboard.expiringSoon} Expiring Soon
+                    </span>
+                </div>
+
+                {dashboard.expiringMembers.length === 0 ? (
+                    <div className="text-muted text-center py-4">
+                        <FaClipboardCheck className="mb-2" size={22} />
+                        <p className="mb-0">
+                            No memberships expiring within the alert period.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="table-responsive">
+                        <table className="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Member Name</th>
+                                    <th>Expiration Date</th>
+                                    <th>Remaining</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {dashboard.expiringMembers.map((item) => {
+                                    const expirationDate = item.endDate
+                                        ? new Date(`${String(item.endDate).substring(0, 10)}T00:00:00`)
+                                        : null;
+                                    const validDate = expirationDate && !Number.isNaN(expirationDate.getTime());
+                                    const remainingDays =
+                                        item.remainingDays === null || item.remainingDays === undefined || item.remainingDays === ""
+                                            ? null
+                                            : Number(item.remainingDays);
+
+                                    return (
+                                        <tr key={item.membershipID}>
+                                            <td className="fw-semibold">
+                                                {item.memberName || "Unknown Member"}
+                                            </td>
+                                            <td>
+                                                {validDate
+                                                    ? expirationDate.toLocaleDateString("en-PH", {
+                                                        month: "short",
+                                                        day: "numeric",
+                                                        year: "numeric",
+                                                    })
+                                                    : "-"}
+                                            </td>
+                                            <td>
+                                                {Number.isFinite(remainingDays) ? (
+                                                    <span className={`badge ${remainingDays <= 2 ? "bg-danger" : "bg-warning text-dark"}`}>
+                                                        {remainingDays <= 0
+                                                            ? "Expires today"
+                                                            : `${remainingDays} day(s) left`}
+                                                    </span>
+                                                ) : "-"}
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </div>
 
             {/* ================================== */}

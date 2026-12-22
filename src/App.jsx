@@ -7,11 +7,10 @@ import Members from "./pages/Members";
 import MembershipPlans from "./pages/MembershipPlans";
 import Memberships from "./pages/Memberships";
 import Payments from "./pages/Payments";
-import ExpirationAlerts from "./pages/ExpirationAlerts";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
-    const role = localStorage.getItem("role");
+    const role = (localStorage.getItem("role") || "").trim().toLowerCase();
 
     return (
         <BrowserRouter>
@@ -43,7 +42,7 @@ function App() {
                 <Route
                     path="/plans"
                     element={
-                        role === "Admin" ? (
+                        role === "admin" ? (
                             <ProtectedRoute>
                                 <MembershipPlans />
                             </ProtectedRoute>
@@ -60,11 +59,6 @@ function App() {
                             <Memberships />
                         </ProtectedRoute>
                     }
-                />
-
-                <Route
-                    path="/expiration-alerts"
-                    element={<ProtectedRoute><ExpirationAlerts /></ProtectedRoute>}
                 />
 
                 <Route

@@ -4,7 +4,6 @@ import {
     FaClipboardList,
     FaCreditCard,
     FaCalendarAlt,
-    FaBell,
     FaSignOutAlt
 } from "react-icons/fa";
 
@@ -16,7 +15,7 @@ import logo from "../assets/logo.svg";
 
 export default function Sidebar({ onNavigate }) {
     const navigate = useNavigate();
-    const role = localStorage.getItem("role") || "Staff";
+    const role = (localStorage.getItem("role") || "Staff").trim().toLowerCase();
 
     const logout = () => {
         localStorage.clear();
@@ -68,7 +67,7 @@ export default function Sidebar({ onNavigate }) {
                     <span>Members</span>
                 </NavLink>
 
-                {role === "Admin" && (
+                {role === "admin" && (
                     <NavLink
                         to="/plans"
                         className={({ isActive }) =>
@@ -90,15 +89,6 @@ export default function Sidebar({ onNavigate }) {
                 >
                     <FaCalendarAlt />
                     <span>Memberships</span>
-                </NavLink>
-
-                <NavLink
-                    to="/expiration-alerts"
-                    className={({ isActive }) => isActive ? "menu-item active-menu" : "menu-item"}
-                    onClick={handleNavClick}
-                >
-                    <FaBell />
-                    <span>Expiration Alerts</span>
                 </NavLink>
 
                 <NavLink
