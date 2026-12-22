@@ -1,8 +1,9 @@
+
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
     FaDumbbell,
-    FaUser,
+    FaEnvelope,
     FaLock,
     FaEye,
     FaEyeSlash,
@@ -14,7 +15,7 @@ import "../styles/Login.css";
 export default function Login() {
     const navigate = useNavigate();
 
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -30,17 +31,23 @@ export default function Login() {
 
         try {
             const response = await api.post("/Auth/login", {
-                username,
+                email: email.trim(),
                 password,
             });
 
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("role", response.data.role);
-            localStorage.setItem("username", response.data.username);
+            localStorage.setItem(
+                "username",
+                response.data.username || email.trim()
+            );
 
             navigate("/dashboard");
-        } catch {
-            setError("Invalid username or password.");
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Invalid email address or password."
+            );
         } finally {
             setIsLoading(false);
         }
@@ -48,7 +55,6 @@ export default function Login() {
 
     return (
         <div className="login-page">
-            {/* LEFT SIDE */}
             <div className="login-left">
                 <div className="overlay">
                     <FaDumbbell className="gym-icon" />
@@ -63,7 +69,6 @@ export default function Login() {
                 </div>
             </div>
 
-            {/* RIGHT SIDE */}
             <div className="login-right">
                 <div className="login-card">
                     <h2>Welcome Back</h2>
@@ -76,24 +81,20 @@ export default function Login() {
                     )}
 
                     <form onSubmit={handleLogin}>
-                        {/* USERNAME */}
                         <div className="input-group-custom">
-                            <FaUser />
+                            <FaEnvelope />
 
                             <input
-                                type="text"
-                                placeholder="Username"
-                                value={username}
-                                onChange={(e) =>
-                                    setUsername(e.target.value)
-                                }
-                                autoComplete="username"
+                                type="email"
+                                placeholder="Email Address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                autoComplete="email"
                                 required
                                 disabled={isLoading}
                             />
                         </div>
 
-                        {/* PASSWORD */}
                         <div className="input-group-custom password-group">
                             <FaLock />
 
@@ -101,9 +102,7 @@ export default function Login() {
                                 type={showPassword ? "text" : "password"}
                                 placeholder="Password"
                                 value={password}
-                                onChange={(e) =>
-                                    setPassword(e.target.value)
-                                }
+                                onChange={(e) => setPassword(e.target.value)}
                                 autoComplete="current-password"
                                 required
                                 disabled={isLoading}
@@ -116,9 +115,7 @@ export default function Login() {
                                     setShowPassword((prev) => !prev)
                                 }
                                 aria-label={
-                                    showPassword
-                                        ? "Hide password"
-                                        : "Show password"
+                                    showPassword ? "Hide password" : "Show password"
                                 }
                                 disabled={isLoading}
                             >
@@ -126,24 +123,12 @@ export default function Login() {
                             </button>
                         </div>
 
-                        {/* LOGIN BUTTON */}
                         <button
                             type="submit"
                             className="login-btn"
                             disabled={isLoading}
                         >
-                            {isLoading ? (
-                                <>
-                                    <span
-                                        className="spinner-border spinner-border-sm me-2"
-                                        role="status"
-                                        aria-hidden="true"
-                                    ></span>
-                                    Logging in...
-                                </>
-                            ) : (
-                                "LOGIN"
-                            )}
+                            {isLoading ? "Logging in..." : "LOGIN"}
                         </button>
 
                         <p className="mt-3 text-center">
