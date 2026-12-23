@@ -177,9 +177,8 @@ export default function Dashboard() {
             console.error("Supporting data load error:", err);
         }
 
-        if (isAdmin) {
-            loadAnalytics();
-        }
+        // Load analytics for charts (available to all dashboard users)
+        loadAnalytics();
     }
 
     async function loadAnalytics() {
@@ -692,200 +691,184 @@ export default function Dashboard() {
             </div>
 
             {/* ================================== */}
-            {/* ADMIN GYM PERFORMANCE ANALYTICS */}
+            {/* GYM PERFORMANCE ANALYTICS (date-filtered) */}
             {/* ================================== */}
-            {isAdmin && (
-                <div style={{ marginTop: "25px" }}>
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            flexWrap: "wrap",
-                            gap: "12px",
-                            marginBottom: "18px",
-                        }}
-                    >
-                        <div>
-                            <h2
-                                style={{
-                                    color: "#0b1f48",
-                                    fontWeight: 700,
-                                    marginBottom: "5px",
-                                }}
-                            >
-                                <FaChartLine className="me-2" />
-                                Gym Performance Analytics
-                            </h2>
-                            <p className="text-muted mb-0">
-                                Revenue and new members for:{" "}
-                                <strong>{rangeLabel}</strong>
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* PERIOD STATS */}
-                    <div className="dashboard-grid">
-                        <div className="stat-card">
-                            <div className="card-circle green">
-                                <FaMoneyBillWave />
-                            </div>
-                            <small>Revenue ({rangeLabel})</small>
-                            <h2 className="stat-currency">
-                                {formatCurrency(periodRevenue)}
-                            </h2>
-                        </div>
-
-                        <div className="stat-card">
-                            <div className="card-circle blue">
-                                <FaUserPlus />
-                            </div>
-                            <small>New Members ({rangeLabel})</small>
-                            <h2>{periodNewMembers}</h2>
-                        </div>
-                    </div>
-
-                    {/* CHARTS */}
-                    <div
-                        className="dashboard-bottom"
-                        style={{ marginTop: "20px" }}
-                    >
-                        {/* REVENUE CHART */}
-                        <div className="dashboard-panel">
-                            <div className="panel-header">
-                                <h3>Revenue</h3>
-                            </div>
-                            <p className="text-muted">
-                                Payments in the selected period
-                            </p>
-
-                            {monthlyData.length === 0 ? (
-                                <p className="text-center text-muted py-5">
-                                    No revenue data for this period.
-                                </p>
-                            ) : (
-                                <div style={chartContainerStyle}>
-                                    {monthlyData.map((item, index) => {
-                                        const revenue = Number(
-                                            item.revenue || 0
-                                        );
-                                        const height =
-                                            (revenue / maxRevenue) * 130;
-
-                                        return (
-                                            <div
-                                                key={`${item.month}-${index}`}
-                                                style={barItemStyle}
-                                            >
-                                                <small
-                                                    style={{
-                                                        fontSize: "11px",
-                                                        fontWeight: 600,
-                                                        textAlign: "center",
-                                                        wordBreak: "break-word",
-                                                    }}
-                                                >
-                                                    {revenue > 0
-                                                        ? formatCurrency(
-                                                              revenue
-                                                          )
-                                                        : "₱0"}
-                                                </small>
-                                                <div
-                                                    title={`${item.month}: ${formatCurrency(revenue)}`}
-                                                    style={{
-                                                        width: "65%",
-                                                        maxWidth: "55px",
-                                                        height: `${Math.max(height, 4)}px`,
-                                                        background: "#2563eb",
-                                                        borderRadius:
-                                                            "7px 7px 0 0",
-                                                        transition:
-                                                            "height 0.3s ease",
-                                                    }}
-                                                />
-                                                <small
-                                                    style={{
-                                                        fontSize: "11px",
-                                                        color: "#666",
-                                                        textAlign: "center",
-                                                    }}
-                                                >
-                                                    {item.month}
-                                                </small>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* NEW MEMBERS CHART */}
-                        <div className="dashboard-panel">
-                            <div className="panel-header">
-                                <h3>New Member Registrations</h3>
-                            </div>
-                            <p className="text-muted">
-                                New members in the selected period
-                            </p>
-
-                            {monthlyData.length === 0 ? (
-                                <p className="text-center text-muted py-5">
-                                    No registration data for this period.
-                                </p>
-                            ) : (
-                                <div style={chartContainerStyle}>
-                                    {monthlyData.map((item, index) => {
-                                        const count = Number(
-                                            item.newMembers || 0
-                                        );
-                                        const height =
-                                            (count / maxNewMembers) * 130;
-
-                                        return (
-                                            <div
-                                                key={`${item.month}-${index}`}
-                                                style={barItemStyle}
-                                            >
-                                                <small
-                                                    style={{
-                                                        fontSize: "12px",
-                                                        fontWeight: 600,
-                                                    }}
-                                                >
-                                                    {count}
-                                                </small>
-                                                <div
-                                                    title={`${item.month}: ${count} new members`}
-                                                    style={{
-                                                        width: "65%",
-                                                        maxWidth: "55px",
-                                                        height: `${Math.max(height, 4)}px`,
-                                                        background: "#16a34a",
-                                                        borderRadius:
-                                                            "7px 7px 0 0",
-                                                        transition:
-                                                            "height 0.3s ease",
-                                                    }}
-                                                />
-                                                <small
-                                                    style={{
-                                                        fontSize: "11px",
-                                                        color: "#666",
-                                                        textAlign: "center",
-                                                    }}
-                                                >
-                                                    {item.month}
-                                                </small>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
+            <div style={{ marginTop: "25px" }}>
+                <div
+                    style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: "12px",
+                        marginBottom: "18px",
+                    }}
+                >
+                    <div>
+                        <h2
+                            style={{
+                                color: "#0b1f48",
+                                fontWeight: 700,
+                                marginBottom: "5px",
+                            }}
+                        >
+                            <FaChartLine className="me-2" />
+                            Gym Performance Analytics
+                        </h2>
+                        <p className="text-muted mb-0">
+                            Monthly Revenue and New Member Registrations for:{" "}
+                            <strong>{rangeLabel}</strong>
+                        </p>
                     </div>
                 </div>
-            )}
+
+                {/* PERIOD STAT CARDS */}
+                <div className="dashboard-grid">
+                    <div className="stat-card">
+                        <div className="card-circle green">
+                            <FaMoneyBillWave />
+                        </div>
+                        <small>Monthly Revenue ({rangeLabel})</small>
+                        <h2 className="stat-currency">
+                            {formatCurrency(periodRevenue)}
+                        </h2>
+                    </div>
+
+                    <div className="stat-card">
+                        <div className="card-circle blue">
+                            <FaUserPlus />
+                        </div>
+                        <small>New Member Registrations ({rangeLabel})</small>
+                        <h2>{periodNewMembers}</h2>
+                    </div>
+                </div>
+
+                {/* CHARTS */}
+                <div className="dashboard-bottom" style={{ marginTop: "20px" }}>
+                    {/* MONTHLY REVENUE CHART */}
+                    <div className="dashboard-panel">
+                        <div className="panel-header">
+                            <h3>Monthly Revenue</h3>
+                        </div>
+                        <p className="text-muted">
+                            Revenue for the selected period
+                        </p>
+
+                        {monthlyData.length === 0 ? (
+                            <p className="text-center text-muted py-5">
+                                No revenue data for this period.
+                            </p>
+                        ) : (
+                            <div style={chartContainerStyle}>
+                                {monthlyData.map((item, index) => {
+                                    const revenue = Number(item.revenue || 0);
+                                    const height = (revenue / maxRevenue) * 130;
+
+                                    return (
+                                        <div
+                                            key={`${item.month}-rev-${index}`}
+                                            style={barItemStyle}
+                                        >
+                                            <small
+                                                style={{
+                                                    fontSize: "11px",
+                                                    fontWeight: 600,
+                                                    textAlign: "center",
+                                                    wordBreak: "break-word",
+                                                }}
+                                            >
+                                                {revenue > 0
+                                                    ? formatCurrency(revenue)
+                                                    : "₱0"}
+                                            </small>
+                                            <div
+                                                title={`${item.month}: ${formatCurrency(revenue)}`}
+                                                style={{
+                                                    width: "65%",
+                                                    maxWidth: "55px",
+                                                    height: `${Math.max(height, 4)}px`,
+                                                    background: "#2563eb",
+                                                    borderRadius: "7px 7px 0 0",
+                                                    transition: "height 0.3s ease",
+                                                }}
+                                            />
+                                            <small
+                                                style={{
+                                                    fontSize: "11px",
+                                                    color: "#666",
+                                                    textAlign: "center",
+                                                }}
+                                            >
+                                                {item.month}
+                                            </small>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* NEW MEMBER REGISTRATIONS CHART */}
+                    <div className="dashboard-panel">
+                        <div className="panel-header">
+                            <h3>New Member Registrations</h3>
+                        </div>
+                        <p className="text-muted">
+                            New members registered in the selected period
+                        </p>
+
+                        {monthlyData.length === 0 ? (
+                            <p className="text-center text-muted py-5">
+                                No registration data for this period.
+                            </p>
+                        ) : (
+                            <div style={chartContainerStyle}>
+                                {monthlyData.map((item, index) => {
+                                    const count = Number(item.newMembers || 0);
+                                    const height =
+                                        (count / maxNewMembers) * 130;
+
+                                    return (
+                                        <div
+                                            key={`${item.month}-mem-${index}`}
+                                            style={barItemStyle}
+                                        >
+                                            <small
+                                                style={{
+                                                    fontSize: "12px",
+                                                    fontWeight: 600,
+                                                }}
+                                            >
+                                                {count}
+                                            </small>
+                                            <div
+                                                title={`${item.month}: ${count} new members`}
+                                                style={{
+                                                    width: "65%",
+                                                    maxWidth: "55px",
+                                                    height: `${Math.max(height, 4)}px`,
+                                                    background: "#16a34a",
+                                                    borderRadius: "7px 7px 0 0",
+                                                    transition: "height 0.3s ease",
+                                                }}
+                                            />
+                                            <small
+                                                style={{
+                                                    fontSize: "11px",
+                                                    color: "#666",
+                                                    textAlign: "center",
+                                                }}
+                                            >
+                                                {item.month}
+                                            </small>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
 
             {/* ================================== */}
             {/* REPORTS AND GYM INFORMATION */}
